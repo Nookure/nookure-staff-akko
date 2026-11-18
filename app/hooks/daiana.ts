@@ -17,10 +17,7 @@ export const useServerApi = () => {
     return serverApi;
 };
 
-export function usePacketListener<T>(
-    fns: MessageFns<T>,
-    listener: PacketListener<T>
-) {
+export function usePacketListener<T>(fns: MessageFns<T>, listener: PacketListener<T>) {
     const { packetListener } = useDaiana();
     const savedListener = useRef<PacketListener<T>>(listener);
 
@@ -44,7 +41,7 @@ export function usePacketListener<T>(
 }
 
 export const useTrustedPacketListener = <T>(fns: MessageFns<T>, listener: PacketListener<T>) => {
-    const { serverApi} = useDaiana();
+    const { serverApi } = useDaiana();
 
     usePacketListener(fns, (packet, serverId, requestId) => {
         if (!serverApi) {

@@ -5,754 +5,759 @@
 // source: server.proto
 
 /* eslint-disable */
-import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
+import { BinaryReader, BinaryWriter } from '@bufbuild/protobuf/wire';
 
-export const protobufPackage = "com.nookure.staff.api.proto";
+export const protobufPackage = 'com.nookure.staff.api.proto';
 
-export const protobufFileName = "server.proto";
+export const protobufFileName = 'server.proto';
 
 export enum StaffStateUpdateType {
-  STAFF_MODE = 0,
-  VANISH = 1,
-  UNRECOGNIZED = -1,
+    STAFF_MODE = 0,
+    VANISH = 1,
+    UNRECOGNIZED = -1,
 }
 
 export function staffStateUpdateTypeFromJSON(object: any): StaffStateUpdateType {
-  switch (object) {
-    case 0:
-    case "STAFF_MODE":
-      return StaffStateUpdateType.STAFF_MODE;
-    case 1:
-    case "VANISH":
-      return StaffStateUpdateType.VANISH;
-    case -1:
-    case "UNRECOGNIZED":
-    default:
-      return StaffStateUpdateType.UNRECOGNIZED;
-  }
+    switch (object) {
+        case 0:
+        case 'STAFF_MODE':
+            return StaffStateUpdateType.STAFF_MODE;
+        case 1:
+        case 'VANISH':
+            return StaffStateUpdateType.VANISH;
+        case -1:
+        case 'UNRECOGNIZED':
+        default:
+            return StaffStateUpdateType.UNRECOGNIZED;
+    }
 }
 
 export function staffStateUpdateTypeToJSON(object: StaffStateUpdateType): string {
-  switch (object) {
-    case StaffStateUpdateType.STAFF_MODE:
-      return "STAFF_MODE";
-    case StaffStateUpdateType.VANISH:
-      return "VANISH";
-    case StaffStateUpdateType.UNRECOGNIZED:
-    default:
-      return "UNRECOGNIZED";
-  }
+    switch (object) {
+        case StaffStateUpdateType.STAFF_MODE:
+            return 'STAFF_MODE';
+        case StaffStateUpdateType.VANISH:
+            return 'VANISH';
+        case StaffStateUpdateType.UNRECOGNIZED:
+        default:
+            return 'UNRECOGNIZED';
+    }
 }
 
 /** 0x04 */
 export interface ServerTelemetry {
-  serverName: string;
-  tps: number[];
-  mspt: number[];
-  memoryUsage: number[];
+    serverName: string;
+    tps: number[];
+    mspt: number[];
+    memoryUsage: number[];
 }
 
 export interface PlayerInfo {
-  username: string;
-  uuid: string;
-  ipAddress?: string | undefined;
-  isStaff: boolean;
-  staffMode?: boolean | undefined;
-  vanished?: boolean | undefined;
+    username: string;
+    uuid: string;
+    ipAddress?: string | undefined;
+    isStaff: boolean;
+    staffMode?: boolean | undefined;
+    vanished?: boolean | undefined;
 }
 
 /** 0x05 */
 export interface BulkPlayerInfo {
-  players: PlayerInfo[];
+    players: PlayerInfo[];
 }
 
 /** 0x06 */
 export interface PlayerJoin {
-  player: PlayerInfo | undefined;
+    player: PlayerInfo | undefined;
 }
 
 /** 0x07 */
 export interface PlayerLeave {
-  uuid: string;
+    uuid: string;
 }
 
 /** 0x08 */
 export interface StaffStateUpdate {
-  uuid: string;
-  updateType: StaffStateUpdateType;
-  newValue: boolean;
+    uuid: string;
+    updateType: StaffStateUpdateType;
+    newValue: boolean;
 }
 
 function createBaseServerTelemetry(): ServerTelemetry {
-  return { serverName: "", tps: [], mspt: [], memoryUsage: [] };
+    return { serverName: '', tps: [], mspt: [], memoryUsage: [] };
 }
 
 export const ServerTelemetry: MessageFns<ServerTelemetry> = {
-  encode(message: ServerTelemetry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.serverName !== "") {
-      writer.uint32(10).string(message.serverName);
-    }
-    if (message.tps.length !== 0) {
-      writer.uint32(18).fork();
-      for (const v of message.tps) {
-        writer.float(v);
-      }
-      writer.join();
-    }
-    if (message.mspt.length !== 0) {
-      writer.uint32(26).fork();
-      for (const v of message.mspt) {
-        writer.float(v);
-      }
-      writer.join();
-    }
-    if (message.memoryUsage.length !== 0) {
-      writer.uint32(34).fork();
-      for (const v of message.memoryUsage) {
-        writer.float(v);
-      }
-      writer.join();
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): ServerTelemetry {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-    if (previousRecursionDepth >= 100) {
-      throw new globalThis.Error("protobuf decode recursion limit exceeded");
-    }
-    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-    try {
-      const end = length === undefined ? reader.len : reader.pos + length;
-      const message = createBaseServerTelemetry();
-      while (reader.pos < end) {
-        const tag = reader.uint32();
-        switch (tag >>> 3) {
-          case 1: {
-            if (tag !== 10) {
-              break;
-            }
-
-            message.serverName = reader.string();
-            continue;
-          }
-          case 2: {
-            if (tag === 21) {
-              message.tps.push(reader.float());
-
-              continue;
-            }
-
-            if (tag === 18) {
-              const end2 = reader.uint32() + reader.pos;
-              while (reader.pos < end2) {
-                message.tps.push(reader.float());
-              }
-
-              continue;
-            }
-
-            break;
-          }
-          case 3: {
-            if (tag === 29) {
-              message.mspt.push(reader.float());
-
-              continue;
-            }
-
-            if (tag === 26) {
-              const end2 = reader.uint32() + reader.pos;
-              while (reader.pos < end2) {
-                message.mspt.push(reader.float());
-              }
-
-              continue;
-            }
-
-            break;
-          }
-          case 4: {
-            if (tag === 37) {
-              message.memoryUsage.push(reader.float());
-
-              continue;
-            }
-
-            if (tag === 34) {
-              const end2 = reader.uint32() + reader.pos;
-              while (reader.pos < end2) {
-                message.memoryUsage.push(reader.float());
-              }
-
-              continue;
-            }
-
-            break;
-          }
+    encode(message: ServerTelemetry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+        if (message.serverName !== '') {
+            writer.uint32(10).string(message.serverName);
         }
-        if ((tag & 7) === 4 || tag === 0) {
-          break;
+        if (message.tps.length !== 0) {
+            writer.uint32(18).fork();
+            for (const v of message.tps) {
+                writer.float(v);
+            }
+            writer.join();
         }
-        reader.skip(tag & 7);
-      }
-      return message;
-    } finally {
-      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-    }
-  },
+        if (message.mspt.length !== 0) {
+            writer.uint32(26).fork();
+            for (const v of message.mspt) {
+                writer.float(v);
+            }
+            writer.join();
+        }
+        if (message.memoryUsage.length !== 0) {
+            writer.uint32(34).fork();
+            for (const v of message.memoryUsage) {
+                writer.float(v);
+            }
+            writer.join();
+        }
+        return writer;
+    },
 
-  fromJSON(object: any): ServerTelemetry {
-    return {
-      serverName: isSet(object.serverName)
-        ? globalThis.String(object.serverName)
-        : isSet(object.server_name)
-        ? globalThis.String(object.server_name)
-        : "",
-      tps: globalThis.Array.isArray(object?.tps) ? object.tps.map((e: any) => globalThis.Number(e)) : [],
-      mspt: globalThis.Array.isArray(object?.mspt) ? object.mspt.map((e: any) => globalThis.Number(e)) : [],
-      memoryUsage: globalThis.Array.isArray(object?.memoryUsage)
-        ? object.memoryUsage.map((e: any) => globalThis.Number(e))
-        : globalThis.Array.isArray(object?.memory_usage)
-        ? object.memory_usage.map((e: any) => globalThis.Number(e))
-        : [],
-    };
-  },
+    decode(input: BinaryReader | Uint8Array, length?: number): ServerTelemetry {
+        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+        if (previousRecursionDepth >= 100) {
+            throw new globalThis.Error('protobuf decode recursion limit exceeded');
+        }
+        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+        try {
+            const end = length === undefined ? reader.len : reader.pos + length;
+            const message = createBaseServerTelemetry();
+            while (reader.pos < end) {
+                const tag = reader.uint32();
+                switch (tag >>> 3) {
+                    case 1: {
+                        if (tag !== 10) {
+                            break;
+                        }
 
-  toJSON(message: ServerTelemetry): unknown {
-    const obj: any = {};
-    if (message.serverName !== "") {
-      obj.serverName = message.serverName;
-    }
-    if (message.tps?.length) {
-      obj.tps = message.tps.map((e) => floatToJson(e));
-    }
-    if (message.mspt?.length) {
-      obj.mspt = message.mspt.map((e) => floatToJson(e));
-    }
-    if (message.memoryUsage?.length) {
-      obj.memoryUsage = message.memoryUsage.map((e) => floatToJson(e));
-    }
-    return obj;
-  },
+                        message.serverName = reader.string();
+                        continue;
+                    }
+                    case 2: {
+                        if (tag === 21) {
+                            message.tps.push(reader.float());
 
-  create<I extends Exact<DeepPartial<ServerTelemetry>, I>>(base?: I): ServerTelemetry {
-    return ServerTelemetry.fromPartial(base ?? ({} as any));
-  },
-  fromPartial<I extends Exact<DeepPartial<ServerTelemetry>, I>>(object: I): ServerTelemetry {
-    const message = createBaseServerTelemetry();
-    message.serverName = object.serverName ?? "";
-    message.tps = object.tps?.map((e) => e) || [];
-    message.mspt = object.mspt?.map((e) => e) || [];
-    message.memoryUsage = object.memoryUsage?.map((e) => e) || [];
-    return message;
-  },
+                            continue;
+                        }
+
+                        if (tag === 18) {
+                            const end2 = reader.uint32() + reader.pos;
+                            while (reader.pos < end2) {
+                                message.tps.push(reader.float());
+                            }
+
+                            continue;
+                        }
+
+                        break;
+                    }
+                    case 3: {
+                        if (tag === 29) {
+                            message.mspt.push(reader.float());
+
+                            continue;
+                        }
+
+                        if (tag === 26) {
+                            const end2 = reader.uint32() + reader.pos;
+                            while (reader.pos < end2) {
+                                message.mspt.push(reader.float());
+                            }
+
+                            continue;
+                        }
+
+                        break;
+                    }
+                    case 4: {
+                        if (tag === 37) {
+                            message.memoryUsage.push(reader.float());
+
+                            continue;
+                        }
+
+                        if (tag === 34) {
+                            const end2 = reader.uint32() + reader.pos;
+                            while (reader.pos < end2) {
+                                message.memoryUsage.push(reader.float());
+                            }
+
+                            continue;
+                        }
+
+                        break;
+                    }
+                }
+                if ((tag & 7) === 4 || tag === 0) {
+                    break;
+                }
+                reader.skip(tag & 7);
+            }
+            return message;
+        } finally {
+            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+        }
+    },
+
+    fromJSON(object: any): ServerTelemetry {
+        return {
+            serverName: isSet(object.serverName)
+                ? globalThis.String(object.serverName)
+                : isSet(object.server_name)
+                  ? globalThis.String(object.server_name)
+                  : '',
+            tps: globalThis.Array.isArray(object?.tps) ? object.tps.map((e: any) => globalThis.Number(e)) : [],
+            mspt: globalThis.Array.isArray(object?.mspt) ? object.mspt.map((e: any) => globalThis.Number(e)) : [],
+            memoryUsage: globalThis.Array.isArray(object?.memoryUsage)
+                ? object.memoryUsage.map((e: any) => globalThis.Number(e))
+                : globalThis.Array.isArray(object?.memory_usage)
+                  ? object.memory_usage.map((e: any) => globalThis.Number(e))
+                  : [],
+        };
+    },
+
+    toJSON(message: ServerTelemetry): unknown {
+        const obj: any = {};
+        if (message.serverName !== '') {
+            obj.serverName = message.serverName;
+        }
+        if (message.tps?.length) {
+            obj.tps = message.tps.map((e) => floatToJson(e));
+        }
+        if (message.mspt?.length) {
+            obj.mspt = message.mspt.map((e) => floatToJson(e));
+        }
+        if (message.memoryUsage?.length) {
+            obj.memoryUsage = message.memoryUsage.map((e) => floatToJson(e));
+        }
+        return obj;
+    },
+
+    create<I extends Exact<DeepPartial<ServerTelemetry>, I>>(base?: I): ServerTelemetry {
+        return ServerTelemetry.fromPartial(base ?? ({} as any));
+    },
+    fromPartial<I extends Exact<DeepPartial<ServerTelemetry>, I>>(object: I): ServerTelemetry {
+        const message = createBaseServerTelemetry();
+        message.serverName = object.serverName ?? '';
+        message.tps = object.tps?.map((e) => e) || [];
+        message.mspt = object.mspt?.map((e) => e) || [];
+        message.memoryUsage = object.memoryUsage?.map((e) => e) || [];
+        return message;
+    },
 };
 
 function createBasePlayerInfo(): PlayerInfo {
-  return { username: "", uuid: "", ipAddress: undefined, isStaff: false, staffMode: undefined, vanished: undefined };
+    return { username: '', uuid: '', ipAddress: undefined, isStaff: false, staffMode: undefined, vanished: undefined };
 }
 
 export const PlayerInfo: MessageFns<PlayerInfo> = {
-  encode(message: PlayerInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.username !== "") {
-      writer.uint32(10).string(message.username);
-    }
-    if (message.uuid !== "") {
-      writer.uint32(18).string(message.uuid);
-    }
-    if (message.ipAddress !== undefined) {
-      writer.uint32(26).string(message.ipAddress);
-    }
-    if (message.isStaff !== false) {
-      writer.uint32(32).bool(message.isStaff);
-    }
-    if (message.staffMode !== undefined) {
-      writer.uint32(40).bool(message.staffMode);
-    }
-    if (message.vanished !== undefined) {
-      writer.uint32(48).bool(message.vanished);
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): PlayerInfo {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-    if (previousRecursionDepth >= 100) {
-      throw new globalThis.Error("protobuf decode recursion limit exceeded");
-    }
-    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-    try {
-      const end = length === undefined ? reader.len : reader.pos + length;
-      const message = createBasePlayerInfo();
-      while (reader.pos < end) {
-        const tag = reader.uint32();
-        switch (tag >>> 3) {
-          case 1: {
-            if (tag !== 10) {
-              break;
-            }
-
-            message.username = reader.string();
-            continue;
-          }
-          case 2: {
-            if (tag !== 18) {
-              break;
-            }
-
-            message.uuid = reader.string();
-            continue;
-          }
-          case 3: {
-            if (tag !== 26) {
-              break;
-            }
-
-            message.ipAddress = reader.string();
-            continue;
-          }
-          case 4: {
-            if (tag !== 32) {
-              break;
-            }
-
-            message.isStaff = reader.bool();
-            continue;
-          }
-          case 5: {
-            if (tag !== 40) {
-              break;
-            }
-
-            message.staffMode = reader.bool();
-            continue;
-          }
-          case 6: {
-            if (tag !== 48) {
-              break;
-            }
-
-            message.vanished = reader.bool();
-            continue;
-          }
+    encode(message: PlayerInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+        if (message.username !== '') {
+            writer.uint32(10).string(message.username);
         }
-        if ((tag & 7) === 4 || tag === 0) {
-          break;
+        if (message.uuid !== '') {
+            writer.uint32(18).string(message.uuid);
         }
-        reader.skip(tag & 7);
-      }
-      return message;
-    } finally {
-      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-    }
-  },
+        if (message.ipAddress !== undefined) {
+            writer.uint32(26).string(message.ipAddress);
+        }
+        if (message.isStaff !== false) {
+            writer.uint32(32).bool(message.isStaff);
+        }
+        if (message.staffMode !== undefined) {
+            writer.uint32(40).bool(message.staffMode);
+        }
+        if (message.vanished !== undefined) {
+            writer.uint32(48).bool(message.vanished);
+        }
+        return writer;
+    },
 
-  fromJSON(object: any): PlayerInfo {
-    return {
-      username: isSet(object.username) ? globalThis.String(object.username) : "",
-      uuid: isSet(object.uuid) ? globalThis.String(object.uuid) : "",
-      ipAddress: isSet(object.ipAddress)
-        ? globalThis.String(object.ipAddress)
-        : isSet(object.ip_address)
-        ? globalThis.String(object.ip_address)
-        : undefined,
-      isStaff: isSet(object.isStaff)
-        ? globalThis.Boolean(object.isStaff)
-        : isSet(object.is_staff)
-        ? globalThis.Boolean(object.is_staff)
-        : false,
-      staffMode: isSet(object.staffMode)
-        ? globalThis.Boolean(object.staffMode)
-        : isSet(object.staff_mode)
-        ? globalThis.Boolean(object.staff_mode)
-        : undefined,
-      vanished: isSet(object.vanished) ? globalThis.Boolean(object.vanished) : undefined,
-    };
-  },
+    decode(input: BinaryReader | Uint8Array, length?: number): PlayerInfo {
+        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+        if (previousRecursionDepth >= 100) {
+            throw new globalThis.Error('protobuf decode recursion limit exceeded');
+        }
+        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+        try {
+            const end = length === undefined ? reader.len : reader.pos + length;
+            const message = createBasePlayerInfo();
+            while (reader.pos < end) {
+                const tag = reader.uint32();
+                switch (tag >>> 3) {
+                    case 1: {
+                        if (tag !== 10) {
+                            break;
+                        }
 
-  toJSON(message: PlayerInfo): unknown {
-    const obj: any = {};
-    if (message.username !== "") {
-      obj.username = message.username;
-    }
-    if (message.uuid !== "") {
-      obj.uuid = message.uuid;
-    }
-    if (message.ipAddress !== undefined) {
-      obj.ipAddress = message.ipAddress;
-    }
-    if (message.isStaff !== false) {
-      obj.isStaff = message.isStaff;
-    }
-    if (message.staffMode !== undefined) {
-      obj.staffMode = message.staffMode;
-    }
-    if (message.vanished !== undefined) {
-      obj.vanished = message.vanished;
-    }
-    return obj;
-  },
+                        message.username = reader.string();
+                        continue;
+                    }
+                    case 2: {
+                        if (tag !== 18) {
+                            break;
+                        }
 
-  create<I extends Exact<DeepPartial<PlayerInfo>, I>>(base?: I): PlayerInfo {
-    return PlayerInfo.fromPartial(base ?? ({} as any));
-  },
-  fromPartial<I extends Exact<DeepPartial<PlayerInfo>, I>>(object: I): PlayerInfo {
-    const message = createBasePlayerInfo();
-    message.username = object.username ?? "";
-    message.uuid = object.uuid ?? "";
-    message.ipAddress = object.ipAddress ?? undefined;
-    message.isStaff = object.isStaff ?? false;
-    message.staffMode = object.staffMode ?? undefined;
-    message.vanished = object.vanished ?? undefined;
-    return message;
-  },
+                        message.uuid = reader.string();
+                        continue;
+                    }
+                    case 3: {
+                        if (tag !== 26) {
+                            break;
+                        }
+
+                        message.ipAddress = reader.string();
+                        continue;
+                    }
+                    case 4: {
+                        if (tag !== 32) {
+                            break;
+                        }
+
+                        message.isStaff = reader.bool();
+                        continue;
+                    }
+                    case 5: {
+                        if (tag !== 40) {
+                            break;
+                        }
+
+                        message.staffMode = reader.bool();
+                        continue;
+                    }
+                    case 6: {
+                        if (tag !== 48) {
+                            break;
+                        }
+
+                        message.vanished = reader.bool();
+                        continue;
+                    }
+                }
+                if ((tag & 7) === 4 || tag === 0) {
+                    break;
+                }
+                reader.skip(tag & 7);
+            }
+            return message;
+        } finally {
+            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+        }
+    },
+
+    fromJSON(object: any): PlayerInfo {
+        return {
+            username: isSet(object.username) ? globalThis.String(object.username) : '',
+            uuid: isSet(object.uuid) ? globalThis.String(object.uuid) : '',
+            ipAddress: isSet(object.ipAddress)
+                ? globalThis.String(object.ipAddress)
+                : isSet(object.ip_address)
+                  ? globalThis.String(object.ip_address)
+                  : undefined,
+            isStaff: isSet(object.isStaff)
+                ? globalThis.Boolean(object.isStaff)
+                : isSet(object.is_staff)
+                  ? globalThis.Boolean(object.is_staff)
+                  : false,
+            staffMode: isSet(object.staffMode)
+                ? globalThis.Boolean(object.staffMode)
+                : isSet(object.staff_mode)
+                  ? globalThis.Boolean(object.staff_mode)
+                  : undefined,
+            vanished: isSet(object.vanished) ? globalThis.Boolean(object.vanished) : undefined,
+        };
+    },
+
+    toJSON(message: PlayerInfo): unknown {
+        const obj: any = {};
+        if (message.username !== '') {
+            obj.username = message.username;
+        }
+        if (message.uuid !== '') {
+            obj.uuid = message.uuid;
+        }
+        if (message.ipAddress !== undefined) {
+            obj.ipAddress = message.ipAddress;
+        }
+        if (message.isStaff !== false) {
+            obj.isStaff = message.isStaff;
+        }
+        if (message.staffMode !== undefined) {
+            obj.staffMode = message.staffMode;
+        }
+        if (message.vanished !== undefined) {
+            obj.vanished = message.vanished;
+        }
+        return obj;
+    },
+
+    create<I extends Exact<DeepPartial<PlayerInfo>, I>>(base?: I): PlayerInfo {
+        return PlayerInfo.fromPartial(base ?? ({} as any));
+    },
+    fromPartial<I extends Exact<DeepPartial<PlayerInfo>, I>>(object: I): PlayerInfo {
+        const message = createBasePlayerInfo();
+        message.username = object.username ?? '';
+        message.uuid = object.uuid ?? '';
+        message.ipAddress = object.ipAddress ?? undefined;
+        message.isStaff = object.isStaff ?? false;
+        message.staffMode = object.staffMode ?? undefined;
+        message.vanished = object.vanished ?? undefined;
+        return message;
+    },
 };
 
 function createBaseBulkPlayerInfo(): BulkPlayerInfo {
-  return { players: [] };
+    return { players: [] };
 }
 
 export const BulkPlayerInfo: MessageFns<BulkPlayerInfo> = {
-  encode(message: BulkPlayerInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    for (const v of message.players) {
-      PlayerInfo.encode(v!, writer.uint32(10).fork()).join();
-    }
-    return writer;
-  },
+    encode(message: BulkPlayerInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+        for (const v of message.players) {
+            PlayerInfo.encode(v!, writer.uint32(10).fork()).join();
+        }
+        return writer;
+    },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): BulkPlayerInfo {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-    if (previousRecursionDepth >= 100) {
-      throw new globalThis.Error("protobuf decode recursion limit exceeded");
-    }
-    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-    try {
-      const end = length === undefined ? reader.len : reader.pos + length;
-      const message = createBaseBulkPlayerInfo();
-      while (reader.pos < end) {
-        const tag = reader.uint32();
-        switch (tag >>> 3) {
-          case 1: {
-            if (tag !== 10) {
-              break;
+    decode(input: BinaryReader | Uint8Array, length?: number): BulkPlayerInfo {
+        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+        if (previousRecursionDepth >= 100) {
+            throw new globalThis.Error('protobuf decode recursion limit exceeded');
+        }
+        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+        try {
+            const end = length === undefined ? reader.len : reader.pos + length;
+            const message = createBaseBulkPlayerInfo();
+            while (reader.pos < end) {
+                const tag = reader.uint32();
+                switch (tag >>> 3) {
+                    case 1: {
+                        if (tag !== 10) {
+                            break;
+                        }
+
+                        message.players.push(PlayerInfo.decode(reader, reader.uint32()));
+                        continue;
+                    }
+                }
+                if ((tag & 7) === 4 || tag === 0) {
+                    break;
+                }
+                reader.skip(tag & 7);
             }
-
-            message.players.push(PlayerInfo.decode(reader, reader.uint32()));
-            continue;
-          }
+            return message;
+        } finally {
+            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
         }
-        if ((tag & 7) === 4 || tag === 0) {
-          break;
+    },
+
+    fromJSON(object: any): BulkPlayerInfo {
+        return {
+            players: globalThis.Array.isArray(object?.players)
+                ? object.players.map((e: any) => PlayerInfo.fromJSON(e))
+                : [],
+        };
+    },
+
+    toJSON(message: BulkPlayerInfo): unknown {
+        const obj: any = {};
+        if (message.players?.length) {
+            obj.players = message.players.map((e) => PlayerInfo.toJSON(e));
         }
-        reader.skip(tag & 7);
-      }
-      return message;
-    } finally {
-      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-    }
-  },
+        return obj;
+    },
 
-  fromJSON(object: any): BulkPlayerInfo {
-    return {
-      players: globalThis.Array.isArray(object?.players) ? object.players.map((e: any) => PlayerInfo.fromJSON(e)) : [],
-    };
-  },
-
-  toJSON(message: BulkPlayerInfo): unknown {
-    const obj: any = {};
-    if (message.players?.length) {
-      obj.players = message.players.map((e) => PlayerInfo.toJSON(e));
-    }
-    return obj;
-  },
-
-  create<I extends Exact<DeepPartial<BulkPlayerInfo>, I>>(base?: I): BulkPlayerInfo {
-    return BulkPlayerInfo.fromPartial(base ?? ({} as any));
-  },
-  fromPartial<I extends Exact<DeepPartial<BulkPlayerInfo>, I>>(object: I): BulkPlayerInfo {
-    const message = createBaseBulkPlayerInfo();
-    message.players = object.players?.map((e) => PlayerInfo.fromPartial(e)) || [];
-    return message;
-  },
+    create<I extends Exact<DeepPartial<BulkPlayerInfo>, I>>(base?: I): BulkPlayerInfo {
+        return BulkPlayerInfo.fromPartial(base ?? ({} as any));
+    },
+    fromPartial<I extends Exact<DeepPartial<BulkPlayerInfo>, I>>(object: I): BulkPlayerInfo {
+        const message = createBaseBulkPlayerInfo();
+        message.players = object.players?.map((e) => PlayerInfo.fromPartial(e)) || [];
+        return message;
+    },
 };
 
 function createBasePlayerJoin(): PlayerJoin {
-  return { player: undefined };
+    return { player: undefined };
 }
 
 export const PlayerJoin: MessageFns<PlayerJoin> = {
-  encode(message: PlayerJoin, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.player !== undefined) {
-      PlayerInfo.encode(message.player, writer.uint32(10).fork()).join();
-    }
-    return writer;
-  },
+    encode(message: PlayerJoin, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+        if (message.player !== undefined) {
+            PlayerInfo.encode(message.player, writer.uint32(10).fork()).join();
+        }
+        return writer;
+    },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): PlayerJoin {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-    if (previousRecursionDepth >= 100) {
-      throw new globalThis.Error("protobuf decode recursion limit exceeded");
-    }
-    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-    try {
-      const end = length === undefined ? reader.len : reader.pos + length;
-      const message = createBasePlayerJoin();
-      while (reader.pos < end) {
-        const tag = reader.uint32();
-        switch (tag >>> 3) {
-          case 1: {
-            if (tag !== 10) {
-              break;
+    decode(input: BinaryReader | Uint8Array, length?: number): PlayerJoin {
+        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+        if (previousRecursionDepth >= 100) {
+            throw new globalThis.Error('protobuf decode recursion limit exceeded');
+        }
+        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+        try {
+            const end = length === undefined ? reader.len : reader.pos + length;
+            const message = createBasePlayerJoin();
+            while (reader.pos < end) {
+                const tag = reader.uint32();
+                switch (tag >>> 3) {
+                    case 1: {
+                        if (tag !== 10) {
+                            break;
+                        }
+
+                        message.player = PlayerInfo.decode(reader, reader.uint32());
+                        continue;
+                    }
+                }
+                if ((tag & 7) === 4 || tag === 0) {
+                    break;
+                }
+                reader.skip(tag & 7);
             }
-
-            message.player = PlayerInfo.decode(reader, reader.uint32());
-            continue;
-          }
+            return message;
+        } finally {
+            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
         }
-        if ((tag & 7) === 4 || tag === 0) {
-          break;
+    },
+
+    fromJSON(object: any): PlayerJoin {
+        return { player: isSet(object.player) ? PlayerInfo.fromJSON(object.player) : undefined };
+    },
+
+    toJSON(message: PlayerJoin): unknown {
+        const obj: any = {};
+        if (message.player !== undefined) {
+            obj.player = PlayerInfo.toJSON(message.player);
         }
-        reader.skip(tag & 7);
-      }
-      return message;
-    } finally {
-      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-    }
-  },
+        return obj;
+    },
 
-  fromJSON(object: any): PlayerJoin {
-    return { player: isSet(object.player) ? PlayerInfo.fromJSON(object.player) : undefined };
-  },
-
-  toJSON(message: PlayerJoin): unknown {
-    const obj: any = {};
-    if (message.player !== undefined) {
-      obj.player = PlayerInfo.toJSON(message.player);
-    }
-    return obj;
-  },
-
-  create<I extends Exact<DeepPartial<PlayerJoin>, I>>(base?: I): PlayerJoin {
-    return PlayerJoin.fromPartial(base ?? ({} as any));
-  },
-  fromPartial<I extends Exact<DeepPartial<PlayerJoin>, I>>(object: I): PlayerJoin {
-    const message = createBasePlayerJoin();
-    message.player = (object.player !== undefined && object.player !== null)
-      ? PlayerInfo.fromPartial(object.player)
-      : undefined;
-    return message;
-  },
+    create<I extends Exact<DeepPartial<PlayerJoin>, I>>(base?: I): PlayerJoin {
+        return PlayerJoin.fromPartial(base ?? ({} as any));
+    },
+    fromPartial<I extends Exact<DeepPartial<PlayerJoin>, I>>(object: I): PlayerJoin {
+        const message = createBasePlayerJoin();
+        message.player =
+            object.player !== undefined && object.player !== null ? PlayerInfo.fromPartial(object.player) : undefined;
+        return message;
+    },
 };
 
 function createBasePlayerLeave(): PlayerLeave {
-  return { uuid: "" };
+    return { uuid: '' };
 }
 
 export const PlayerLeave: MessageFns<PlayerLeave> = {
-  encode(message: PlayerLeave, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.uuid !== "") {
-      writer.uint32(10).string(message.uuid);
-    }
-    return writer;
-  },
+    encode(message: PlayerLeave, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+        if (message.uuid !== '') {
+            writer.uint32(10).string(message.uuid);
+        }
+        return writer;
+    },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): PlayerLeave {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-    if (previousRecursionDepth >= 100) {
-      throw new globalThis.Error("protobuf decode recursion limit exceeded");
-    }
-    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-    try {
-      const end = length === undefined ? reader.len : reader.pos + length;
-      const message = createBasePlayerLeave();
-      while (reader.pos < end) {
-        const tag = reader.uint32();
-        switch (tag >>> 3) {
-          case 1: {
-            if (tag !== 10) {
-              break;
+    decode(input: BinaryReader | Uint8Array, length?: number): PlayerLeave {
+        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+        if (previousRecursionDepth >= 100) {
+            throw new globalThis.Error('protobuf decode recursion limit exceeded');
+        }
+        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+        try {
+            const end = length === undefined ? reader.len : reader.pos + length;
+            const message = createBasePlayerLeave();
+            while (reader.pos < end) {
+                const tag = reader.uint32();
+                switch (tag >>> 3) {
+                    case 1: {
+                        if (tag !== 10) {
+                            break;
+                        }
+
+                        message.uuid = reader.string();
+                        continue;
+                    }
+                }
+                if ((tag & 7) === 4 || tag === 0) {
+                    break;
+                }
+                reader.skip(tag & 7);
             }
-
-            message.uuid = reader.string();
-            continue;
-          }
+            return message;
+        } finally {
+            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
         }
-        if ((tag & 7) === 4 || tag === 0) {
-          break;
+    },
+
+    fromJSON(object: any): PlayerLeave {
+        return { uuid: isSet(object.uuid) ? globalThis.String(object.uuid) : '' };
+    },
+
+    toJSON(message: PlayerLeave): unknown {
+        const obj: any = {};
+        if (message.uuid !== '') {
+            obj.uuid = message.uuid;
         }
-        reader.skip(tag & 7);
-      }
-      return message;
-    } finally {
-      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-    }
-  },
+        return obj;
+    },
 
-  fromJSON(object: any): PlayerLeave {
-    return { uuid: isSet(object.uuid) ? globalThis.String(object.uuid) : "" };
-  },
-
-  toJSON(message: PlayerLeave): unknown {
-    const obj: any = {};
-    if (message.uuid !== "") {
-      obj.uuid = message.uuid;
-    }
-    return obj;
-  },
-
-  create<I extends Exact<DeepPartial<PlayerLeave>, I>>(base?: I): PlayerLeave {
-    return PlayerLeave.fromPartial(base ?? ({} as any));
-  },
-  fromPartial<I extends Exact<DeepPartial<PlayerLeave>, I>>(object: I): PlayerLeave {
-    const message = createBasePlayerLeave();
-    message.uuid = object.uuid ?? "";
-    return message;
-  },
+    create<I extends Exact<DeepPartial<PlayerLeave>, I>>(base?: I): PlayerLeave {
+        return PlayerLeave.fromPartial(base ?? ({} as any));
+    },
+    fromPartial<I extends Exact<DeepPartial<PlayerLeave>, I>>(object: I): PlayerLeave {
+        const message = createBasePlayerLeave();
+        message.uuid = object.uuid ?? '';
+        return message;
+    },
 };
 
 function createBaseStaffStateUpdate(): StaffStateUpdate {
-  return { uuid: "", updateType: 0, newValue: false };
+    return { uuid: '', updateType: 0, newValue: false };
 }
 
 export const StaffStateUpdate: MessageFns<StaffStateUpdate> = {
-  encode(message: StaffStateUpdate, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.uuid !== "") {
-      writer.uint32(10).string(message.uuid);
-    }
-    if (message.updateType !== 0) {
-      writer.uint32(16).int32(message.updateType);
-    }
-    if (message.newValue !== false) {
-      writer.uint32(24).bool(message.newValue);
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): StaffStateUpdate {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-    if (previousRecursionDepth >= 100) {
-      throw new globalThis.Error("protobuf decode recursion limit exceeded");
-    }
-    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-    try {
-      const end = length === undefined ? reader.len : reader.pos + length;
-      const message = createBaseStaffStateUpdate();
-      while (reader.pos < end) {
-        const tag = reader.uint32();
-        switch (tag >>> 3) {
-          case 1: {
-            if (tag !== 10) {
-              break;
-            }
-
-            message.uuid = reader.string();
-            continue;
-          }
-          case 2: {
-            if (tag !== 16) {
-              break;
-            }
-
-            message.updateType = reader.int32() as any;
-            continue;
-          }
-          case 3: {
-            if (tag !== 24) {
-              break;
-            }
-
-            message.newValue = reader.bool();
-            continue;
-          }
+    encode(message: StaffStateUpdate, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+        if (message.uuid !== '') {
+            writer.uint32(10).string(message.uuid);
         }
-        if ((tag & 7) === 4 || tag === 0) {
-          break;
+        if (message.updateType !== 0) {
+            writer.uint32(16).int32(message.updateType);
         }
-        reader.skip(tag & 7);
-      }
-      return message;
-    } finally {
-      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-    }
-  },
+        if (message.newValue !== false) {
+            writer.uint32(24).bool(message.newValue);
+        }
+        return writer;
+    },
 
-  fromJSON(object: any): StaffStateUpdate {
-    return {
-      uuid: isSet(object.uuid) ? globalThis.String(object.uuid) : "",
-      updateType: isSet(object.updateType)
-        ? staffStateUpdateTypeFromJSON(object.updateType)
-        : isSet(object.update_type)
-        ? staffStateUpdateTypeFromJSON(object.update_type)
-        : 0,
-      newValue: isSet(object.newValue)
-        ? globalThis.Boolean(object.newValue)
-        : isSet(object.new_value)
-        ? globalThis.Boolean(object.new_value)
-        : false,
-    };
-  },
+    decode(input: BinaryReader | Uint8Array, length?: number): StaffStateUpdate {
+        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+        if (previousRecursionDepth >= 100) {
+            throw new globalThis.Error('protobuf decode recursion limit exceeded');
+        }
+        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+        try {
+            const end = length === undefined ? reader.len : reader.pos + length;
+            const message = createBaseStaffStateUpdate();
+            while (reader.pos < end) {
+                const tag = reader.uint32();
+                switch (tag >>> 3) {
+                    case 1: {
+                        if (tag !== 10) {
+                            break;
+                        }
 
-  toJSON(message: StaffStateUpdate): unknown {
-    const obj: any = {};
-    if (message.uuid !== "") {
-      obj.uuid = message.uuid;
-    }
-    if (message.updateType !== 0) {
-      obj.updateType = staffStateUpdateTypeToJSON(message.updateType);
-    }
-    if (message.newValue !== false) {
-      obj.newValue = message.newValue;
-    }
-    return obj;
-  },
+                        message.uuid = reader.string();
+                        continue;
+                    }
+                    case 2: {
+                        if (tag !== 16) {
+                            break;
+                        }
 
-  create<I extends Exact<DeepPartial<StaffStateUpdate>, I>>(base?: I): StaffStateUpdate {
-    return StaffStateUpdate.fromPartial(base ?? ({} as any));
-  },
-  fromPartial<I extends Exact<DeepPartial<StaffStateUpdate>, I>>(object: I): StaffStateUpdate {
-    const message = createBaseStaffStateUpdate();
-    message.uuid = object.uuid ?? "";
-    message.updateType = object.updateType ?? 0;
-    message.newValue = object.newValue ?? false;
-    return message;
-  },
+                        message.updateType = reader.int32() as any;
+                        continue;
+                    }
+                    case 3: {
+                        if (tag !== 24) {
+                            break;
+                        }
+
+                        message.newValue = reader.bool();
+                        continue;
+                    }
+                }
+                if ((tag & 7) === 4 || tag === 0) {
+                    break;
+                }
+                reader.skip(tag & 7);
+            }
+            return message;
+        } finally {
+            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+        }
+    },
+
+    fromJSON(object: any): StaffStateUpdate {
+        return {
+            uuid: isSet(object.uuid) ? globalThis.String(object.uuid) : '',
+            updateType: isSet(object.updateType)
+                ? staffStateUpdateTypeFromJSON(object.updateType)
+                : isSet(object.update_type)
+                  ? staffStateUpdateTypeFromJSON(object.update_type)
+                  : 0,
+            newValue: isSet(object.newValue)
+                ? globalThis.Boolean(object.newValue)
+                : isSet(object.new_value)
+                  ? globalThis.Boolean(object.new_value)
+                  : false,
+        };
+    },
+
+    toJSON(message: StaffStateUpdate): unknown {
+        const obj: any = {};
+        if (message.uuid !== '') {
+            obj.uuid = message.uuid;
+        }
+        if (message.updateType !== 0) {
+            obj.updateType = staffStateUpdateTypeToJSON(message.updateType);
+        }
+        if (message.newValue !== false) {
+            obj.newValue = message.newValue;
+        }
+        return obj;
+    },
+
+    create<I extends Exact<DeepPartial<StaffStateUpdate>, I>>(base?: I): StaffStateUpdate {
+        return StaffStateUpdate.fromPartial(base ?? ({} as any));
+    },
+    fromPartial<I extends Exact<DeepPartial<StaffStateUpdate>, I>>(object: I): StaffStateUpdate {
+        const message = createBaseStaffStateUpdate();
+        message.uuid = object.uuid ?? '';
+        message.updateType = object.updateType ?? 0;
+        message.newValue = object.newValue ?? false;
+        return message;
+    },
 };
 
 function floatToJson(value: number | null | undefined): number | string | null | undefined {
-  return typeof value === "number" && !globalThis.Number.isFinite(value) ? globalThis.String(value) : value;
+    return typeof value === 'number' && !globalThis.Number.isFinite(value) ? globalThis.String(value) : value;
 }
 
 type Builtin = Date | Function | Uint8Array | string | number | boolean | undefined;
 
-export type DeepPartial<T> = T extends Builtin ? T
-  : T extends globalThis.Array<infer U> ? globalThis.Array<DeepPartial<U>>
-  : T extends ReadonlyArray<infer U> ? ReadonlyArray<DeepPartial<U>>
-  : T extends {} ? { [K in keyof T]?: DeepPartial<T[K]> }
-  : Partial<T>;
+export type DeepPartial<T> = T extends Builtin
+    ? T
+    : T extends globalThis.Array<infer U>
+      ? globalThis.Array<DeepPartial<U>>
+      : T extends ReadonlyArray<infer U>
+        ? ReadonlyArray<DeepPartial<U>>
+        : T extends {}
+          ? { [K in keyof T]?: DeepPartial<T[K]> }
+          : Partial<T>;
 
 type KeysOfUnion<T> = T extends T ? keyof T : never;
-export type Exact<P, I> = P extends Builtin ? P
-  :
-    & P
-    & { [K in keyof P as Extract<K, keyof I>]: Exact<P[K], I[K & keyof I]> }
-    & { [K in Exclude<keyof I, KeysOfUnion<P>>]: never };
+export type Exact<P, I> = P extends Builtin
+    ? P
+    : P & { [K in keyof P as Extract<K, keyof I>]: Exact<P[K], I[K & keyof I]> } & {
+          [K in Exclude<keyof I, KeysOfUnion<P>>]: never;
+      };
 
 function isSet(value: any): boolean {
-  return value !== null && value !== undefined;
+    return value !== null && value !== undefined;
 }
 
 export interface MessageFns<T> {
-  encode(message: T, writer?: BinaryWriter): BinaryWriter;
-  decode(input: BinaryReader | Uint8Array, length?: number): T;
-  fromJSON(object: any): T;
-  toJSON(message: T): unknown;
-  create<I extends Exact<DeepPartial<T>, I>>(base?: I): T;
-  fromPartial<I extends Exact<DeepPartial<T>, I>>(object: I): T;
+    encode(message: T, writer?: BinaryWriter): BinaryWriter;
+    decode(input: BinaryReader | Uint8Array, length?: number): T;
+    fromJSON(object: any): T;
+    toJSON(message: T): unknown;
+    create<I extends Exact<DeepPartial<T>, I>>(base?: I): T;
+    fromPartial<I extends Exact<DeepPartial<T>, I>>(object: I): T;
 }

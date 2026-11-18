@@ -10,7 +10,7 @@ interface DaianaProviderProps {
     children: ReactNode;
 }
 
-export const DaianaProvider: React.FC<DaianaProviderProps> = ({ children }) => {
+export const DaianaClientProvider: React.FC<DaianaProviderProps> = ({ children }) => {
     const [daianaClient, setDaianaClient] = useState<DaianaClient>();
     
     const [serverApi, setServerApi] = useState<ServerApi>();
@@ -36,7 +36,7 @@ export const DaianaProvider: React.FC<DaianaProviderProps> = ({ children }) => {
         }
 
         const handleMessage = async (senderId: string, payload: Uint8Array) => {
-            await newDispatcher.handleIncomingMessage(payload);
+            await newDispatcher.handleIncomingMessage(payload, senderId);
         };
 
         const handleConnect = () => setIsConnected(true);

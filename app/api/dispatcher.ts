@@ -3,12 +3,12 @@ import type { ServerApi } from './server';
 import { getRegistryFromClientbound, getRegistryFromMessageFns } from './registry';
 import { bytesToUuidString } from '@/lib/uuid';
 
-export type PacketListener<T> = (packet: TaskController, requestId?: string) => void | Promise<void>;
+export type PacketListener<T> = (packet: T, serverId: string, requestId?: string) => void | Promise<void>;
 
 export interface PacketListenerApi {
     on<T>(fns: MessageFns<T>, listener: PacketListener<T>): void;
     off<T>(fns: MessageFns<T>, listener: PacketListener<T>): void;
-    handleIncomingMessage(payload: Uint8Array): Promise<void>;
+    handleIncomingMessage(payload: Uint8Array, serverId: string): Promise<void>;
 }
 
 export class PacketDispatcher implements PacketListenerApi {
@@ -43,7 +43,7 @@ export class PacketDispatcher implements PacketListenerApi {
         }
     }
 
-    public async handleIncomingMessage(payload: Uint8Array): Promise<void> {
+    public async handleIncomingMessage(payload: Uint8Array, serverId: string): Promise<void> {
         if (payload.length < 1) {
             console.warn('Received empty packet');
         }
@@ -91,7 +91,7 @@ export class PacketDispatcher implements PacketListenerApi {
 
             for (const listener of packetListeners) {
                 try {
-                    const result = listener(parsedPacket, requestIdStr);
+                    const result = listener(parsedPacket, serverId, requestIdStr);
 
                     if (result instanceof Promise) {
                         futures.push(

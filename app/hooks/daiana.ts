@@ -31,8 +31,8 @@ export function usePacketListener<T>(
     useEffect(() => {
         if (!packetListener) return;
 
-        const callback: PacketListener<T> = (packet, requestId) => {
-            return savedListener.current(packet, requestId);
+        const callback: PacketListener<T> = (packet, serverId, requestId) => {
+            return savedListener.current(packet, serverId, requestId);
         };
 
         packetListener.on(fns, callback);
@@ -42,3 +42,21 @@ export function usePacketListener<T>(
         };
     }, [packetListener, fns]);
 }
+
+export const useTrustedPacketListener = <T>(fns: MessageFns<T>, listener: PacketListener<T>) => {
+    const { serverApi} = useDaiana();
+
+    usePacketListener(fns, (packet, serverId, requestId) => {
+        if (!serverApi) {
+            console.warn('ServerApi is not initialized yet. Ignoring packet.');
+            return;
+        }
+
+        if (serverId !== serverApi.getServerId()) {
+            console.warn('Received packet from untrusted source. Ignoring packet.');
+            return;
+        }
+
+        listener(packet, serverId, requestId);
+    });
+};

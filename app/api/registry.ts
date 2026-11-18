@@ -86,7 +86,7 @@ export class AkkoPacketRegistryEntry<T = any> {
 
 export const AkkoPacketRegistry = {
     // Serverbound packets
-    AUTH_KEY_REQUEST: new AkkoPacketRegistryEntry('AUTH_KEY_REQUEST', 0x01, null, PacketDirection.SERVERBOUND, true),
+    AUTH_KEY_REQUEST: new AkkoPacketRegistryEntry('AUTH_KEY_REQUEST', 0x01, null, PacketDirection.SERVERBOUND, false),
     ACTION_QUERY_REQUEST: new AkkoPacketRegistryEntry(
         'ACTION_QUERY_REQUEST',
         0x0b,
@@ -167,7 +167,7 @@ export const AkkoPacketRegistry = {
         0x02,
         AuthKey,
         PacketDirection.CLIENTBOUND,
-        true
+        false
     ),
     AUTH_COMPLETE: new AkkoPacketRegistryEntry('AUTH_COMPLETE', 0x03, AuthComplete, PacketDirection.CLIENTBOUND),
     SERVER_TELEMETRY: new AkkoPacketRegistryEntry(

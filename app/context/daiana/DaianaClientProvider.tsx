@@ -12,7 +12,7 @@ interface DaianaProviderProps {
 
 export const DaianaClientProvider: React.FC<DaianaProviderProps> = ({ children }) => {
     const [daianaClient, setDaianaClient] = useState<DaianaClient>();
-    
+
     const [serverApi, setServerApi] = useState<ServerApi>();
     const [packetListener, setPacketListener] = useState<PacketListenerApi>();
     const [isConnected, setIsConnected] = useState(false);
@@ -27,7 +27,7 @@ export const DaianaClientProvider: React.FC<DaianaProviderProps> = ({ children }
 
         const newServerApi = new ServerApiImpl(daianaClient);
         const newDispatcher = new PacketDispatcher(newServerApi);
-        
+
         setServerApi(newServerApi);
         setPacketListener(newDispatcher);
 

@@ -1,0 +1,108 @@
+'use client';
+
+import * as React from 'react';
+import { Link, useLocation, useParams } from 'react-router';
+import { IconDashboard, IconGavel, IconHelp, IconHistory, IconSettings } from '@tabler/icons-react';
+
+import {
+    Sidebar,
+    SidebarContent,
+    SidebarFooter,
+    SidebarHeader,
+    SidebarMenu,
+    SidebarMenuButton,
+    SidebarMenuItem,
+} from '@/components/ui/sidebar';
+import { useTranslation } from '@/i18n/i18n';
+import { useUserStore } from '@/store/user-store';
+import { MainNavigation } from './MainNavigation';
+import { SecondaryNavigation } from './SecondaryNavigation';
+import SidebarUser from './SidebarUser';
+
+export const EditorSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>) => {
+    const { roomId } = useParams();
+    const location = useLocation();
+    const user = useUserStore((state) => state.user);
+    const { t } = useTranslation();
+
+    const dashboardUrl = roomId ? `/editor/${roomId}` : '/editor';
+    const actionsUrl = roomId ? `/editor/${roomId}/actions` : '/editor/actions';
+    const punishmentsUrl = roomId ? `/editor/${roomId}/punishments` : '/editor/punishments';
+    const isDashboardActive = location.pathname === dashboardUrl;
+    const isActionsActive = location.pathname === actionsUrl;
+    const isPunishmentsActive = location.pathname === punishmentsUrl;
+
+    const navMainItems = [
+        {
+            title: t('sidebar.dashboard'),
+            url: dashboardUrl,
+            icon: IconDashboard,
+            isActive: isDashboardActive,
+        },
+        {
+            title: t('sidebar.actions'),
+            url: actionsUrl,
+            icon: IconHistory,
+            isActive: isActionsActive,
+        },
+        {
+            title: t('sidebar.punishments'),
+            url: punishmentsUrl,
+            icon: IconGavel,
+            isActive: isPunishmentsActive,
+        },
+    ];
+
+    const navSecondaryItems = [
+        {
+            title: t('sidebar.settings'),
+            url: '#',
+            icon: IconSettings,
+        },
+        {
+            title: t('sidebar.help'),
+            url: '#',
+            icon: IconHelp,
+        },
+    ];
+
+    return (
+        <Sidebar collapsible='offcanvas' {...props}>
+            <SidebarHeader>
+                <SidebarMenu>
+                    <SidebarMenuItem>
+                        <SidebarMenuButton size='lg' className='data-[slot=sidebar-menu-button]:p-1.5!'>
+                            <Link to={dashboardUrl} className='flex w-full items-center gap-2 font-semibold'>
+                                <img
+                                    src='/logo.png'
+                                    alt='Logo'
+                                    className='flex size-8 h-8 w-8 shrink-0 items-center justify-center rounded-lg'
+                                />
+                                <div className='flex min-w-0 flex-1 flex-col gap-0.5 text-left leading-none'>
+                                    <span className='truncate text-sm font-semibold'>{t('sidebar.title')}</span>
+                                    <span className='truncate text-[10px] font-normal text-muted-foreground'>
+                                        {t('sidebar.subtitle')}
+                                    </span>
+                                </div>
+                            </Link>
+                        </SidebarMenuButton>
+                    </SidebarMenuItem>
+                </SidebarMenu>
+            </SidebarHeader>
+
+            <SidebarContent>
+                <MainNavigation items={navMainItems} label={t('sidebar.platform')} />
+                <SecondaryNavigation items={navSecondaryItems} className='mt-auto' />
+            </SidebarContent>
+
+            <SidebarFooter>
+                <SidebarUser
+                    user={{
+                        name: user.senderUsername.length > 0 ? user.senderUsername : t('sidebar.unknownUser'),
+                        uuid: user.senderUuid.length > 0 ? user.senderUuid : t('sidebar.unknownUuid')
+                    }}
+                />
+            </SidebarFooter>
+        </Sidebar>
+    );
+};

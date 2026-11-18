@@ -1,4 +1,4 @@
-import { AuthRequest } from "@/components/editor/auth/AuthRequest"
+import { AuthRequest } from '@/components/editor/auth/AuthRequest';
 
 const Dashboard = () => {
     return (
@@ -10,4 +10,4 @@ const Dashboard = () => {
     );
 };
 
-export default Dashboard
+export default Dashboard;

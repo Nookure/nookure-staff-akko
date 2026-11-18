@@ -1,4 +1,6 @@
 import { AuthRequest } from '@/components/editor/auth/AuthRequest';
+import { EditorSidebar } from '@/components/navigation/EditorSidebar';
+import EditorHeader from '@/components/navigation/Header';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 import { Toaster } from '@/components/ui/toast';
 import { DaianaClientProvider } from '@/context/daiana/DaianaClientProvider';
@@ -16,9 +18,9 @@ const Layout = () => {
                     } as React.CSSProperties
                 }
             >
-                {/* EditorSidebar */}
+                <EditorSidebar variant='inset' />
                 <SidebarInset>
-                    {/* Editor Header */}
+                    <EditorHeader />
                     <Outlet />
                 </SidebarInset>
             </SidebarProvider>

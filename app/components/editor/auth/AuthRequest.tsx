@@ -3,8 +3,9 @@ import { CodeBlock } from '@/components/ui/code-block';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Spinner } from '@/components/ui/spinner';
-import { useDaiana, usePacketListener } from '@/hooks/daiana';
-import { AuthKey } from '@/protocol/auth';
+import { useDaiana, usePacketListener, useTrustedPacketListener } from '@/hooks/daiana';
+import { AuthComplete, AuthKey } from '@/protocol/auth';
+import { useUserStore } from '@/store/user-store';
 import { DaianaClient, deriveWebSocketUrl, isValidUuid } from 'daiana4ts';
 import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router';
@@ -18,6 +19,8 @@ export const AuthRequest = () => {
 
     const { daianaClient, setDaianaClient, isConnected, packetListener } = useDaiana();
     const { serverApi } = useDaiana();
+
+    const setUser = useUserStore((state) => state.setUser);
 
     const SERVER_URL = import.meta.env.VITE_DAIANA_HOST || 'https://daiana.nookure.com';
 
@@ -34,6 +37,12 @@ export const AuthRequest = () => {
 
         setKey(packet.key);
         serverApi?.setServerId(serverId);
+    });
+
+    useTrustedPacketListener(AuthComplete, (packet) => {
+        setUser(packet);
+        console.log('Authenticated successfully. User info:', packet);
+        setAuthenticated(true);
     });
 
     useEffect(() => {

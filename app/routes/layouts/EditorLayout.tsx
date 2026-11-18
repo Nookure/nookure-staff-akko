@@ -1,4 +1,5 @@
 import { AuthRequest } from '@/components/editor/auth/AuthRequest';
+import { GlobalListeners } from '@/components/editor/GlobalListeners';
 import { EditorSidebar } from '@/components/navigation/EditorSidebar';
 import EditorHeader from '@/components/navigation/Header';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
@@ -10,6 +11,7 @@ const Layout = () => {
     return (
         <DaianaClientProvider>
             <AuthRequest />
+            <GlobalListeners />
             <SidebarProvider
                 style={
                     {

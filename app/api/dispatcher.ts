@@ -94,17 +94,19 @@ export class PacketDispatcher implements PacketListenerApi {
                     const result = listener(parsedPacket, requestIdStr);
 
                     if (result instanceof Promise) {
-                        futures.push(result.catch(err => {
-                            console.error(`Async error in listener for ${registryEntry.name}`, err)
-                        }))
+                        futures.push(
+                            result.catch((err) => {
+                                console.error(`Async error in listener for ${registryEntry.name}`, err);
+                            })
+                        );
                     }
                 } catch (error) {
-                    console.error(`Sync error invoking listener for ${registryEntry.name}`, error)
+                    console.error(`Sync error invoking listener for ${registryEntry.name}`, error);
                 }
             }
 
             if (futures.length > 0) {
-                await Promise.all(futures)
+                await Promise.all(futures);
             }
         }
     }

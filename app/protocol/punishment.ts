@@ -5,3041 +5,3013 @@
 // source: punishment.proto
 
 /* eslint-disable */
-import { BinaryReader, BinaryWriter } from '@bufbuild/protobuf/wire';
-import { ActionEntry, ActionPlayer } from './action';
+import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
+import { ActionEntry, ActionPlayer } from "./action";
 
-export const protobufPackage = 'com.nookure.staff.api.proto';
+export const protobufPackage = "com.nookure.staff.api.proto";
 
-export const protobufFileName = 'punishment.proto';
+export const protobufFileName = "punishment.proto";
 
 export enum PunishmentType {
-    PUNISHMENT_TYPE_UNKNOWN = 0,
-    BAN = 1,
-    TEMP_BAN = 2,
-    MUTE = 3,
-    TEMP_MUTE = 4,
-    WARN = 5,
-    KICK = 6,
-    IP_BAN = 7,
-    IP_MUTE = 8,
-    UNRECOGNIZED = -1,
+  PUNISHMENT_TYPE_UNKNOWN = 0,
+  BAN = 1,
+  TEMP_BAN = 2,
+  MUTE = 3,
+  TEMP_MUTE = 4,
+  WARN = 5,
+  KICK = 6,
+  IP_BAN = 7,
+  IP_MUTE = 8,
+  UNRECOGNIZED = -1,
 }
 
 export function punishmentTypeFromJSON(object: any): PunishmentType {
-    switch (object) {
-        case 0:
-        case 'PUNISHMENT_TYPE_UNKNOWN':
-            return PunishmentType.PUNISHMENT_TYPE_UNKNOWN;
-        case 1:
-        case 'BAN':
-            return PunishmentType.BAN;
-        case 2:
-        case 'TEMP_BAN':
-            return PunishmentType.TEMP_BAN;
-        case 3:
-        case 'MUTE':
-            return PunishmentType.MUTE;
-        case 4:
-        case 'TEMP_MUTE':
-            return PunishmentType.TEMP_MUTE;
-        case 5:
-        case 'WARN':
-            return PunishmentType.WARN;
-        case 6:
-        case 'KICK':
-            return PunishmentType.KICK;
-        case 7:
-        case 'IP_BAN':
-            return PunishmentType.IP_BAN;
-        case 8:
-        case 'IP_MUTE':
-            return PunishmentType.IP_MUTE;
-        case -1:
-        case 'UNRECOGNIZED':
-        default:
-            return PunishmentType.UNRECOGNIZED;
-    }
+  switch (object) {
+    case 0:
+    case "PUNISHMENT_TYPE_UNKNOWN":
+      return PunishmentType.PUNISHMENT_TYPE_UNKNOWN;
+    case 1:
+    case "BAN":
+      return PunishmentType.BAN;
+    case 2:
+    case "TEMP_BAN":
+      return PunishmentType.TEMP_BAN;
+    case 3:
+    case "MUTE":
+      return PunishmentType.MUTE;
+    case 4:
+    case "TEMP_MUTE":
+      return PunishmentType.TEMP_MUTE;
+    case 5:
+    case "WARN":
+      return PunishmentType.WARN;
+    case 6:
+    case "KICK":
+      return PunishmentType.KICK;
+    case 7:
+    case "IP_BAN":
+      return PunishmentType.IP_BAN;
+    case 8:
+    case "IP_MUTE":
+      return PunishmentType.IP_MUTE;
+    case -1:
+    case "UNRECOGNIZED":
+    default:
+      return PunishmentType.UNRECOGNIZED;
+  }
 }
 
 export function punishmentTypeToJSON(object: PunishmentType): string {
-    switch (object) {
-        case PunishmentType.PUNISHMENT_TYPE_UNKNOWN:
-            return 'PUNISHMENT_TYPE_UNKNOWN';
-        case PunishmentType.BAN:
-            return 'BAN';
-        case PunishmentType.TEMP_BAN:
-            return 'TEMP_BAN';
-        case PunishmentType.MUTE:
-            return 'MUTE';
-        case PunishmentType.TEMP_MUTE:
-            return 'TEMP_MUTE';
-        case PunishmentType.WARN:
-            return 'WARN';
-        case PunishmentType.KICK:
-            return 'KICK';
-        case PunishmentType.IP_BAN:
-            return 'IP_BAN';
-        case PunishmentType.IP_MUTE:
-            return 'IP_MUTE';
-        case PunishmentType.UNRECOGNIZED:
-        default:
-            return 'UNRECOGNIZED';
-    }
+  switch (object) {
+    case PunishmentType.PUNISHMENT_TYPE_UNKNOWN:
+      return "PUNISHMENT_TYPE_UNKNOWN";
+    case PunishmentType.BAN:
+      return "BAN";
+    case PunishmentType.TEMP_BAN:
+      return "TEMP_BAN";
+    case PunishmentType.MUTE:
+      return "MUTE";
+    case PunishmentType.TEMP_MUTE:
+      return "TEMP_MUTE";
+    case PunishmentType.WARN:
+      return "WARN";
+    case PunishmentType.KICK:
+      return "KICK";
+    case PunishmentType.IP_BAN:
+      return "IP_BAN";
+    case PunishmentType.IP_MUTE:
+      return "IP_MUTE";
+    case PunishmentType.UNRECOGNIZED:
+    default:
+      return "UNRECOGNIZED";
+  }
 }
 
 export enum EvidenceType {
-    EVIDENCE_TYPE_UNKNOWN = 0,
-    IMAGE_URL = 1,
-    S3_OBJECT = 2,
-    ACTION_LOGS = 3,
-    TEXT_NOTE = 4,
-    UNRECOGNIZED = -1,
+  EVIDENCE_TYPE_UNKNOWN = 0,
+  IMAGE_URL = 1,
+  S3_OBJECT = 2,
+  ACTION_LOGS = 3,
+  TEXT_NOTE = 4,
+  UNRECOGNIZED = -1,
 }
 
 export function evidenceTypeFromJSON(object: any): EvidenceType {
-    switch (object) {
-        case 0:
-        case 'EVIDENCE_TYPE_UNKNOWN':
-            return EvidenceType.EVIDENCE_TYPE_UNKNOWN;
-        case 1:
-        case 'IMAGE_URL':
-            return EvidenceType.IMAGE_URL;
-        case 2:
-        case 'S3_OBJECT':
-            return EvidenceType.S3_OBJECT;
-        case 3:
-        case 'ACTION_LOGS':
-            return EvidenceType.ACTION_LOGS;
-        case 4:
-        case 'TEXT_NOTE':
-            return EvidenceType.TEXT_NOTE;
-        case -1:
-        case 'UNRECOGNIZED':
-        default:
-            return EvidenceType.UNRECOGNIZED;
-    }
+  switch (object) {
+    case 0:
+    case "EVIDENCE_TYPE_UNKNOWN":
+      return EvidenceType.EVIDENCE_TYPE_UNKNOWN;
+    case 1:
+    case "IMAGE_URL":
+      return EvidenceType.IMAGE_URL;
+    case 2:
+    case "S3_OBJECT":
+      return EvidenceType.S3_OBJECT;
+    case 3:
+    case "ACTION_LOGS":
+      return EvidenceType.ACTION_LOGS;
+    case 4:
+    case "TEXT_NOTE":
+      return EvidenceType.TEXT_NOTE;
+    case -1:
+    case "UNRECOGNIZED":
+    default:
+      return EvidenceType.UNRECOGNIZED;
+  }
 }
 
 export function evidenceTypeToJSON(object: EvidenceType): string {
-    switch (object) {
-        case EvidenceType.EVIDENCE_TYPE_UNKNOWN:
-            return 'EVIDENCE_TYPE_UNKNOWN';
-        case EvidenceType.IMAGE_URL:
-            return 'IMAGE_URL';
-        case EvidenceType.S3_OBJECT:
-            return 'S3_OBJECT';
-        case EvidenceType.ACTION_LOGS:
-            return 'ACTION_LOGS';
-        case EvidenceType.TEXT_NOTE:
-            return 'TEXT_NOTE';
-        case EvidenceType.UNRECOGNIZED:
-        default:
-            return 'UNRECOGNIZED';
-    }
+  switch (object) {
+    case EvidenceType.EVIDENCE_TYPE_UNKNOWN:
+      return "EVIDENCE_TYPE_UNKNOWN";
+    case EvidenceType.IMAGE_URL:
+      return "IMAGE_URL";
+    case EvidenceType.S3_OBJECT:
+      return "S3_OBJECT";
+    case EvidenceType.ACTION_LOGS:
+      return "ACTION_LOGS";
+    case EvidenceType.TEXT_NOTE:
+      return "TEXT_NOTE";
+    case EvidenceType.UNRECOGNIZED:
+    default:
+      return "UNRECOGNIZED";
+  }
 }
 
 /** 0x18 (Clientbound Broadcast) */
 export enum PunishmentNotificationType {
-    NOTIFICATION_UNKNOWN = 0,
-    PUNISHMENT_CREATED = 1,
-    PUNISHMENT_PARDONED = 2,
-    EVIDENCE_ADDED = 3,
-    EVIDENCE_REMOVED = 4,
-    DEADLINE_EXPIRED = 5,
-    UNRECOGNIZED = -1,
+  NOTIFICATION_UNKNOWN = 0,
+  PUNISHMENT_CREATED = 1,
+  PUNISHMENT_PARDONED = 2,
+  EVIDENCE_ADDED = 3,
+  EVIDENCE_REMOVED = 4,
+  DEADLINE_EXPIRED = 5,
+  UNRECOGNIZED = -1,
 }
 
 export function punishmentNotificationTypeFromJSON(object: any): PunishmentNotificationType {
-    switch (object) {
-        case 0:
-        case 'NOTIFICATION_UNKNOWN':
-            return PunishmentNotificationType.NOTIFICATION_UNKNOWN;
-        case 1:
-        case 'PUNISHMENT_CREATED':
-            return PunishmentNotificationType.PUNISHMENT_CREATED;
-        case 2:
-        case 'PUNISHMENT_PARDONED':
-            return PunishmentNotificationType.PUNISHMENT_PARDONED;
-        case 3:
-        case 'EVIDENCE_ADDED':
-            return PunishmentNotificationType.EVIDENCE_ADDED;
-        case 4:
-        case 'EVIDENCE_REMOVED':
-            return PunishmentNotificationType.EVIDENCE_REMOVED;
-        case 5:
-        case 'DEADLINE_EXPIRED':
-            return PunishmentNotificationType.DEADLINE_EXPIRED;
-        case -1:
-        case 'UNRECOGNIZED':
-        default:
-            return PunishmentNotificationType.UNRECOGNIZED;
-    }
+  switch (object) {
+    case 0:
+    case "NOTIFICATION_UNKNOWN":
+      return PunishmentNotificationType.NOTIFICATION_UNKNOWN;
+    case 1:
+    case "PUNISHMENT_CREATED":
+      return PunishmentNotificationType.PUNISHMENT_CREATED;
+    case 2:
+    case "PUNISHMENT_PARDONED":
+      return PunishmentNotificationType.PUNISHMENT_PARDONED;
+    case 3:
+    case "EVIDENCE_ADDED":
+      return PunishmentNotificationType.EVIDENCE_ADDED;
+    case 4:
+    case "EVIDENCE_REMOVED":
+      return PunishmentNotificationType.EVIDENCE_REMOVED;
+    case 5:
+    case "DEADLINE_EXPIRED":
+      return PunishmentNotificationType.DEADLINE_EXPIRED;
+    case -1:
+    case "UNRECOGNIZED":
+    default:
+      return PunishmentNotificationType.UNRECOGNIZED;
+  }
 }
 
 export function punishmentNotificationTypeToJSON(object: PunishmentNotificationType): string {
-    switch (object) {
-        case PunishmentNotificationType.NOTIFICATION_UNKNOWN:
-            return 'NOTIFICATION_UNKNOWN';
-        case PunishmentNotificationType.PUNISHMENT_CREATED:
-            return 'PUNISHMENT_CREATED';
-        case PunishmentNotificationType.PUNISHMENT_PARDONED:
-            return 'PUNISHMENT_PARDONED';
-        case PunishmentNotificationType.EVIDENCE_ADDED:
-            return 'EVIDENCE_ADDED';
-        case PunishmentNotificationType.EVIDENCE_REMOVED:
-            return 'EVIDENCE_REMOVED';
-        case PunishmentNotificationType.DEADLINE_EXPIRED:
-            return 'DEADLINE_EXPIRED';
-        case PunishmentNotificationType.UNRECOGNIZED:
-        default:
-            return 'UNRECOGNIZED';
-    }
+  switch (object) {
+    case PunishmentNotificationType.NOTIFICATION_UNKNOWN:
+      return "NOTIFICATION_UNKNOWN";
+    case PunishmentNotificationType.PUNISHMENT_CREATED:
+      return "PUNISHMENT_CREATED";
+    case PunishmentNotificationType.PUNISHMENT_PARDONED:
+      return "PUNISHMENT_PARDONED";
+    case PunishmentNotificationType.EVIDENCE_ADDED:
+      return "EVIDENCE_ADDED";
+    case PunishmentNotificationType.EVIDENCE_REMOVED:
+      return "EVIDENCE_REMOVED";
+    case PunishmentNotificationType.DEADLINE_EXPIRED:
+      return "DEADLINE_EXPIRED";
+    case PunishmentNotificationType.UNRECOGNIZED:
+    default:
+      return "UNRECOGNIZED";
+  }
 }
 
 export interface PunishmentEvidenceEntry {
-    id: number;
-    type: EvidenceType;
-    evidenceUrl: string;
-    s3Key?: string | undefined;
-    attachedActionIds: number[];
-    attachedActions: ActionEntry[];
-    note?: string | undefined;
-    createdBy?: ActionPlayer | undefined;
-    createdAt: number;
+  id: number;
+  type: EvidenceType;
+  evidenceUrl: string;
+  s3Key?: string | undefined;
+  attachedActionIds: number[];
+  attachedActions: ActionEntry[];
+  note?: string | undefined;
+  createdBy?: ActionPlayer | undefined;
+  createdAt: number;
 }
 
 export interface PunishmentEntry {
-    id: number;
-    type: PunishmentType;
-    target?: ActionPlayer | undefined;
-    targetIp?: string | undefined;
-    punisher?: ActionPlayer | undefined;
-    punisherName: string;
-    reason: string;
-    createdAt: number;
-    expiresAt?: number | undefined;
-    active: boolean;
-    silent: boolean;
-    serverName: string;
-    pardonReason?: string | undefined;
-    pardonedBy?: ActionPlayer | undefined;
-    pardonedAt?: number | undefined;
-    requiresEvidence: boolean;
-    evidenceDeadline?: number | undefined;
-    triggeredByWarnId?: number | undefined;
-    evidences: PunishmentEvidenceEntry[];
-    category?: string | undefined;
+  id: number;
+  type: PunishmentType;
+  target?: ActionPlayer | undefined;
+  targetIp?: string | undefined;
+  punisher?: ActionPlayer | undefined;
+  punisherName: string;
+  reason: string;
+  createdAt: number;
+  expiresAt?: number | undefined;
+  active: boolean;
+  silent: boolean;
+  serverName: string;
+  pardonReason?: string | undefined;
+  pardonedBy?: ActionPlayer | undefined;
+  pardonedAt?: number | undefined;
+  requiresEvidence: boolean;
+  evidenceDeadline?: number | undefined;
+  triggeredByWarnId?: number | undefined;
+  evidences: PunishmentEvidenceEntry[];
+  category?: string | undefined;
 }
 
 export interface PunishmentPagination {
-    page: number;
-    pageSize: number;
-    totalPages: number;
-    totalElements: number;
-    hasNext: boolean;
-    hasPrevious: boolean;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+  totalElements: number;
+  hasNext: boolean;
+  hasPrevious: boolean;
 }
 
 /** 0x12 (Serverbound) */
 export interface PunishmentQueryRequest {
-    playerUuid?: string | undefined;
-    playerName?: string | undefined;
-    targetIp?: string | undefined;
-    type?: PunishmentType | undefined;
-    active?: boolean | undefined;
-    requiresEvidence?: boolean | undefined;
-    punisherName?: string | undefined;
-    serverName?: string | undefined;
-    fromTimestamp?: number | undefined;
-    toTimestamp?: number | undefined;
-    page: number;
-    pageSize: number;
+  playerUuid?: string | undefined;
+  playerName?: string | undefined;
+  targetIp?: string | undefined;
+  type?: PunishmentType | undefined;
+  active?: boolean | undefined;
+  requiresEvidence?: boolean | undefined;
+  punisherName?: string | undefined;
+  serverName?: string | undefined;
+  fromTimestamp?: number | undefined;
+  toTimestamp?: number | undefined;
+  page: number;
+  pageSize: number;
 }
 
 /** 0x12 (Clientbound) */
 export interface PunishmentQueryResponse {
-    punishments: PunishmentEntry[];
-    pagination: PunishmentPagination | undefined;
+  punishments: PunishmentEntry[];
+  pagination: PunishmentPagination | undefined;
 }
 
 /** 0x13 (Serverbound) */
 export interface CreatePunishmentRequest {
-    target: string;
-    type: PunishmentType;
-    reason: string;
-    durationSeconds?: number | undefined;
-    silent: boolean;
-    serverName?: string | undefined;
-    category?: string | undefined;
-    initialEvidenceUrl?: string | undefined;
-    initialEvidenceNote?: string | undefined;
-    attachedActionIds: number[];
+  target: string;
+  type: PunishmentType;
+  reason: string;
+  durationSeconds?: number | undefined;
+  silent: boolean;
+  serverName?: string | undefined;
+  category?: string | undefined;
+  initialEvidenceUrl?: string | undefined;
+  initialEvidenceNote?: string | undefined;
+  attachedActionIds: number[];
 }
 
 /** 0x13 (Clientbound) */
 export interface CreatePunishmentResponse {
-    success: boolean;
-    errorMessage?: string | undefined;
-    punishment?: PunishmentEntry | undefined;
+  success: boolean;
+  errorMessage?: string | undefined;
+  punishment?: PunishmentEntry | undefined;
 }
 
 /** 0x14 (Serverbound) */
 export interface PardonPunishmentRequest {
-    punishmentId: number;
-    reason?: string | undefined;
-    silent: boolean;
+  punishmentId: number;
+  reason?: string | undefined;
+  silent: boolean;
 }
 
 /** 0x14 (Clientbound) */
 export interface PardonPunishmentResponse {
-    success: boolean;
-    errorMessage?: string | undefined;
-    punishment?: PunishmentEntry | undefined;
+  success: boolean;
+  errorMessage?: string | undefined;
+  punishment?: PunishmentEntry | undefined;
 }
 
 /** 0x15 (Serverbound) */
 export interface EvidencePresignedUploadRequest {
-    punishmentId: number;
-    contentType: string;
-    contentLength: number;
+  punishmentId: number;
+  contentType: string;
+  contentLength: number;
 }
 
 /** 0x15 (Clientbound) */
 export interface EvidencePresignedUploadResponse {
-    success: boolean;
-    errorMessage?: string | undefined;
-    uploadUrl?: string | undefined;
-    objectKey?: string | undefined;
-    expiresInSeconds?: number | undefined;
+  success: boolean;
+  errorMessage?: string | undefined;
+  uploadUrl?: string | undefined;
+  objectKey?: string | undefined;
+  expiresInSeconds?: number | undefined;
 }
 
 /** 0x16 (Serverbound) */
 export interface EvidenceConfirmUploadRequest {
-    punishmentId: number;
-    objectKey: string;
-    type: EvidenceType;
-    note?: string | undefined;
-    attachedActionIds: number[];
+  punishmentId: number;
+  objectKey: string;
+  type: EvidenceType;
+  note?: string | undefined;
+  attachedActionIds: number[];
 }
 
 /** 0x16 (Clientbound) */
 export interface EvidenceConfirmUploadResponse {
-    success: boolean;
-    errorMessage?: string | undefined;
-    evidence?: PunishmentEvidenceEntry | undefined;
+  success: boolean;
+  errorMessage?: string | undefined;
+  evidence?: PunishmentEvidenceEntry | undefined;
 }
 
 /** 0x17 (Serverbound) */
 export interface RemoveEvidenceRequest {
-    punishmentId: number;
-    evidenceId: number;
+  punishmentId: number;
+  evidenceId: number;
 }
 
 /** 0x17 (Clientbound) */
 export interface RemoveEvidenceResponse {
-    success: boolean;
-    errorMessage?: string | undefined;
+  success: boolean;
+  errorMessage?: string | undefined;
 }
 
 export interface PunishmentNotification {
-    type: PunishmentNotificationType;
-    punishment: PunishmentEntry | undefined;
+  type: PunishmentNotificationType;
+  punishment: PunishmentEntry | undefined;
 }
 
 function createBasePunishmentEvidenceEntry(): PunishmentEvidenceEntry {
-    return {
-        id: 0,
-        type: 0,
-        evidenceUrl: '',
-        s3Key: undefined,
-        attachedActionIds: [],
-        attachedActions: [],
-        note: undefined,
-        createdBy: undefined,
-        createdAt: 0,
-    };
+  return {
+    id: 0,
+    type: 0,
+    evidenceUrl: "",
+    s3Key: undefined,
+    attachedActionIds: [],
+    attachedActions: [],
+    note: undefined,
+    createdBy: undefined,
+    createdAt: 0,
+  };
 }
 
 export const PunishmentEvidenceEntry: MessageFns<PunishmentEvidenceEntry> = {
-    encode(message: PunishmentEvidenceEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-        if (message.id !== 0) {
-            writer.uint32(8).int64(message.id);
-        }
-        if (message.type !== 0) {
-            writer.uint32(16).int32(message.type);
-        }
-        if (message.evidenceUrl !== '') {
-            writer.uint32(26).string(message.evidenceUrl);
-        }
-        if (message.s3Key !== undefined) {
-            writer.uint32(34).string(message.s3Key);
-        }
-        if (message.attachedActionIds.length !== 0) {
-            writer.uint32(42).fork();
-            for (const v of message.attachedActionIds) {
-                writer.int64(v);
+  encode(message: PunishmentEvidenceEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.id !== 0) {
+      writer.uint32(8).int64(message.id);
+    }
+    if (message.type !== 0) {
+      writer.uint32(16).int32(message.type);
+    }
+    if (message.evidenceUrl !== "") {
+      writer.uint32(26).string(message.evidenceUrl);
+    }
+    if (message.s3Key !== undefined) {
+      writer.uint32(34).string(message.s3Key);
+    }
+    if (message.attachedActionIds.length !== 0) {
+      writer.uint32(42).fork();
+      for (const v of message.attachedActionIds) {
+        writer.int64(v);
+      }
+      writer.join();
+    }
+    for (const v of message.attachedActions) {
+      ActionEntry.encode(v!, writer.uint32(50).fork()).join();
+    }
+    if (message.note !== undefined) {
+      writer.uint32(58).string(message.note);
+    }
+    if (message.createdBy !== undefined) {
+      ActionPlayer.encode(message.createdBy, writer.uint32(66).fork()).join();
+    }
+    if (message.createdAt !== 0) {
+      writer.uint32(72).int64(message.createdAt);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): PunishmentEvidenceEntry {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBasePunishmentEvidenceEntry();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 8) {
+              break;
             }
-            writer.join();
-        }
-        for (const v of message.attachedActions) {
-            ActionEntry.encode(v!, writer.uint32(50).fork()).join();
-        }
-        if (message.note !== undefined) {
-            writer.uint32(58).string(message.note);
-        }
-        if (message.createdBy !== undefined) {
-            ActionPlayer.encode(message.createdBy, writer.uint32(66).fork()).join();
-        }
-        if (message.createdAt !== 0) {
-            writer.uint32(72).int64(message.createdAt);
-        }
-        return writer;
-    },
 
-    decode(input: BinaryReader | Uint8Array, length?: number): PunishmentEvidenceEntry {
-        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-        if (previousRecursionDepth >= 100) {
-            throw new globalThis.Error('protobuf decode recursion limit exceeded');
-        }
-        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-        try {
-            const end = length === undefined ? reader.len : reader.pos + length;
-            const message = createBasePunishmentEvidenceEntry();
-            while (reader.pos < end) {
-                const tag = reader.uint32();
-                switch (tag >>> 3) {
-                    case 1: {
-                        if (tag !== 8) {
-                            break;
-                        }
-
-                        message.id = longToNumber(reader.int64());
-                        continue;
-                    }
-                    case 2: {
-                        if (tag !== 16) {
-                            break;
-                        }
-
-                        message.type = reader.int32() as any;
-                        continue;
-                    }
-                    case 3: {
-                        if (tag !== 26) {
-                            break;
-                        }
-
-                        message.evidenceUrl = reader.string();
-                        continue;
-                    }
-                    case 4: {
-                        if (tag !== 34) {
-                            break;
-                        }
-
-                        message.s3Key = reader.string();
-                        continue;
-                    }
-                    case 5: {
-                        if (tag === 40) {
-                            message.attachedActionIds.push(longToNumber(reader.int64()));
-
-                            continue;
-                        }
-
-                        if (tag === 42) {
-                            const end2 = reader.uint32() + reader.pos;
-                            while (reader.pos < end2) {
-                                message.attachedActionIds.push(longToNumber(reader.int64()));
-                            }
-
-                            continue;
-                        }
-
-                        break;
-                    }
-                    case 6: {
-                        if (tag !== 50) {
-                            break;
-                        }
-
-                        message.attachedActions.push(ActionEntry.decode(reader, reader.uint32()));
-                        continue;
-                    }
-                    case 7: {
-                        if (tag !== 58) {
-                            break;
-                        }
-
-                        message.note = reader.string();
-                        continue;
-                    }
-                    case 8: {
-                        if (tag !== 66) {
-                            break;
-                        }
-
-                        message.createdBy = ActionPlayer.decode(reader, reader.uint32());
-                        continue;
-                    }
-                    case 9: {
-                        if (tag !== 72) {
-                            break;
-                        }
-
-                        message.createdAt = longToNumber(reader.int64());
-                        continue;
-                    }
-                }
-                if ((tag & 7) === 4 || tag === 0) {
-                    break;
-                }
-                reader.skip(tag & 7);
+            message.id = longToNumber(reader.int64());
+            continue;
+          }
+          case 2: {
+            if (tag !== 16) {
+              break;
             }
-            return message;
-        } finally {
-            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-        }
-    },
 
-    fromJSON(object: any): PunishmentEvidenceEntry {
-        return {
-            id: isSet(object.id) ? globalThis.Number(object.id) : 0,
-            type: isSet(object.type) ? evidenceTypeFromJSON(object.type) : 0,
-            evidenceUrl: isSet(object.evidenceUrl)
-                ? globalThis.String(object.evidenceUrl)
-                : isSet(object.evidence_url)
-                  ? globalThis.String(object.evidence_url)
-                  : '',
-            s3Key: isSet(object.s3Key)
-                ? globalThis.String(object.s3Key)
-                : isSet(object.s3_key)
-                  ? globalThis.String(object.s3_key)
-                  : undefined,
-            attachedActionIds: globalThis.Array.isArray(object?.attachedActionIds)
-                ? object.attachedActionIds.map((e: any) => globalThis.Number(e))
-                : globalThis.Array.isArray(object?.attached_action_ids)
-                  ? object.attached_action_ids.map((e: any) => globalThis.Number(e))
-                  : [],
-            attachedActions: globalThis.Array.isArray(object?.attachedActions)
-                ? object.attachedActions.map((e: any) => ActionEntry.fromJSON(e))
-                : globalThis.Array.isArray(object?.attached_actions)
-                  ? object.attached_actions.map((e: any) => ActionEntry.fromJSON(e))
-                  : [],
-            note: isSet(object.note) ? globalThis.String(object.note) : undefined,
-            createdBy: isSet(object.createdBy)
-                ? ActionPlayer.fromJSON(object.createdBy)
-                : isSet(object.created_by)
-                  ? ActionPlayer.fromJSON(object.created_by)
-                  : undefined,
-            createdAt: isSet(object.createdAt)
-                ? globalThis.Number(object.createdAt)
-                : isSet(object.created_at)
-                  ? globalThis.Number(object.created_at)
-                  : 0,
-        };
-    },
+            message.type = reader.int32() as any;
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
 
-    toJSON(message: PunishmentEvidenceEntry): unknown {
-        const obj: any = {};
-        if (message.id !== 0) {
-            obj.id = Math.round(message.id);
-        }
-        if (message.type !== 0) {
-            obj.type = evidenceTypeToJSON(message.type);
-        }
-        if (message.evidenceUrl !== '') {
-            obj.evidenceUrl = message.evidenceUrl;
-        }
-        if (message.s3Key !== undefined) {
-            obj.s3Key = message.s3Key;
-        }
-        if (message.attachedActionIds?.length) {
-            obj.attachedActionIds = message.attachedActionIds.map((e) => Math.round(e));
-        }
-        if (message.attachedActions?.length) {
-            obj.attachedActions = message.attachedActions.map((e) => ActionEntry.toJSON(e));
-        }
-        if (message.note !== undefined) {
-            obj.note = message.note;
-        }
-        if (message.createdBy !== undefined) {
-            obj.createdBy = ActionPlayer.toJSON(message.createdBy);
-        }
-        if (message.createdAt !== 0) {
-            obj.createdAt = Math.round(message.createdAt);
-        }
-        return obj;
-    },
+            message.evidenceUrl = reader.string();
+            continue;
+          }
+          case 4: {
+            if (tag !== 34) {
+              break;
+            }
 
-    create<I extends Exact<DeepPartial<PunishmentEvidenceEntry>, I>>(base?: I): PunishmentEvidenceEntry {
-        return PunishmentEvidenceEntry.fromPartial(base ?? ({} as any));
-    },
-    fromPartial<I extends Exact<DeepPartial<PunishmentEvidenceEntry>, I>>(object: I): PunishmentEvidenceEntry {
-        const message = createBasePunishmentEvidenceEntry();
-        message.id = object.id ?? 0;
-        message.type = object.type ?? 0;
-        message.evidenceUrl = object.evidenceUrl ?? '';
-        message.s3Key = object.s3Key ?? undefined;
-        message.attachedActionIds = object.attachedActionIds?.map((e) => e) || [];
-        message.attachedActions = object.attachedActions?.map((e) => ActionEntry.fromPartial(e)) || [];
-        message.note = object.note ?? undefined;
-        message.createdBy =
-            object.createdBy !== undefined && object.createdBy !== null
-                ? ActionPlayer.fromPartial(object.createdBy)
-                : undefined;
-        message.createdAt = object.createdAt ?? 0;
-        return message;
-    },
+            message.s3Key = reader.string();
+            continue;
+          }
+          case 5: {
+            if (tag === 40) {
+              message.attachedActionIds.push(longToNumber(reader.int64()));
+
+              continue;
+            }
+
+            if (tag === 42) {
+              const end2 = reader.uint32() + reader.pos;
+              while (reader.pos < end2) {
+                message.attachedActionIds.push(longToNumber(reader.int64()));
+              }
+
+              continue;
+            }
+
+            break;
+          }
+          case 6: {
+            if (tag !== 50) {
+              break;
+            }
+
+            message.attachedActions.push(ActionEntry.decode(reader, reader.uint32()));
+            continue;
+          }
+          case 7: {
+            if (tag !== 58) {
+              break;
+            }
+
+            message.note = reader.string();
+            continue;
+          }
+          case 8: {
+            if (tag !== 66) {
+              break;
+            }
+
+            message.createdBy = ActionPlayer.decode(reader, reader.uint32());
+            continue;
+          }
+          case 9: {
+            if (tag !== 72) {
+              break;
+            }
+
+            message.createdAt = longToNumber(reader.int64());
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): PunishmentEvidenceEntry {
+    return {
+      id: isSet(object.id) ? globalThis.Number(object.id) : 0,
+      type: isSet(object.type) ? evidenceTypeFromJSON(object.type) : 0,
+      evidenceUrl: isSet(object.evidenceUrl)
+        ? globalThis.String(object.evidenceUrl)
+        : isSet(object.evidence_url)
+        ? globalThis.String(object.evidence_url)
+        : "",
+      s3Key: isSet(object.s3Key)
+        ? globalThis.String(object.s3Key)
+        : isSet(object.s3_key)
+        ? globalThis.String(object.s3_key)
+        : undefined,
+      attachedActionIds: globalThis.Array.isArray(object?.attachedActionIds)
+        ? object.attachedActionIds.map((e: any) => globalThis.Number(e))
+        : globalThis.Array.isArray(object?.attached_action_ids)
+        ? object.attached_action_ids.map((e: any) => globalThis.Number(e))
+        : [],
+      attachedActions: globalThis.Array.isArray(object?.attachedActions)
+        ? object.attachedActions.map((e: any) => ActionEntry.fromJSON(e))
+        : globalThis.Array.isArray(object?.attached_actions)
+        ? object.attached_actions.map((e: any) => ActionEntry.fromJSON(e))
+        : [],
+      note: isSet(object.note) ? globalThis.String(object.note) : undefined,
+      createdBy: isSet(object.createdBy)
+        ? ActionPlayer.fromJSON(object.createdBy)
+        : isSet(object.created_by)
+        ? ActionPlayer.fromJSON(object.created_by)
+        : undefined,
+      createdAt: isSet(object.createdAt)
+        ? globalThis.Number(object.createdAt)
+        : isSet(object.created_at)
+        ? globalThis.Number(object.created_at)
+        : 0,
+    };
+  },
+
+  toJSON(message: PunishmentEvidenceEntry): unknown {
+    const obj: any = {};
+    if (message.id !== 0) {
+      obj.id = Math.round(message.id);
+    }
+    if (message.type !== 0) {
+      obj.type = evidenceTypeToJSON(message.type);
+    }
+    if (message.evidenceUrl !== "") {
+      obj.evidenceUrl = message.evidenceUrl;
+    }
+    if (message.s3Key !== undefined) {
+      obj.s3Key = message.s3Key;
+    }
+    if (message.attachedActionIds?.length) {
+      obj.attachedActionIds = message.attachedActionIds.map((e) => Math.round(e));
+    }
+    if (message.attachedActions?.length) {
+      obj.attachedActions = message.attachedActions.map((e) => ActionEntry.toJSON(e));
+    }
+    if (message.note !== undefined) {
+      obj.note = message.note;
+    }
+    if (message.createdBy !== undefined) {
+      obj.createdBy = ActionPlayer.toJSON(message.createdBy);
+    }
+    if (message.createdAt !== 0) {
+      obj.createdAt = Math.round(message.createdAt);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<PunishmentEvidenceEntry>, I>>(base?: I): PunishmentEvidenceEntry {
+    return PunishmentEvidenceEntry.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<PunishmentEvidenceEntry>, I>>(object: I): PunishmentEvidenceEntry {
+    const message = createBasePunishmentEvidenceEntry();
+    message.id = object.id ?? 0;
+    message.type = object.type ?? 0;
+    message.evidenceUrl = object.evidenceUrl ?? "";
+    message.s3Key = object.s3Key ?? undefined;
+    message.attachedActionIds = object.attachedActionIds?.map((e) => e) || [];
+    message.attachedActions = object.attachedActions?.map((e) => ActionEntry.fromPartial(e)) || [];
+    message.note = object.note ?? undefined;
+    message.createdBy = (object.createdBy !== undefined && object.createdBy !== null)
+      ? ActionPlayer.fromPartial(object.createdBy)
+      : undefined;
+    message.createdAt = object.createdAt ?? 0;
+    return message;
+  },
 };
 
 function createBasePunishmentEntry(): PunishmentEntry {
-    return {
-        id: 0,
-        type: 0,
-        target: undefined,
-        targetIp: undefined,
-        punisher: undefined,
-        punisherName: '',
-        reason: '',
-        createdAt: 0,
-        expiresAt: undefined,
-        active: false,
-        silent: false,
-        serverName: '',
-        pardonReason: undefined,
-        pardonedBy: undefined,
-        pardonedAt: undefined,
-        requiresEvidence: false,
-        evidenceDeadline: undefined,
-        triggeredByWarnId: undefined,
-        evidences: [],
-        category: undefined,
-    };
+  return {
+    id: 0,
+    type: 0,
+    target: undefined,
+    targetIp: undefined,
+    punisher: undefined,
+    punisherName: "",
+    reason: "",
+    createdAt: 0,
+    expiresAt: undefined,
+    active: false,
+    silent: false,
+    serverName: "",
+    pardonReason: undefined,
+    pardonedBy: undefined,
+    pardonedAt: undefined,
+    requiresEvidence: false,
+    evidenceDeadline: undefined,
+    triggeredByWarnId: undefined,
+    evidences: [],
+    category: undefined,
+  };
 }
 
 export const PunishmentEntry: MessageFns<PunishmentEntry> = {
-    encode(message: PunishmentEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-        if (message.id !== 0) {
-            writer.uint32(8).int64(message.id);
-        }
-        if (message.type !== 0) {
-            writer.uint32(16).int32(message.type);
-        }
-        if (message.target !== undefined) {
-            ActionPlayer.encode(message.target, writer.uint32(26).fork()).join();
-        }
-        if (message.targetIp !== undefined) {
-            writer.uint32(34).string(message.targetIp);
-        }
-        if (message.punisher !== undefined) {
-            ActionPlayer.encode(message.punisher, writer.uint32(42).fork()).join();
-        }
-        if (message.punisherName !== '') {
-            writer.uint32(50).string(message.punisherName);
-        }
-        if (message.reason !== '') {
-            writer.uint32(58).string(message.reason);
-        }
-        if (message.createdAt !== 0) {
-            writer.uint32(64).int64(message.createdAt);
-        }
-        if (message.expiresAt !== undefined) {
-            writer.uint32(72).int64(message.expiresAt);
-        }
-        if (message.active !== false) {
-            writer.uint32(80).bool(message.active);
-        }
-        if (message.silent !== false) {
-            writer.uint32(88).bool(message.silent);
-        }
-        if (message.serverName !== '') {
-            writer.uint32(98).string(message.serverName);
-        }
-        if (message.pardonReason !== undefined) {
-            writer.uint32(106).string(message.pardonReason);
-        }
-        if (message.pardonedBy !== undefined) {
-            ActionPlayer.encode(message.pardonedBy, writer.uint32(114).fork()).join();
-        }
-        if (message.pardonedAt !== undefined) {
-            writer.uint32(120).int64(message.pardonedAt);
-        }
-        if (message.requiresEvidence !== false) {
-            writer.uint32(128).bool(message.requiresEvidence);
-        }
-        if (message.evidenceDeadline !== undefined) {
-            writer.uint32(136).int64(message.evidenceDeadline);
-        }
-        if (message.triggeredByWarnId !== undefined) {
-            writer.uint32(144).int64(message.triggeredByWarnId);
-        }
-        for (const v of message.evidences) {
-            PunishmentEvidenceEntry.encode(v!, writer.uint32(154).fork()).join();
-        }
-        if (message.category !== undefined) {
-            writer.uint32(162).string(message.category);
-        }
-        return writer;
-    },
+  encode(message: PunishmentEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.id !== 0) {
+      writer.uint32(8).int64(message.id);
+    }
+    if (message.type !== 0) {
+      writer.uint32(16).int32(message.type);
+    }
+    if (message.target !== undefined) {
+      ActionPlayer.encode(message.target, writer.uint32(26).fork()).join();
+    }
+    if (message.targetIp !== undefined) {
+      writer.uint32(34).string(message.targetIp);
+    }
+    if (message.punisher !== undefined) {
+      ActionPlayer.encode(message.punisher, writer.uint32(42).fork()).join();
+    }
+    if (message.punisherName !== "") {
+      writer.uint32(50).string(message.punisherName);
+    }
+    if (message.reason !== "") {
+      writer.uint32(58).string(message.reason);
+    }
+    if (message.createdAt !== 0) {
+      writer.uint32(64).int64(message.createdAt);
+    }
+    if (message.expiresAt !== undefined) {
+      writer.uint32(72).int64(message.expiresAt);
+    }
+    if (message.active !== false) {
+      writer.uint32(80).bool(message.active);
+    }
+    if (message.silent !== false) {
+      writer.uint32(88).bool(message.silent);
+    }
+    if (message.serverName !== "") {
+      writer.uint32(98).string(message.serverName);
+    }
+    if (message.pardonReason !== undefined) {
+      writer.uint32(106).string(message.pardonReason);
+    }
+    if (message.pardonedBy !== undefined) {
+      ActionPlayer.encode(message.pardonedBy, writer.uint32(114).fork()).join();
+    }
+    if (message.pardonedAt !== undefined) {
+      writer.uint32(120).int64(message.pardonedAt);
+    }
+    if (message.requiresEvidence !== false) {
+      writer.uint32(128).bool(message.requiresEvidence);
+    }
+    if (message.evidenceDeadline !== undefined) {
+      writer.uint32(136).int64(message.evidenceDeadline);
+    }
+    if (message.triggeredByWarnId !== undefined) {
+      writer.uint32(144).int64(message.triggeredByWarnId);
+    }
+    for (const v of message.evidences) {
+      PunishmentEvidenceEntry.encode(v!, writer.uint32(154).fork()).join();
+    }
+    if (message.category !== undefined) {
+      writer.uint32(162).string(message.category);
+    }
+    return writer;
+  },
 
-    decode(input: BinaryReader | Uint8Array, length?: number): PunishmentEntry {
-        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-        if (previousRecursionDepth >= 100) {
-            throw new globalThis.Error('protobuf decode recursion limit exceeded');
-        }
-        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-        try {
-            const end = length === undefined ? reader.len : reader.pos + length;
-            const message = createBasePunishmentEntry();
-            while (reader.pos < end) {
-                const tag = reader.uint32();
-                switch (tag >>> 3) {
-                    case 1: {
-                        if (tag !== 8) {
-                            break;
-                        }
-
-                        message.id = longToNumber(reader.int64());
-                        continue;
-                    }
-                    case 2: {
-                        if (tag !== 16) {
-                            break;
-                        }
-
-                        message.type = reader.int32() as any;
-                        continue;
-                    }
-                    case 3: {
-                        if (tag !== 26) {
-                            break;
-                        }
-
-                        message.target = ActionPlayer.decode(reader, reader.uint32());
-                        continue;
-                    }
-                    case 4: {
-                        if (tag !== 34) {
-                            break;
-                        }
-
-                        message.targetIp = reader.string();
-                        continue;
-                    }
-                    case 5: {
-                        if (tag !== 42) {
-                            break;
-                        }
-
-                        message.punisher = ActionPlayer.decode(reader, reader.uint32());
-                        continue;
-                    }
-                    case 6: {
-                        if (tag !== 50) {
-                            break;
-                        }
-
-                        message.punisherName = reader.string();
-                        continue;
-                    }
-                    case 7: {
-                        if (tag !== 58) {
-                            break;
-                        }
-
-                        message.reason = reader.string();
-                        continue;
-                    }
-                    case 8: {
-                        if (tag !== 64) {
-                            break;
-                        }
-
-                        message.createdAt = longToNumber(reader.int64());
-                        continue;
-                    }
-                    case 9: {
-                        if (tag !== 72) {
-                            break;
-                        }
-
-                        message.expiresAt = longToNumber(reader.int64());
-                        continue;
-                    }
-                    case 10: {
-                        if (tag !== 80) {
-                            break;
-                        }
-
-                        message.active = reader.bool();
-                        continue;
-                    }
-                    case 11: {
-                        if (tag !== 88) {
-                            break;
-                        }
-
-                        message.silent = reader.bool();
-                        continue;
-                    }
-                    case 12: {
-                        if (tag !== 98) {
-                            break;
-                        }
-
-                        message.serverName = reader.string();
-                        continue;
-                    }
-                    case 13: {
-                        if (tag !== 106) {
-                            break;
-                        }
-
-                        message.pardonReason = reader.string();
-                        continue;
-                    }
-                    case 14: {
-                        if (tag !== 114) {
-                            break;
-                        }
-
-                        message.pardonedBy = ActionPlayer.decode(reader, reader.uint32());
-                        continue;
-                    }
-                    case 15: {
-                        if (tag !== 120) {
-                            break;
-                        }
-
-                        message.pardonedAt = longToNumber(reader.int64());
-                        continue;
-                    }
-                    case 16: {
-                        if (tag !== 128) {
-                            break;
-                        }
-
-                        message.requiresEvidence = reader.bool();
-                        continue;
-                    }
-                    case 17: {
-                        if (tag !== 136) {
-                            break;
-                        }
-
-                        message.evidenceDeadline = longToNumber(reader.int64());
-                        continue;
-                    }
-                    case 18: {
-                        if (tag !== 144) {
-                            break;
-                        }
-
-                        message.triggeredByWarnId = longToNumber(reader.int64());
-                        continue;
-                    }
-                    case 19: {
-                        if (tag !== 154) {
-                            break;
-                        }
-
-                        message.evidences.push(PunishmentEvidenceEntry.decode(reader, reader.uint32()));
-                        continue;
-                    }
-                    case 20: {
-                        if (tag !== 162) {
-                            break;
-                        }
-
-                        message.category = reader.string();
-                        continue;
-                    }
-                }
-                if ((tag & 7) === 4 || tag === 0) {
-                    break;
-                }
-                reader.skip(tag & 7);
+  decode(input: BinaryReader | Uint8Array, length?: number): PunishmentEntry {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBasePunishmentEntry();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 8) {
+              break;
             }
-            return message;
-        } finally {
-            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-        }
-    },
 
-    fromJSON(object: any): PunishmentEntry {
-        return {
-            id: isSet(object.id) ? globalThis.Number(object.id) : 0,
-            type: isSet(object.type) ? punishmentTypeFromJSON(object.type) : 0,
-            target: isSet(object.target) ? ActionPlayer.fromJSON(object.target) : undefined,
-            targetIp: isSet(object.targetIp)
-                ? globalThis.String(object.targetIp)
-                : isSet(object.target_ip)
-                  ? globalThis.String(object.target_ip)
-                  : undefined,
-            punisher: isSet(object.punisher) ? ActionPlayer.fromJSON(object.punisher) : undefined,
-            punisherName: isSet(object.punisherName)
-                ? globalThis.String(object.punisherName)
-                : isSet(object.punisher_name)
-                  ? globalThis.String(object.punisher_name)
-                  : '',
-            reason: isSet(object.reason) ? globalThis.String(object.reason) : '',
-            createdAt: isSet(object.createdAt)
-                ? globalThis.Number(object.createdAt)
-                : isSet(object.created_at)
-                  ? globalThis.Number(object.created_at)
-                  : 0,
-            expiresAt: isSet(object.expiresAt)
-                ? globalThis.Number(object.expiresAt)
-                : isSet(object.expires_at)
-                  ? globalThis.Number(object.expires_at)
-                  : undefined,
-            active: isSet(object.active) ? globalThis.Boolean(object.active) : false,
-            silent: isSet(object.silent) ? globalThis.Boolean(object.silent) : false,
-            serverName: isSet(object.serverName)
-                ? globalThis.String(object.serverName)
-                : isSet(object.server_name)
-                  ? globalThis.String(object.server_name)
-                  : '',
-            pardonReason: isSet(object.pardonReason)
-                ? globalThis.String(object.pardonReason)
-                : isSet(object.pardon_reason)
-                  ? globalThis.String(object.pardon_reason)
-                  : undefined,
-            pardonedBy: isSet(object.pardonedBy)
-                ? ActionPlayer.fromJSON(object.pardonedBy)
-                : isSet(object.pardoned_by)
-                  ? ActionPlayer.fromJSON(object.pardoned_by)
-                  : undefined,
-            pardonedAt: isSet(object.pardonedAt)
-                ? globalThis.Number(object.pardonedAt)
-                : isSet(object.pardoned_at)
-                  ? globalThis.Number(object.pardoned_at)
-                  : undefined,
-            requiresEvidence: isSet(object.requiresEvidence)
-                ? globalThis.Boolean(object.requiresEvidence)
-                : isSet(object.requires_evidence)
-                  ? globalThis.Boolean(object.requires_evidence)
-                  : false,
-            evidenceDeadline: isSet(object.evidenceDeadline)
-                ? globalThis.Number(object.evidenceDeadline)
-                : isSet(object.evidence_deadline)
-                  ? globalThis.Number(object.evidence_deadline)
-                  : undefined,
-            triggeredByWarnId: isSet(object.triggeredByWarnId)
-                ? globalThis.Number(object.triggeredByWarnId)
-                : isSet(object.triggered_by_warn_id)
-                  ? globalThis.Number(object.triggered_by_warn_id)
-                  : undefined,
-            evidences: globalThis.Array.isArray(object?.evidences)
-                ? object.evidences.map((e: any) => PunishmentEvidenceEntry.fromJSON(e))
-                : [],
-            category: isSet(object.category) ? globalThis.String(object.category) : undefined,
-        };
-    },
+            message.id = longToNumber(reader.int64());
+            continue;
+          }
+          case 2: {
+            if (tag !== 16) {
+              break;
+            }
 
-    toJSON(message: PunishmentEntry): unknown {
-        const obj: any = {};
-        if (message.id !== 0) {
-            obj.id = Math.round(message.id);
-        }
-        if (message.type !== 0) {
-            obj.type = punishmentTypeToJSON(message.type);
-        }
-        if (message.target !== undefined) {
-            obj.target = ActionPlayer.toJSON(message.target);
-        }
-        if (message.targetIp !== undefined) {
-            obj.targetIp = message.targetIp;
-        }
-        if (message.punisher !== undefined) {
-            obj.punisher = ActionPlayer.toJSON(message.punisher);
-        }
-        if (message.punisherName !== '') {
-            obj.punisherName = message.punisherName;
-        }
-        if (message.reason !== '') {
-            obj.reason = message.reason;
-        }
-        if (message.createdAt !== 0) {
-            obj.createdAt = Math.round(message.createdAt);
-        }
-        if (message.expiresAt !== undefined) {
-            obj.expiresAt = Math.round(message.expiresAt);
-        }
-        if (message.active !== false) {
-            obj.active = message.active;
-        }
-        if (message.silent !== false) {
-            obj.silent = message.silent;
-        }
-        if (message.serverName !== '') {
-            obj.serverName = message.serverName;
-        }
-        if (message.pardonReason !== undefined) {
-            obj.pardonReason = message.pardonReason;
-        }
-        if (message.pardonedBy !== undefined) {
-            obj.pardonedBy = ActionPlayer.toJSON(message.pardonedBy);
-        }
-        if (message.pardonedAt !== undefined) {
-            obj.pardonedAt = Math.round(message.pardonedAt);
-        }
-        if (message.requiresEvidence !== false) {
-            obj.requiresEvidence = message.requiresEvidence;
-        }
-        if (message.evidenceDeadline !== undefined) {
-            obj.evidenceDeadline = Math.round(message.evidenceDeadline);
-        }
-        if (message.triggeredByWarnId !== undefined) {
-            obj.triggeredByWarnId = Math.round(message.triggeredByWarnId);
-        }
-        if (message.evidences?.length) {
-            obj.evidences = message.evidences.map((e) => PunishmentEvidenceEntry.toJSON(e));
-        }
-        if (message.category !== undefined) {
-            obj.category = message.category;
-        }
-        return obj;
-    },
+            message.type = reader.int32() as any;
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
 
-    create<I extends Exact<DeepPartial<PunishmentEntry>, I>>(base?: I): PunishmentEntry {
-        return PunishmentEntry.fromPartial(base ?? ({} as any));
-    },
-    fromPartial<I extends Exact<DeepPartial<PunishmentEntry>, I>>(object: I): PunishmentEntry {
-        const message = createBasePunishmentEntry();
-        message.id = object.id ?? 0;
-        message.type = object.type ?? 0;
-        message.target =
-            object.target !== undefined && object.target !== null ? ActionPlayer.fromPartial(object.target) : undefined;
-        message.targetIp = object.targetIp ?? undefined;
-        message.punisher =
-            object.punisher !== undefined && object.punisher !== null
-                ? ActionPlayer.fromPartial(object.punisher)
-                : undefined;
-        message.punisherName = object.punisherName ?? '';
-        message.reason = object.reason ?? '';
-        message.createdAt = object.createdAt ?? 0;
-        message.expiresAt = object.expiresAt ?? undefined;
-        message.active = object.active ?? false;
-        message.silent = object.silent ?? false;
-        message.serverName = object.serverName ?? '';
-        message.pardonReason = object.pardonReason ?? undefined;
-        message.pardonedBy =
-            object.pardonedBy !== undefined && object.pardonedBy !== null
-                ? ActionPlayer.fromPartial(object.pardonedBy)
-                : undefined;
-        message.pardonedAt = object.pardonedAt ?? undefined;
-        message.requiresEvidence = object.requiresEvidence ?? false;
-        message.evidenceDeadline = object.evidenceDeadline ?? undefined;
-        message.triggeredByWarnId = object.triggeredByWarnId ?? undefined;
-        message.evidences = object.evidences?.map((e) => PunishmentEvidenceEntry.fromPartial(e)) || [];
-        message.category = object.category ?? undefined;
-        return message;
-    },
+            message.target = ActionPlayer.decode(reader, reader.uint32());
+            continue;
+          }
+          case 4: {
+            if (tag !== 34) {
+              break;
+            }
+
+            message.targetIp = reader.string();
+            continue;
+          }
+          case 5: {
+            if (tag !== 42) {
+              break;
+            }
+
+            message.punisher = ActionPlayer.decode(reader, reader.uint32());
+            continue;
+          }
+          case 6: {
+            if (tag !== 50) {
+              break;
+            }
+
+            message.punisherName = reader.string();
+            continue;
+          }
+          case 7: {
+            if (tag !== 58) {
+              break;
+            }
+
+            message.reason = reader.string();
+            continue;
+          }
+          case 8: {
+            if (tag !== 64) {
+              break;
+            }
+
+            message.createdAt = longToNumber(reader.int64());
+            continue;
+          }
+          case 9: {
+            if (tag !== 72) {
+              break;
+            }
+
+            message.expiresAt = longToNumber(reader.int64());
+            continue;
+          }
+          case 10: {
+            if (tag !== 80) {
+              break;
+            }
+
+            message.active = reader.bool();
+            continue;
+          }
+          case 11: {
+            if (tag !== 88) {
+              break;
+            }
+
+            message.silent = reader.bool();
+            continue;
+          }
+          case 12: {
+            if (tag !== 98) {
+              break;
+            }
+
+            message.serverName = reader.string();
+            continue;
+          }
+          case 13: {
+            if (tag !== 106) {
+              break;
+            }
+
+            message.pardonReason = reader.string();
+            continue;
+          }
+          case 14: {
+            if (tag !== 114) {
+              break;
+            }
+
+            message.pardonedBy = ActionPlayer.decode(reader, reader.uint32());
+            continue;
+          }
+          case 15: {
+            if (tag !== 120) {
+              break;
+            }
+
+            message.pardonedAt = longToNumber(reader.int64());
+            continue;
+          }
+          case 16: {
+            if (tag !== 128) {
+              break;
+            }
+
+            message.requiresEvidence = reader.bool();
+            continue;
+          }
+          case 17: {
+            if (tag !== 136) {
+              break;
+            }
+
+            message.evidenceDeadline = longToNumber(reader.int64());
+            continue;
+          }
+          case 18: {
+            if (tag !== 144) {
+              break;
+            }
+
+            message.triggeredByWarnId = longToNumber(reader.int64());
+            continue;
+          }
+          case 19: {
+            if (tag !== 154) {
+              break;
+            }
+
+            message.evidences.push(PunishmentEvidenceEntry.decode(reader, reader.uint32()));
+            continue;
+          }
+          case 20: {
+            if (tag !== 162) {
+              break;
+            }
+
+            message.category = reader.string();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): PunishmentEntry {
+    return {
+      id: isSet(object.id) ? globalThis.Number(object.id) : 0,
+      type: isSet(object.type) ? punishmentTypeFromJSON(object.type) : 0,
+      target: isSet(object.target) ? ActionPlayer.fromJSON(object.target) : undefined,
+      targetIp: isSet(object.targetIp)
+        ? globalThis.String(object.targetIp)
+        : isSet(object.target_ip)
+        ? globalThis.String(object.target_ip)
+        : undefined,
+      punisher: isSet(object.punisher) ? ActionPlayer.fromJSON(object.punisher) : undefined,
+      punisherName: isSet(object.punisherName)
+        ? globalThis.String(object.punisherName)
+        : isSet(object.punisher_name)
+        ? globalThis.String(object.punisher_name)
+        : "",
+      reason: isSet(object.reason) ? globalThis.String(object.reason) : "",
+      createdAt: isSet(object.createdAt)
+        ? globalThis.Number(object.createdAt)
+        : isSet(object.created_at)
+        ? globalThis.Number(object.created_at)
+        : 0,
+      expiresAt: isSet(object.expiresAt)
+        ? globalThis.Number(object.expiresAt)
+        : isSet(object.expires_at)
+        ? globalThis.Number(object.expires_at)
+        : undefined,
+      active: isSet(object.active) ? globalThis.Boolean(object.active) : false,
+      silent: isSet(object.silent) ? globalThis.Boolean(object.silent) : false,
+      serverName: isSet(object.serverName)
+        ? globalThis.String(object.serverName)
+        : isSet(object.server_name)
+        ? globalThis.String(object.server_name)
+        : "",
+      pardonReason: isSet(object.pardonReason)
+        ? globalThis.String(object.pardonReason)
+        : isSet(object.pardon_reason)
+        ? globalThis.String(object.pardon_reason)
+        : undefined,
+      pardonedBy: isSet(object.pardonedBy)
+        ? ActionPlayer.fromJSON(object.pardonedBy)
+        : isSet(object.pardoned_by)
+        ? ActionPlayer.fromJSON(object.pardoned_by)
+        : undefined,
+      pardonedAt: isSet(object.pardonedAt)
+        ? globalThis.Number(object.pardonedAt)
+        : isSet(object.pardoned_at)
+        ? globalThis.Number(object.pardoned_at)
+        : undefined,
+      requiresEvidence: isSet(object.requiresEvidence)
+        ? globalThis.Boolean(object.requiresEvidence)
+        : isSet(object.requires_evidence)
+        ? globalThis.Boolean(object.requires_evidence)
+        : false,
+      evidenceDeadline: isSet(object.evidenceDeadline)
+        ? globalThis.Number(object.evidenceDeadline)
+        : isSet(object.evidence_deadline)
+        ? globalThis.Number(object.evidence_deadline)
+        : undefined,
+      triggeredByWarnId: isSet(object.triggeredByWarnId)
+        ? globalThis.Number(object.triggeredByWarnId)
+        : isSet(object.triggered_by_warn_id)
+        ? globalThis.Number(object.triggered_by_warn_id)
+        : undefined,
+      evidences: globalThis.Array.isArray(object?.evidences)
+        ? object.evidences.map((e: any) => PunishmentEvidenceEntry.fromJSON(e))
+        : [],
+      category: isSet(object.category) ? globalThis.String(object.category) : undefined,
+    };
+  },
+
+  toJSON(message: PunishmentEntry): unknown {
+    const obj: any = {};
+    if (message.id !== 0) {
+      obj.id = Math.round(message.id);
+    }
+    if (message.type !== 0) {
+      obj.type = punishmentTypeToJSON(message.type);
+    }
+    if (message.target !== undefined) {
+      obj.target = ActionPlayer.toJSON(message.target);
+    }
+    if (message.targetIp !== undefined) {
+      obj.targetIp = message.targetIp;
+    }
+    if (message.punisher !== undefined) {
+      obj.punisher = ActionPlayer.toJSON(message.punisher);
+    }
+    if (message.punisherName !== "") {
+      obj.punisherName = message.punisherName;
+    }
+    if (message.reason !== "") {
+      obj.reason = message.reason;
+    }
+    if (message.createdAt !== 0) {
+      obj.createdAt = Math.round(message.createdAt);
+    }
+    if (message.expiresAt !== undefined) {
+      obj.expiresAt = Math.round(message.expiresAt);
+    }
+    if (message.active !== false) {
+      obj.active = message.active;
+    }
+    if (message.silent !== false) {
+      obj.silent = message.silent;
+    }
+    if (message.serverName !== "") {
+      obj.serverName = message.serverName;
+    }
+    if (message.pardonReason !== undefined) {
+      obj.pardonReason = message.pardonReason;
+    }
+    if (message.pardonedBy !== undefined) {
+      obj.pardonedBy = ActionPlayer.toJSON(message.pardonedBy);
+    }
+    if (message.pardonedAt !== undefined) {
+      obj.pardonedAt = Math.round(message.pardonedAt);
+    }
+    if (message.requiresEvidence !== false) {
+      obj.requiresEvidence = message.requiresEvidence;
+    }
+    if (message.evidenceDeadline !== undefined) {
+      obj.evidenceDeadline = Math.round(message.evidenceDeadline);
+    }
+    if (message.triggeredByWarnId !== undefined) {
+      obj.triggeredByWarnId = Math.round(message.triggeredByWarnId);
+    }
+    if (message.evidences?.length) {
+      obj.evidences = message.evidences.map((e) => PunishmentEvidenceEntry.toJSON(e));
+    }
+    if (message.category !== undefined) {
+      obj.category = message.category;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<PunishmentEntry>, I>>(base?: I): PunishmentEntry {
+    return PunishmentEntry.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<PunishmentEntry>, I>>(object: I): PunishmentEntry {
+    const message = createBasePunishmentEntry();
+    message.id = object.id ?? 0;
+    message.type = object.type ?? 0;
+    message.target = (object.target !== undefined && object.target !== null)
+      ? ActionPlayer.fromPartial(object.target)
+      : undefined;
+    message.targetIp = object.targetIp ?? undefined;
+    message.punisher = (object.punisher !== undefined && object.punisher !== null)
+      ? ActionPlayer.fromPartial(object.punisher)
+      : undefined;
+    message.punisherName = object.punisherName ?? "";
+    message.reason = object.reason ?? "";
+    message.createdAt = object.createdAt ?? 0;
+    message.expiresAt = object.expiresAt ?? undefined;
+    message.active = object.active ?? false;
+    message.silent = object.silent ?? false;
+    message.serverName = object.serverName ?? "";
+    message.pardonReason = object.pardonReason ?? undefined;
+    message.pardonedBy = (object.pardonedBy !== undefined && object.pardonedBy !== null)
+      ? ActionPlayer.fromPartial(object.pardonedBy)
+      : undefined;
+    message.pardonedAt = object.pardonedAt ?? undefined;
+    message.requiresEvidence = object.requiresEvidence ?? false;
+    message.evidenceDeadline = object.evidenceDeadline ?? undefined;
+    message.triggeredByWarnId = object.triggeredByWarnId ?? undefined;
+    message.evidences = object.evidences?.map((e) => PunishmentEvidenceEntry.fromPartial(e)) || [];
+    message.category = object.category ?? undefined;
+    return message;
+  },
 };
 
 function createBasePunishmentPagination(): PunishmentPagination {
-    return {
-        page: 0,
-        pageSize: 0,
-        totalPages: 0,
-        totalElements: 0,
-        hasNext: false,
-        hasPrevious: false,
-    };
+  return { page: 0, pageSize: 0, totalPages: 0, totalElements: 0, hasNext: false, hasPrevious: false };
 }
 
 export const PunishmentPagination: MessageFns<PunishmentPagination> = {
-    encode(message: PunishmentPagination, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-        if (message.page !== 0) {
-            writer.uint32(8).int32(message.page);
-        }
-        if (message.pageSize !== 0) {
-            writer.uint32(16).int32(message.pageSize);
-        }
-        if (message.totalPages !== 0) {
-            writer.uint32(24).int32(message.totalPages);
-        }
-        if (message.totalElements !== 0) {
-            writer.uint32(32).int64(message.totalElements);
-        }
-        if (message.hasNext !== false) {
-            writer.uint32(40).bool(message.hasNext);
-        }
-        if (message.hasPrevious !== false) {
-            writer.uint32(48).bool(message.hasPrevious);
-        }
-        return writer;
-    },
+  encode(message: PunishmentPagination, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.page !== 0) {
+      writer.uint32(8).int32(message.page);
+    }
+    if (message.pageSize !== 0) {
+      writer.uint32(16).int32(message.pageSize);
+    }
+    if (message.totalPages !== 0) {
+      writer.uint32(24).int32(message.totalPages);
+    }
+    if (message.totalElements !== 0) {
+      writer.uint32(32).int64(message.totalElements);
+    }
+    if (message.hasNext !== false) {
+      writer.uint32(40).bool(message.hasNext);
+    }
+    if (message.hasPrevious !== false) {
+      writer.uint32(48).bool(message.hasPrevious);
+    }
+    return writer;
+  },
 
-    decode(input: BinaryReader | Uint8Array, length?: number): PunishmentPagination {
-        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-        if (previousRecursionDepth >= 100) {
-            throw new globalThis.Error('protobuf decode recursion limit exceeded');
-        }
-        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-        try {
-            const end = length === undefined ? reader.len : reader.pos + length;
-            const message = createBasePunishmentPagination();
-            while (reader.pos < end) {
-                const tag = reader.uint32();
-                switch (tag >>> 3) {
-                    case 1: {
-                        if (tag !== 8) {
-                            break;
-                        }
-
-                        message.page = reader.int32();
-                        continue;
-                    }
-                    case 2: {
-                        if (tag !== 16) {
-                            break;
-                        }
-
-                        message.pageSize = reader.int32();
-                        continue;
-                    }
-                    case 3: {
-                        if (tag !== 24) {
-                            break;
-                        }
-
-                        message.totalPages = reader.int32();
-                        continue;
-                    }
-                    case 4: {
-                        if (tag !== 32) {
-                            break;
-                        }
-
-                        message.totalElements = longToNumber(reader.int64());
-                        continue;
-                    }
-                    case 5: {
-                        if (tag !== 40) {
-                            break;
-                        }
-
-                        message.hasNext = reader.bool();
-                        continue;
-                    }
-                    case 6: {
-                        if (tag !== 48) {
-                            break;
-                        }
-
-                        message.hasPrevious = reader.bool();
-                        continue;
-                    }
-                }
-                if ((tag & 7) === 4 || tag === 0) {
-                    break;
-                }
-                reader.skip(tag & 7);
+  decode(input: BinaryReader | Uint8Array, length?: number): PunishmentPagination {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBasePunishmentPagination();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 8) {
+              break;
             }
-            return message;
-        } finally {
-            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-        }
-    },
 
-    fromJSON(object: any): PunishmentPagination {
-        return {
-            page: isSet(object.page) ? globalThis.Number(object.page) : 0,
-            pageSize: isSet(object.pageSize)
-                ? globalThis.Number(object.pageSize)
-                : isSet(object.page_size)
-                  ? globalThis.Number(object.page_size)
-                  : 0,
-            totalPages: isSet(object.totalPages)
-                ? globalThis.Number(object.totalPages)
-                : isSet(object.total_pages)
-                  ? globalThis.Number(object.total_pages)
-                  : 0,
-            totalElements: isSet(object.totalElements)
-                ? globalThis.Number(object.totalElements)
-                : isSet(object.total_elements)
-                  ? globalThis.Number(object.total_elements)
-                  : 0,
-            hasNext: isSet(object.hasNext)
-                ? globalThis.Boolean(object.hasNext)
-                : isSet(object.has_next)
-                  ? globalThis.Boolean(object.has_next)
-                  : false,
-            hasPrevious: isSet(object.hasPrevious)
-                ? globalThis.Boolean(object.hasPrevious)
-                : isSet(object.has_previous)
-                  ? globalThis.Boolean(object.has_previous)
-                  : false,
-        };
-    },
+            message.page = reader.int32();
+            continue;
+          }
+          case 2: {
+            if (tag !== 16) {
+              break;
+            }
 
-    toJSON(message: PunishmentPagination): unknown {
-        const obj: any = {};
-        if (message.page !== 0) {
-            obj.page = Math.round(message.page);
-        }
-        if (message.pageSize !== 0) {
-            obj.pageSize = Math.round(message.pageSize);
-        }
-        if (message.totalPages !== 0) {
-            obj.totalPages = Math.round(message.totalPages);
-        }
-        if (message.totalElements !== 0) {
-            obj.totalElements = Math.round(message.totalElements);
-        }
-        if (message.hasNext !== false) {
-            obj.hasNext = message.hasNext;
-        }
-        if (message.hasPrevious !== false) {
-            obj.hasPrevious = message.hasPrevious;
-        }
-        return obj;
-    },
+            message.pageSize = reader.int32();
+            continue;
+          }
+          case 3: {
+            if (tag !== 24) {
+              break;
+            }
 
-    create<I extends Exact<DeepPartial<PunishmentPagination>, I>>(base?: I): PunishmentPagination {
-        return PunishmentPagination.fromPartial(base ?? ({} as any));
-    },
-    fromPartial<I extends Exact<DeepPartial<PunishmentPagination>, I>>(object: I): PunishmentPagination {
-        const message = createBasePunishmentPagination();
-        message.page = object.page ?? 0;
-        message.pageSize = object.pageSize ?? 0;
-        message.totalPages = object.totalPages ?? 0;
-        message.totalElements = object.totalElements ?? 0;
-        message.hasNext = object.hasNext ?? false;
-        message.hasPrevious = object.hasPrevious ?? false;
-        return message;
-    },
+            message.totalPages = reader.int32();
+            continue;
+          }
+          case 4: {
+            if (tag !== 32) {
+              break;
+            }
+
+            message.totalElements = longToNumber(reader.int64());
+            continue;
+          }
+          case 5: {
+            if (tag !== 40) {
+              break;
+            }
+
+            message.hasNext = reader.bool();
+            continue;
+          }
+          case 6: {
+            if (tag !== 48) {
+              break;
+            }
+
+            message.hasPrevious = reader.bool();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): PunishmentPagination {
+    return {
+      page: isSet(object.page) ? globalThis.Number(object.page) : 0,
+      pageSize: isSet(object.pageSize)
+        ? globalThis.Number(object.pageSize)
+        : isSet(object.page_size)
+        ? globalThis.Number(object.page_size)
+        : 0,
+      totalPages: isSet(object.totalPages)
+        ? globalThis.Number(object.totalPages)
+        : isSet(object.total_pages)
+        ? globalThis.Number(object.total_pages)
+        : 0,
+      totalElements: isSet(object.totalElements)
+        ? globalThis.Number(object.totalElements)
+        : isSet(object.total_elements)
+        ? globalThis.Number(object.total_elements)
+        : 0,
+      hasNext: isSet(object.hasNext)
+        ? globalThis.Boolean(object.hasNext)
+        : isSet(object.has_next)
+        ? globalThis.Boolean(object.has_next)
+        : false,
+      hasPrevious: isSet(object.hasPrevious)
+        ? globalThis.Boolean(object.hasPrevious)
+        : isSet(object.has_previous)
+        ? globalThis.Boolean(object.has_previous)
+        : false,
+    };
+  },
+
+  toJSON(message: PunishmentPagination): unknown {
+    const obj: any = {};
+    if (message.page !== 0) {
+      obj.page = Math.round(message.page);
+    }
+    if (message.pageSize !== 0) {
+      obj.pageSize = Math.round(message.pageSize);
+    }
+    if (message.totalPages !== 0) {
+      obj.totalPages = Math.round(message.totalPages);
+    }
+    if (message.totalElements !== 0) {
+      obj.totalElements = Math.round(message.totalElements);
+    }
+    if (message.hasNext !== false) {
+      obj.hasNext = message.hasNext;
+    }
+    if (message.hasPrevious !== false) {
+      obj.hasPrevious = message.hasPrevious;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<PunishmentPagination>, I>>(base?: I): PunishmentPagination {
+    return PunishmentPagination.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<PunishmentPagination>, I>>(object: I): PunishmentPagination {
+    const message = createBasePunishmentPagination();
+    message.page = object.page ?? 0;
+    message.pageSize = object.pageSize ?? 0;
+    message.totalPages = object.totalPages ?? 0;
+    message.totalElements = object.totalElements ?? 0;
+    message.hasNext = object.hasNext ?? false;
+    message.hasPrevious = object.hasPrevious ?? false;
+    return message;
+  },
 };
 
 function createBasePunishmentQueryRequest(): PunishmentQueryRequest {
-    return {
-        playerUuid: undefined,
-        playerName: undefined,
-        targetIp: undefined,
-        type: undefined,
-        active: undefined,
-        requiresEvidence: undefined,
-        punisherName: undefined,
-        serverName: undefined,
-        fromTimestamp: undefined,
-        toTimestamp: undefined,
-        page: 0,
-        pageSize: 0,
-    };
+  return {
+    playerUuid: undefined,
+    playerName: undefined,
+    targetIp: undefined,
+    type: undefined,
+    active: undefined,
+    requiresEvidence: undefined,
+    punisherName: undefined,
+    serverName: undefined,
+    fromTimestamp: undefined,
+    toTimestamp: undefined,
+    page: 0,
+    pageSize: 0,
+  };
 }
 
 export const PunishmentQueryRequest: MessageFns<PunishmentQueryRequest> = {
-    encode(message: PunishmentQueryRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-        if (message.playerUuid !== undefined) {
-            writer.uint32(10).string(message.playerUuid);
-        }
-        if (message.playerName !== undefined) {
-            writer.uint32(18).string(message.playerName);
-        }
-        if (message.targetIp !== undefined) {
-            writer.uint32(26).string(message.targetIp);
-        }
-        if (message.type !== undefined) {
-            writer.uint32(32).int32(message.type);
-        }
-        if (message.active !== undefined) {
-            writer.uint32(40).bool(message.active);
-        }
-        if (message.requiresEvidence !== undefined) {
-            writer.uint32(48).bool(message.requiresEvidence);
-        }
-        if (message.punisherName !== undefined) {
-            writer.uint32(58).string(message.punisherName);
-        }
-        if (message.serverName !== undefined) {
-            writer.uint32(66).string(message.serverName);
-        }
-        if (message.fromTimestamp !== undefined) {
-            writer.uint32(72).int64(message.fromTimestamp);
-        }
-        if (message.toTimestamp !== undefined) {
-            writer.uint32(80).int64(message.toTimestamp);
-        }
-        if (message.page !== 0) {
-            writer.uint32(88).int32(message.page);
-        }
-        if (message.pageSize !== 0) {
-            writer.uint32(96).int32(message.pageSize);
-        }
-        return writer;
-    },
+  encode(message: PunishmentQueryRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.playerUuid !== undefined) {
+      writer.uint32(10).string(message.playerUuid);
+    }
+    if (message.playerName !== undefined) {
+      writer.uint32(18).string(message.playerName);
+    }
+    if (message.targetIp !== undefined) {
+      writer.uint32(26).string(message.targetIp);
+    }
+    if (message.type !== undefined) {
+      writer.uint32(32).int32(message.type);
+    }
+    if (message.active !== undefined) {
+      writer.uint32(40).bool(message.active);
+    }
+    if (message.requiresEvidence !== undefined) {
+      writer.uint32(48).bool(message.requiresEvidence);
+    }
+    if (message.punisherName !== undefined) {
+      writer.uint32(58).string(message.punisherName);
+    }
+    if (message.serverName !== undefined) {
+      writer.uint32(66).string(message.serverName);
+    }
+    if (message.fromTimestamp !== undefined) {
+      writer.uint32(72).int64(message.fromTimestamp);
+    }
+    if (message.toTimestamp !== undefined) {
+      writer.uint32(80).int64(message.toTimestamp);
+    }
+    if (message.page !== 0) {
+      writer.uint32(88).int32(message.page);
+    }
+    if (message.pageSize !== 0) {
+      writer.uint32(96).int32(message.pageSize);
+    }
+    return writer;
+  },
 
-    decode(input: BinaryReader | Uint8Array, length?: number): PunishmentQueryRequest {
-        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-        if (previousRecursionDepth >= 100) {
-            throw new globalThis.Error('protobuf decode recursion limit exceeded');
-        }
-        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-        try {
-            const end = length === undefined ? reader.len : reader.pos + length;
-            const message = createBasePunishmentQueryRequest();
-            while (reader.pos < end) {
-                const tag = reader.uint32();
-                switch (tag >>> 3) {
-                    case 1: {
-                        if (tag !== 10) {
-                            break;
-                        }
-
-                        message.playerUuid = reader.string();
-                        continue;
-                    }
-                    case 2: {
-                        if (tag !== 18) {
-                            break;
-                        }
-
-                        message.playerName = reader.string();
-                        continue;
-                    }
-                    case 3: {
-                        if (tag !== 26) {
-                            break;
-                        }
-
-                        message.targetIp = reader.string();
-                        continue;
-                    }
-                    case 4: {
-                        if (tag !== 32) {
-                            break;
-                        }
-
-                        message.type = reader.int32() as any;
-                        continue;
-                    }
-                    case 5: {
-                        if (tag !== 40) {
-                            break;
-                        }
-
-                        message.active = reader.bool();
-                        continue;
-                    }
-                    case 6: {
-                        if (tag !== 48) {
-                            break;
-                        }
-
-                        message.requiresEvidence = reader.bool();
-                        continue;
-                    }
-                    case 7: {
-                        if (tag !== 58) {
-                            break;
-                        }
-
-                        message.punisherName = reader.string();
-                        continue;
-                    }
-                    case 8: {
-                        if (tag !== 66) {
-                            break;
-                        }
-
-                        message.serverName = reader.string();
-                        continue;
-                    }
-                    case 9: {
-                        if (tag !== 72) {
-                            break;
-                        }
-
-                        message.fromTimestamp = longToNumber(reader.int64());
-                        continue;
-                    }
-                    case 10: {
-                        if (tag !== 80) {
-                            break;
-                        }
-
-                        message.toTimestamp = longToNumber(reader.int64());
-                        continue;
-                    }
-                    case 11: {
-                        if (tag !== 88) {
-                            break;
-                        }
-
-                        message.page = reader.int32();
-                        continue;
-                    }
-                    case 12: {
-                        if (tag !== 96) {
-                            break;
-                        }
-
-                        message.pageSize = reader.int32();
-                        continue;
-                    }
-                }
-                if ((tag & 7) === 4 || tag === 0) {
-                    break;
-                }
-                reader.skip(tag & 7);
+  decode(input: BinaryReader | Uint8Array, length?: number): PunishmentQueryRequest {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBasePunishmentQueryRequest();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
             }
-            return message;
-        } finally {
-            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-        }
-    },
 
-    fromJSON(object: any): PunishmentQueryRequest {
-        return {
-            playerUuid: isSet(object.playerUuid)
-                ? globalThis.String(object.playerUuid)
-                : isSet(object.player_uuid)
-                  ? globalThis.String(object.player_uuid)
-                  : undefined,
-            playerName: isSet(object.playerName)
-                ? globalThis.String(object.playerName)
-                : isSet(object.player_name)
-                  ? globalThis.String(object.player_name)
-                  : undefined,
-            targetIp: isSet(object.targetIp)
-                ? globalThis.String(object.targetIp)
-                : isSet(object.target_ip)
-                  ? globalThis.String(object.target_ip)
-                  : undefined,
-            type: isSet(object.type) ? punishmentTypeFromJSON(object.type) : undefined,
-            active: isSet(object.active) ? globalThis.Boolean(object.active) : undefined,
-            requiresEvidence: isSet(object.requiresEvidence)
-                ? globalThis.Boolean(object.requiresEvidence)
-                : isSet(object.requires_evidence)
-                  ? globalThis.Boolean(object.requires_evidence)
-                  : undefined,
-            punisherName: isSet(object.punisherName)
-                ? globalThis.String(object.punisherName)
-                : isSet(object.punisher_name)
-                  ? globalThis.String(object.punisher_name)
-                  : undefined,
-            serverName: isSet(object.serverName)
-                ? globalThis.String(object.serverName)
-                : isSet(object.server_name)
-                  ? globalThis.String(object.server_name)
-                  : undefined,
-            fromTimestamp: isSet(object.fromTimestamp)
-                ? globalThis.Number(object.fromTimestamp)
-                : isSet(object.from_timestamp)
-                  ? globalThis.Number(object.from_timestamp)
-                  : undefined,
-            toTimestamp: isSet(object.toTimestamp)
-                ? globalThis.Number(object.toTimestamp)
-                : isSet(object.to_timestamp)
-                  ? globalThis.Number(object.to_timestamp)
-                  : undefined,
-            page: isSet(object.page) ? globalThis.Number(object.page) : 0,
-            pageSize: isSet(object.pageSize)
-                ? globalThis.Number(object.pageSize)
-                : isSet(object.page_size)
-                  ? globalThis.Number(object.page_size)
-                  : 0,
-        };
-    },
+            message.playerUuid = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
 
-    toJSON(message: PunishmentQueryRequest): unknown {
-        const obj: any = {};
-        if (message.playerUuid !== undefined) {
-            obj.playerUuid = message.playerUuid;
-        }
-        if (message.playerName !== undefined) {
-            obj.playerName = message.playerName;
-        }
-        if (message.targetIp !== undefined) {
-            obj.targetIp = message.targetIp;
-        }
-        if (message.type !== undefined) {
-            obj.type = punishmentTypeToJSON(message.type);
-        }
-        if (message.active !== undefined) {
-            obj.active = message.active;
-        }
-        if (message.requiresEvidence !== undefined) {
-            obj.requiresEvidence = message.requiresEvidence;
-        }
-        if (message.punisherName !== undefined) {
-            obj.punisherName = message.punisherName;
-        }
-        if (message.serverName !== undefined) {
-            obj.serverName = message.serverName;
-        }
-        if (message.fromTimestamp !== undefined) {
-            obj.fromTimestamp = Math.round(message.fromTimestamp);
-        }
-        if (message.toTimestamp !== undefined) {
-            obj.toTimestamp = Math.round(message.toTimestamp);
-        }
-        if (message.page !== 0) {
-            obj.page = Math.round(message.page);
-        }
-        if (message.pageSize !== 0) {
-            obj.pageSize = Math.round(message.pageSize);
-        }
-        return obj;
-    },
+            message.playerName = reader.string();
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
 
-    create<I extends Exact<DeepPartial<PunishmentQueryRequest>, I>>(base?: I): PunishmentQueryRequest {
-        return PunishmentQueryRequest.fromPartial(base ?? ({} as any));
-    },
-    fromPartial<I extends Exact<DeepPartial<PunishmentQueryRequest>, I>>(object: I): PunishmentQueryRequest {
-        const message = createBasePunishmentQueryRequest();
-        message.playerUuid = object.playerUuid ?? undefined;
-        message.playerName = object.playerName ?? undefined;
-        message.targetIp = object.targetIp ?? undefined;
-        message.type = object.type ?? undefined;
-        message.active = object.active ?? undefined;
-        message.requiresEvidence = object.requiresEvidence ?? undefined;
-        message.punisherName = object.punisherName ?? undefined;
-        message.serverName = object.serverName ?? undefined;
-        message.fromTimestamp = object.fromTimestamp ?? undefined;
-        message.toTimestamp = object.toTimestamp ?? undefined;
-        message.page = object.page ?? 0;
-        message.pageSize = object.pageSize ?? 0;
-        return message;
-    },
+            message.targetIp = reader.string();
+            continue;
+          }
+          case 4: {
+            if (tag !== 32) {
+              break;
+            }
+
+            message.type = reader.int32() as any;
+            continue;
+          }
+          case 5: {
+            if (tag !== 40) {
+              break;
+            }
+
+            message.active = reader.bool();
+            continue;
+          }
+          case 6: {
+            if (tag !== 48) {
+              break;
+            }
+
+            message.requiresEvidence = reader.bool();
+            continue;
+          }
+          case 7: {
+            if (tag !== 58) {
+              break;
+            }
+
+            message.punisherName = reader.string();
+            continue;
+          }
+          case 8: {
+            if (tag !== 66) {
+              break;
+            }
+
+            message.serverName = reader.string();
+            continue;
+          }
+          case 9: {
+            if (tag !== 72) {
+              break;
+            }
+
+            message.fromTimestamp = longToNumber(reader.int64());
+            continue;
+          }
+          case 10: {
+            if (tag !== 80) {
+              break;
+            }
+
+            message.toTimestamp = longToNumber(reader.int64());
+            continue;
+          }
+          case 11: {
+            if (tag !== 88) {
+              break;
+            }
+
+            message.page = reader.int32();
+            continue;
+          }
+          case 12: {
+            if (tag !== 96) {
+              break;
+            }
+
+            message.pageSize = reader.int32();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): PunishmentQueryRequest {
+    return {
+      playerUuid: isSet(object.playerUuid)
+        ? globalThis.String(object.playerUuid)
+        : isSet(object.player_uuid)
+        ? globalThis.String(object.player_uuid)
+        : undefined,
+      playerName: isSet(object.playerName)
+        ? globalThis.String(object.playerName)
+        : isSet(object.player_name)
+        ? globalThis.String(object.player_name)
+        : undefined,
+      targetIp: isSet(object.targetIp)
+        ? globalThis.String(object.targetIp)
+        : isSet(object.target_ip)
+        ? globalThis.String(object.target_ip)
+        : undefined,
+      type: isSet(object.type) ? punishmentTypeFromJSON(object.type) : undefined,
+      active: isSet(object.active) ? globalThis.Boolean(object.active) : undefined,
+      requiresEvidence: isSet(object.requiresEvidence)
+        ? globalThis.Boolean(object.requiresEvidence)
+        : isSet(object.requires_evidence)
+        ? globalThis.Boolean(object.requires_evidence)
+        : undefined,
+      punisherName: isSet(object.punisherName)
+        ? globalThis.String(object.punisherName)
+        : isSet(object.punisher_name)
+        ? globalThis.String(object.punisher_name)
+        : undefined,
+      serverName: isSet(object.serverName)
+        ? globalThis.String(object.serverName)
+        : isSet(object.server_name)
+        ? globalThis.String(object.server_name)
+        : undefined,
+      fromTimestamp: isSet(object.fromTimestamp)
+        ? globalThis.Number(object.fromTimestamp)
+        : isSet(object.from_timestamp)
+        ? globalThis.Number(object.from_timestamp)
+        : undefined,
+      toTimestamp: isSet(object.toTimestamp)
+        ? globalThis.Number(object.toTimestamp)
+        : isSet(object.to_timestamp)
+        ? globalThis.Number(object.to_timestamp)
+        : undefined,
+      page: isSet(object.page) ? globalThis.Number(object.page) : 0,
+      pageSize: isSet(object.pageSize)
+        ? globalThis.Number(object.pageSize)
+        : isSet(object.page_size)
+        ? globalThis.Number(object.page_size)
+        : 0,
+    };
+  },
+
+  toJSON(message: PunishmentQueryRequest): unknown {
+    const obj: any = {};
+    if (message.playerUuid !== undefined) {
+      obj.playerUuid = message.playerUuid;
+    }
+    if (message.playerName !== undefined) {
+      obj.playerName = message.playerName;
+    }
+    if (message.targetIp !== undefined) {
+      obj.targetIp = message.targetIp;
+    }
+    if (message.type !== undefined) {
+      obj.type = punishmentTypeToJSON(message.type);
+    }
+    if (message.active !== undefined) {
+      obj.active = message.active;
+    }
+    if (message.requiresEvidence !== undefined) {
+      obj.requiresEvidence = message.requiresEvidence;
+    }
+    if (message.punisherName !== undefined) {
+      obj.punisherName = message.punisherName;
+    }
+    if (message.serverName !== undefined) {
+      obj.serverName = message.serverName;
+    }
+    if (message.fromTimestamp !== undefined) {
+      obj.fromTimestamp = Math.round(message.fromTimestamp);
+    }
+    if (message.toTimestamp !== undefined) {
+      obj.toTimestamp = Math.round(message.toTimestamp);
+    }
+    if (message.page !== 0) {
+      obj.page = Math.round(message.page);
+    }
+    if (message.pageSize !== 0) {
+      obj.pageSize = Math.round(message.pageSize);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<PunishmentQueryRequest>, I>>(base?: I): PunishmentQueryRequest {
+    return PunishmentQueryRequest.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<PunishmentQueryRequest>, I>>(object: I): PunishmentQueryRequest {
+    const message = createBasePunishmentQueryRequest();
+    message.playerUuid = object.playerUuid ?? undefined;
+    message.playerName = object.playerName ?? undefined;
+    message.targetIp = object.targetIp ?? undefined;
+    message.type = object.type ?? undefined;
+    message.active = object.active ?? undefined;
+    message.requiresEvidence = object.requiresEvidence ?? undefined;
+    message.punisherName = object.punisherName ?? undefined;
+    message.serverName = object.serverName ?? undefined;
+    message.fromTimestamp = object.fromTimestamp ?? undefined;
+    message.toTimestamp = object.toTimestamp ?? undefined;
+    message.page = object.page ?? 0;
+    message.pageSize = object.pageSize ?? 0;
+    return message;
+  },
 };
 
 function createBasePunishmentQueryResponse(): PunishmentQueryResponse {
-    return { punishments: [], pagination: undefined };
+  return { punishments: [], pagination: undefined };
 }
 
 export const PunishmentQueryResponse: MessageFns<PunishmentQueryResponse> = {
-    encode(message: PunishmentQueryResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-        for (const v of message.punishments) {
-            PunishmentEntry.encode(v!, writer.uint32(10).fork()).join();
-        }
-        if (message.pagination !== undefined) {
-            PunishmentPagination.encode(message.pagination, writer.uint32(18).fork()).join();
-        }
-        return writer;
-    },
+  encode(message: PunishmentQueryResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    for (const v of message.punishments) {
+      PunishmentEntry.encode(v!, writer.uint32(10).fork()).join();
+    }
+    if (message.pagination !== undefined) {
+      PunishmentPagination.encode(message.pagination, writer.uint32(18).fork()).join();
+    }
+    return writer;
+  },
 
-    decode(input: BinaryReader | Uint8Array, length?: number): PunishmentQueryResponse {
-        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-        if (previousRecursionDepth >= 100) {
-            throw new globalThis.Error('protobuf decode recursion limit exceeded');
-        }
-        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-        try {
-            const end = length === undefined ? reader.len : reader.pos + length;
-            const message = createBasePunishmentQueryResponse();
-            while (reader.pos < end) {
-                const tag = reader.uint32();
-                switch (tag >>> 3) {
-                    case 1: {
-                        if (tag !== 10) {
-                            break;
-                        }
-
-                        message.punishments.push(PunishmentEntry.decode(reader, reader.uint32()));
-                        continue;
-                    }
-                    case 2: {
-                        if (tag !== 18) {
-                            break;
-                        }
-
-                        message.pagination = PunishmentPagination.decode(reader, reader.uint32());
-                        continue;
-                    }
-                }
-                if ((tag & 7) === 4 || tag === 0) {
-                    break;
-                }
-                reader.skip(tag & 7);
+  decode(input: BinaryReader | Uint8Array, length?: number): PunishmentQueryResponse {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBasePunishmentQueryResponse();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
             }
-            return message;
-        } finally {
-            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-        }
-    },
 
-    fromJSON(object: any): PunishmentQueryResponse {
-        return {
-            punishments: globalThis.Array.isArray(object?.punishments)
-                ? object.punishments.map((e: any) => PunishmentEntry.fromJSON(e))
-                : [],
-            pagination: isSet(object.pagination) ? PunishmentPagination.fromJSON(object.pagination) : undefined,
-        };
-    },
+            message.punishments.push(PunishmentEntry.decode(reader, reader.uint32()));
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
 
-    toJSON(message: PunishmentQueryResponse): unknown {
-        const obj: any = {};
-        if (message.punishments?.length) {
-            obj.punishments = message.punishments.map((e) => PunishmentEntry.toJSON(e));
+            message.pagination = PunishmentPagination.decode(reader, reader.uint32());
+            continue;
+          }
         }
-        if (message.pagination !== undefined) {
-            obj.pagination = PunishmentPagination.toJSON(message.pagination);
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
         }
-        return obj;
-    },
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
 
-    create<I extends Exact<DeepPartial<PunishmentQueryResponse>, I>>(base?: I): PunishmentQueryResponse {
-        return PunishmentQueryResponse.fromPartial(base ?? ({} as any));
-    },
-    fromPartial<I extends Exact<DeepPartial<PunishmentQueryResponse>, I>>(object: I): PunishmentQueryResponse {
-        const message = createBasePunishmentQueryResponse();
-        message.punishments = object.punishments?.map((e) => PunishmentEntry.fromPartial(e)) || [];
-        message.pagination =
-            object.pagination !== undefined && object.pagination !== null
-                ? PunishmentPagination.fromPartial(object.pagination)
-                : undefined;
-        return message;
-    },
+  fromJSON(object: any): PunishmentQueryResponse {
+    return {
+      punishments: globalThis.Array.isArray(object?.punishments)
+        ? object.punishments.map((e: any) => PunishmentEntry.fromJSON(e))
+        : [],
+      pagination: isSet(object.pagination) ? PunishmentPagination.fromJSON(object.pagination) : undefined,
+    };
+  },
+
+  toJSON(message: PunishmentQueryResponse): unknown {
+    const obj: any = {};
+    if (message.punishments?.length) {
+      obj.punishments = message.punishments.map((e) => PunishmentEntry.toJSON(e));
+    }
+    if (message.pagination !== undefined) {
+      obj.pagination = PunishmentPagination.toJSON(message.pagination);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<PunishmentQueryResponse>, I>>(base?: I): PunishmentQueryResponse {
+    return PunishmentQueryResponse.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<PunishmentQueryResponse>, I>>(object: I): PunishmentQueryResponse {
+    const message = createBasePunishmentQueryResponse();
+    message.punishments = object.punishments?.map((e) => PunishmentEntry.fromPartial(e)) || [];
+    message.pagination = (object.pagination !== undefined && object.pagination !== null)
+      ? PunishmentPagination.fromPartial(object.pagination)
+      : undefined;
+    return message;
+  },
 };
 
 function createBaseCreatePunishmentRequest(): CreatePunishmentRequest {
-    return {
-        target: '',
-        type: 0,
-        reason: '',
-        durationSeconds: undefined,
-        silent: false,
-        serverName: undefined,
-        category: undefined,
-        initialEvidenceUrl: undefined,
-        initialEvidenceNote: undefined,
-        attachedActionIds: [],
-    };
+  return {
+    target: "",
+    type: 0,
+    reason: "",
+    durationSeconds: undefined,
+    silent: false,
+    serverName: undefined,
+    category: undefined,
+    initialEvidenceUrl: undefined,
+    initialEvidenceNote: undefined,
+    attachedActionIds: [],
+  };
 }
 
 export const CreatePunishmentRequest: MessageFns<CreatePunishmentRequest> = {
-    encode(message: CreatePunishmentRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-        if (message.target !== '') {
-            writer.uint32(10).string(message.target);
-        }
-        if (message.type !== 0) {
-            writer.uint32(16).int32(message.type);
-        }
-        if (message.reason !== '') {
-            writer.uint32(26).string(message.reason);
-        }
-        if (message.durationSeconds !== undefined) {
-            writer.uint32(32).int64(message.durationSeconds);
-        }
-        if (message.silent !== false) {
-            writer.uint32(40).bool(message.silent);
-        }
-        if (message.serverName !== undefined) {
-            writer.uint32(50).string(message.serverName);
-        }
-        if (message.category !== undefined) {
-            writer.uint32(58).string(message.category);
-        }
-        if (message.initialEvidenceUrl !== undefined) {
-            writer.uint32(66).string(message.initialEvidenceUrl);
-        }
-        if (message.initialEvidenceNote !== undefined) {
-            writer.uint32(74).string(message.initialEvidenceNote);
-        }
-        if (message.attachedActionIds.length !== 0) {
-            writer.uint32(82).fork();
-            for (const v of message.attachedActionIds) {
-                writer.int64(v);
+  encode(message: CreatePunishmentRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.target !== "") {
+      writer.uint32(10).string(message.target);
+    }
+    if (message.type !== 0) {
+      writer.uint32(16).int32(message.type);
+    }
+    if (message.reason !== "") {
+      writer.uint32(26).string(message.reason);
+    }
+    if (message.durationSeconds !== undefined) {
+      writer.uint32(32).int64(message.durationSeconds);
+    }
+    if (message.silent !== false) {
+      writer.uint32(40).bool(message.silent);
+    }
+    if (message.serverName !== undefined) {
+      writer.uint32(50).string(message.serverName);
+    }
+    if (message.category !== undefined) {
+      writer.uint32(58).string(message.category);
+    }
+    if (message.initialEvidenceUrl !== undefined) {
+      writer.uint32(66).string(message.initialEvidenceUrl);
+    }
+    if (message.initialEvidenceNote !== undefined) {
+      writer.uint32(74).string(message.initialEvidenceNote);
+    }
+    if (message.attachedActionIds.length !== 0) {
+      writer.uint32(82).fork();
+      for (const v of message.attachedActionIds) {
+        writer.int64(v);
+      }
+      writer.join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): CreatePunishmentRequest {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseCreatePunishmentRequest();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
             }
-            writer.join();
-        }
-        return writer;
-    },
 
-    decode(input: BinaryReader | Uint8Array, length?: number): CreatePunishmentRequest {
-        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-        if (previousRecursionDepth >= 100) {
-            throw new globalThis.Error('protobuf decode recursion limit exceeded');
-        }
-        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-        try {
-            const end = length === undefined ? reader.len : reader.pos + length;
-            const message = createBaseCreatePunishmentRequest();
-            while (reader.pos < end) {
-                const tag = reader.uint32();
-                switch (tag >>> 3) {
-                    case 1: {
-                        if (tag !== 10) {
-                            break;
-                        }
-
-                        message.target = reader.string();
-                        continue;
-                    }
-                    case 2: {
-                        if (tag !== 16) {
-                            break;
-                        }
-
-                        message.type = reader.int32() as any;
-                        continue;
-                    }
-                    case 3: {
-                        if (tag !== 26) {
-                            break;
-                        }
-
-                        message.reason = reader.string();
-                        continue;
-                    }
-                    case 4: {
-                        if (tag !== 32) {
-                            break;
-                        }
-
-                        message.durationSeconds = longToNumber(reader.int64());
-                        continue;
-                    }
-                    case 5: {
-                        if (tag !== 40) {
-                            break;
-                        }
-
-                        message.silent = reader.bool();
-                        continue;
-                    }
-                    case 6: {
-                        if (tag !== 50) {
-                            break;
-                        }
-
-                        message.serverName = reader.string();
-                        continue;
-                    }
-                    case 7: {
-                        if (tag !== 58) {
-                            break;
-                        }
-
-                        message.category = reader.string();
-                        continue;
-                    }
-                    case 8: {
-                        if (tag !== 66) {
-                            break;
-                        }
-
-                        message.initialEvidenceUrl = reader.string();
-                        continue;
-                    }
-                    case 9: {
-                        if (tag !== 74) {
-                            break;
-                        }
-
-                        message.initialEvidenceNote = reader.string();
-                        continue;
-                    }
-                    case 10: {
-                        if (tag === 80) {
-                            message.attachedActionIds.push(longToNumber(reader.int64()));
-
-                            continue;
-                        }
-
-                        if (tag === 82) {
-                            const end2 = reader.uint32() + reader.pos;
-                            while (reader.pos < end2) {
-                                message.attachedActionIds.push(longToNumber(reader.int64()));
-                            }
-
-                            continue;
-                        }
-
-                        break;
-                    }
-                }
-                if ((tag & 7) === 4 || tag === 0) {
-                    break;
-                }
-                reader.skip(tag & 7);
+            message.target = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 16) {
+              break;
             }
-            return message;
-        } finally {
-            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-        }
-    },
 
-    fromJSON(object: any): CreatePunishmentRequest {
-        return {
-            target: isSet(object.target) ? globalThis.String(object.target) : '',
-            type: isSet(object.type) ? punishmentTypeFromJSON(object.type) : 0,
-            reason: isSet(object.reason) ? globalThis.String(object.reason) : '',
-            durationSeconds: isSet(object.durationSeconds)
-                ? globalThis.Number(object.durationSeconds)
-                : isSet(object.duration_seconds)
-                  ? globalThis.Number(object.duration_seconds)
-                  : undefined,
-            silent: isSet(object.silent) ? globalThis.Boolean(object.silent) : false,
-            serverName: isSet(object.serverName)
-                ? globalThis.String(object.serverName)
-                : isSet(object.server_name)
-                  ? globalThis.String(object.server_name)
-                  : undefined,
-            category: isSet(object.category) ? globalThis.String(object.category) : undefined,
-            initialEvidenceUrl: isSet(object.initialEvidenceUrl)
-                ? globalThis.String(object.initialEvidenceUrl)
-                : isSet(object.initial_evidence_url)
-                  ? globalThis.String(object.initial_evidence_url)
-                  : undefined,
-            initialEvidenceNote: isSet(object.initialEvidenceNote)
-                ? globalThis.String(object.initialEvidenceNote)
-                : isSet(object.initial_evidence_note)
-                  ? globalThis.String(object.initial_evidence_note)
-                  : undefined,
-            attachedActionIds: globalThis.Array.isArray(object?.attachedActionIds)
-                ? object.attachedActionIds.map((e: any) => globalThis.Number(e))
-                : globalThis.Array.isArray(object?.attached_action_ids)
-                  ? object.attached_action_ids.map((e: any) => globalThis.Number(e))
-                  : [],
-        };
-    },
+            message.type = reader.int32() as any;
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
 
-    toJSON(message: CreatePunishmentRequest): unknown {
-        const obj: any = {};
-        if (message.target !== '') {
-            obj.target = message.target;
-        }
-        if (message.type !== 0) {
-            obj.type = punishmentTypeToJSON(message.type);
-        }
-        if (message.reason !== '') {
-            obj.reason = message.reason;
-        }
-        if (message.durationSeconds !== undefined) {
-            obj.durationSeconds = Math.round(message.durationSeconds);
-        }
-        if (message.silent !== false) {
-            obj.silent = message.silent;
-        }
-        if (message.serverName !== undefined) {
-            obj.serverName = message.serverName;
-        }
-        if (message.category !== undefined) {
-            obj.category = message.category;
-        }
-        if (message.initialEvidenceUrl !== undefined) {
-            obj.initialEvidenceUrl = message.initialEvidenceUrl;
-        }
-        if (message.initialEvidenceNote !== undefined) {
-            obj.initialEvidenceNote = message.initialEvidenceNote;
-        }
-        if (message.attachedActionIds?.length) {
-            obj.attachedActionIds = message.attachedActionIds.map((e) => Math.round(e));
-        }
-        return obj;
-    },
+            message.reason = reader.string();
+            continue;
+          }
+          case 4: {
+            if (tag !== 32) {
+              break;
+            }
 
-    create<I extends Exact<DeepPartial<CreatePunishmentRequest>, I>>(base?: I): CreatePunishmentRequest {
-        return CreatePunishmentRequest.fromPartial(base ?? ({} as any));
-    },
-    fromPartial<I extends Exact<DeepPartial<CreatePunishmentRequest>, I>>(object: I): CreatePunishmentRequest {
-        const message = createBaseCreatePunishmentRequest();
-        message.target = object.target ?? '';
-        message.type = object.type ?? 0;
-        message.reason = object.reason ?? '';
-        message.durationSeconds = object.durationSeconds ?? undefined;
-        message.silent = object.silent ?? false;
-        message.serverName = object.serverName ?? undefined;
-        message.category = object.category ?? undefined;
-        message.initialEvidenceUrl = object.initialEvidenceUrl ?? undefined;
-        message.initialEvidenceNote = object.initialEvidenceNote ?? undefined;
-        message.attachedActionIds = object.attachedActionIds?.map((e) => e) || [];
-        return message;
-    },
+            message.durationSeconds = longToNumber(reader.int64());
+            continue;
+          }
+          case 5: {
+            if (tag !== 40) {
+              break;
+            }
+
+            message.silent = reader.bool();
+            continue;
+          }
+          case 6: {
+            if (tag !== 50) {
+              break;
+            }
+
+            message.serverName = reader.string();
+            continue;
+          }
+          case 7: {
+            if (tag !== 58) {
+              break;
+            }
+
+            message.category = reader.string();
+            continue;
+          }
+          case 8: {
+            if (tag !== 66) {
+              break;
+            }
+
+            message.initialEvidenceUrl = reader.string();
+            continue;
+          }
+          case 9: {
+            if (tag !== 74) {
+              break;
+            }
+
+            message.initialEvidenceNote = reader.string();
+            continue;
+          }
+          case 10: {
+            if (tag === 80) {
+              message.attachedActionIds.push(longToNumber(reader.int64()));
+
+              continue;
+            }
+
+            if (tag === 82) {
+              const end2 = reader.uint32() + reader.pos;
+              while (reader.pos < end2) {
+                message.attachedActionIds.push(longToNumber(reader.int64()));
+              }
+
+              continue;
+            }
+
+            break;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): CreatePunishmentRequest {
+    return {
+      target: isSet(object.target) ? globalThis.String(object.target) : "",
+      type: isSet(object.type) ? punishmentTypeFromJSON(object.type) : 0,
+      reason: isSet(object.reason) ? globalThis.String(object.reason) : "",
+      durationSeconds: isSet(object.durationSeconds)
+        ? globalThis.Number(object.durationSeconds)
+        : isSet(object.duration_seconds)
+        ? globalThis.Number(object.duration_seconds)
+        : undefined,
+      silent: isSet(object.silent) ? globalThis.Boolean(object.silent) : false,
+      serverName: isSet(object.serverName)
+        ? globalThis.String(object.serverName)
+        : isSet(object.server_name)
+        ? globalThis.String(object.server_name)
+        : undefined,
+      category: isSet(object.category) ? globalThis.String(object.category) : undefined,
+      initialEvidenceUrl: isSet(object.initialEvidenceUrl)
+        ? globalThis.String(object.initialEvidenceUrl)
+        : isSet(object.initial_evidence_url)
+        ? globalThis.String(object.initial_evidence_url)
+        : undefined,
+      initialEvidenceNote: isSet(object.initialEvidenceNote)
+        ? globalThis.String(object.initialEvidenceNote)
+        : isSet(object.initial_evidence_note)
+        ? globalThis.String(object.initial_evidence_note)
+        : undefined,
+      attachedActionIds: globalThis.Array.isArray(object?.attachedActionIds)
+        ? object.attachedActionIds.map((e: any) => globalThis.Number(e))
+        : globalThis.Array.isArray(object?.attached_action_ids)
+        ? object.attached_action_ids.map((e: any) => globalThis.Number(e))
+        : [],
+    };
+  },
+
+  toJSON(message: CreatePunishmentRequest): unknown {
+    const obj: any = {};
+    if (message.target !== "") {
+      obj.target = message.target;
+    }
+    if (message.type !== 0) {
+      obj.type = punishmentTypeToJSON(message.type);
+    }
+    if (message.reason !== "") {
+      obj.reason = message.reason;
+    }
+    if (message.durationSeconds !== undefined) {
+      obj.durationSeconds = Math.round(message.durationSeconds);
+    }
+    if (message.silent !== false) {
+      obj.silent = message.silent;
+    }
+    if (message.serverName !== undefined) {
+      obj.serverName = message.serverName;
+    }
+    if (message.category !== undefined) {
+      obj.category = message.category;
+    }
+    if (message.initialEvidenceUrl !== undefined) {
+      obj.initialEvidenceUrl = message.initialEvidenceUrl;
+    }
+    if (message.initialEvidenceNote !== undefined) {
+      obj.initialEvidenceNote = message.initialEvidenceNote;
+    }
+    if (message.attachedActionIds?.length) {
+      obj.attachedActionIds = message.attachedActionIds.map((e) => Math.round(e));
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<CreatePunishmentRequest>, I>>(base?: I): CreatePunishmentRequest {
+    return CreatePunishmentRequest.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<CreatePunishmentRequest>, I>>(object: I): CreatePunishmentRequest {
+    const message = createBaseCreatePunishmentRequest();
+    message.target = object.target ?? "";
+    message.type = object.type ?? 0;
+    message.reason = object.reason ?? "";
+    message.durationSeconds = object.durationSeconds ?? undefined;
+    message.silent = object.silent ?? false;
+    message.serverName = object.serverName ?? undefined;
+    message.category = object.category ?? undefined;
+    message.initialEvidenceUrl = object.initialEvidenceUrl ?? undefined;
+    message.initialEvidenceNote = object.initialEvidenceNote ?? undefined;
+    message.attachedActionIds = object.attachedActionIds?.map((e) => e) || [];
+    return message;
+  },
 };
 
 function createBaseCreatePunishmentResponse(): CreatePunishmentResponse {
-    return { success: false, errorMessage: undefined, punishment: undefined };
+  return { success: false, errorMessage: undefined, punishment: undefined };
 }
 
 export const CreatePunishmentResponse: MessageFns<CreatePunishmentResponse> = {
-    encode(message: CreatePunishmentResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-        if (message.success !== false) {
-            writer.uint32(8).bool(message.success);
-        }
-        if (message.errorMessage !== undefined) {
-            writer.uint32(18).string(message.errorMessage);
-        }
-        if (message.punishment !== undefined) {
-            PunishmentEntry.encode(message.punishment, writer.uint32(26).fork()).join();
-        }
-        return writer;
-    },
+  encode(message: CreatePunishmentResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.success !== false) {
+      writer.uint32(8).bool(message.success);
+    }
+    if (message.errorMessage !== undefined) {
+      writer.uint32(18).string(message.errorMessage);
+    }
+    if (message.punishment !== undefined) {
+      PunishmentEntry.encode(message.punishment, writer.uint32(26).fork()).join();
+    }
+    return writer;
+  },
 
-    decode(input: BinaryReader | Uint8Array, length?: number): CreatePunishmentResponse {
-        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-        if (previousRecursionDepth >= 100) {
-            throw new globalThis.Error('protobuf decode recursion limit exceeded');
-        }
-        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-        try {
-            const end = length === undefined ? reader.len : reader.pos + length;
-            const message = createBaseCreatePunishmentResponse();
-            while (reader.pos < end) {
-                const tag = reader.uint32();
-                switch (tag >>> 3) {
-                    case 1: {
-                        if (tag !== 8) {
-                            break;
-                        }
-
-                        message.success = reader.bool();
-                        continue;
-                    }
-                    case 2: {
-                        if (tag !== 18) {
-                            break;
-                        }
-
-                        message.errorMessage = reader.string();
-                        continue;
-                    }
-                    case 3: {
-                        if (tag !== 26) {
-                            break;
-                        }
-
-                        message.punishment = PunishmentEntry.decode(reader, reader.uint32());
-                        continue;
-                    }
-                }
-                if ((tag & 7) === 4 || tag === 0) {
-                    break;
-                }
-                reader.skip(tag & 7);
+  decode(input: BinaryReader | Uint8Array, length?: number): CreatePunishmentResponse {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseCreatePunishmentResponse();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 8) {
+              break;
             }
-            return message;
-        } finally {
-            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-        }
-    },
 
-    fromJSON(object: any): CreatePunishmentResponse {
-        return {
-            success: isSet(object.success) ? globalThis.Boolean(object.success) : false,
-            errorMessage: isSet(object.errorMessage)
-                ? globalThis.String(object.errorMessage)
-                : isSet(object.error_message)
-                  ? globalThis.String(object.error_message)
-                  : undefined,
-            punishment: isSet(object.punishment) ? PunishmentEntry.fromJSON(object.punishment) : undefined,
-        };
-    },
+            message.success = reader.bool();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
 
-    toJSON(message: CreatePunishmentResponse): unknown {
-        const obj: any = {};
-        if (message.success !== false) {
-            obj.success = message.success;
-        }
-        if (message.errorMessage !== undefined) {
-            obj.errorMessage = message.errorMessage;
-        }
-        if (message.punishment !== undefined) {
-            obj.punishment = PunishmentEntry.toJSON(message.punishment);
-        }
-        return obj;
-    },
+            message.errorMessage = reader.string();
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
 
-    create<I extends Exact<DeepPartial<CreatePunishmentResponse>, I>>(base?: I): CreatePunishmentResponse {
-        return CreatePunishmentResponse.fromPartial(base ?? ({} as any));
-    },
-    fromPartial<I extends Exact<DeepPartial<CreatePunishmentResponse>, I>>(object: I): CreatePunishmentResponse {
-        const message = createBaseCreatePunishmentResponse();
-        message.success = object.success ?? false;
-        message.errorMessage = object.errorMessage ?? undefined;
-        message.punishment =
-            object.punishment !== undefined && object.punishment !== null
-                ? PunishmentEntry.fromPartial(object.punishment)
-                : undefined;
-        return message;
-    },
+            message.punishment = PunishmentEntry.decode(reader, reader.uint32());
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): CreatePunishmentResponse {
+    return {
+      success: isSet(object.success) ? globalThis.Boolean(object.success) : false,
+      errorMessage: isSet(object.errorMessage)
+        ? globalThis.String(object.errorMessage)
+        : isSet(object.error_message)
+        ? globalThis.String(object.error_message)
+        : undefined,
+      punishment: isSet(object.punishment) ? PunishmentEntry.fromJSON(object.punishment) : undefined,
+    };
+  },
+
+  toJSON(message: CreatePunishmentResponse): unknown {
+    const obj: any = {};
+    if (message.success !== false) {
+      obj.success = message.success;
+    }
+    if (message.errorMessage !== undefined) {
+      obj.errorMessage = message.errorMessage;
+    }
+    if (message.punishment !== undefined) {
+      obj.punishment = PunishmentEntry.toJSON(message.punishment);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<CreatePunishmentResponse>, I>>(base?: I): CreatePunishmentResponse {
+    return CreatePunishmentResponse.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<CreatePunishmentResponse>, I>>(object: I): CreatePunishmentResponse {
+    const message = createBaseCreatePunishmentResponse();
+    message.success = object.success ?? false;
+    message.errorMessage = object.errorMessage ?? undefined;
+    message.punishment = (object.punishment !== undefined && object.punishment !== null)
+      ? PunishmentEntry.fromPartial(object.punishment)
+      : undefined;
+    return message;
+  },
 };
 
 function createBasePardonPunishmentRequest(): PardonPunishmentRequest {
-    return { punishmentId: 0, reason: undefined, silent: false };
+  return { punishmentId: 0, reason: undefined, silent: false };
 }
 
 export const PardonPunishmentRequest: MessageFns<PardonPunishmentRequest> = {
-    encode(message: PardonPunishmentRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-        if (message.punishmentId !== 0) {
-            writer.uint32(8).int64(message.punishmentId);
-        }
-        if (message.reason !== undefined) {
-            writer.uint32(18).string(message.reason);
-        }
-        if (message.silent !== false) {
-            writer.uint32(24).bool(message.silent);
-        }
-        return writer;
-    },
+  encode(message: PardonPunishmentRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.punishmentId !== 0) {
+      writer.uint32(8).int64(message.punishmentId);
+    }
+    if (message.reason !== undefined) {
+      writer.uint32(18).string(message.reason);
+    }
+    if (message.silent !== false) {
+      writer.uint32(24).bool(message.silent);
+    }
+    return writer;
+  },
 
-    decode(input: BinaryReader | Uint8Array, length?: number): PardonPunishmentRequest {
-        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-        if (previousRecursionDepth >= 100) {
-            throw new globalThis.Error('protobuf decode recursion limit exceeded');
-        }
-        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-        try {
-            const end = length === undefined ? reader.len : reader.pos + length;
-            const message = createBasePardonPunishmentRequest();
-            while (reader.pos < end) {
-                const tag = reader.uint32();
-                switch (tag >>> 3) {
-                    case 1: {
-                        if (tag !== 8) {
-                            break;
-                        }
-
-                        message.punishmentId = longToNumber(reader.int64());
-                        continue;
-                    }
-                    case 2: {
-                        if (tag !== 18) {
-                            break;
-                        }
-
-                        message.reason = reader.string();
-                        continue;
-                    }
-                    case 3: {
-                        if (tag !== 24) {
-                            break;
-                        }
-
-                        message.silent = reader.bool();
-                        continue;
-                    }
-                }
-                if ((tag & 7) === 4 || tag === 0) {
-                    break;
-                }
-                reader.skip(tag & 7);
+  decode(input: BinaryReader | Uint8Array, length?: number): PardonPunishmentRequest {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBasePardonPunishmentRequest();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 8) {
+              break;
             }
-            return message;
-        } finally {
-            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-        }
-    },
 
-    fromJSON(object: any): PardonPunishmentRequest {
-        return {
-            punishmentId: isSet(object.punishmentId)
-                ? globalThis.Number(object.punishmentId)
-                : isSet(object.punishment_id)
-                  ? globalThis.Number(object.punishment_id)
-                  : 0,
-            reason: isSet(object.reason) ? globalThis.String(object.reason) : undefined,
-            silent: isSet(object.silent) ? globalThis.Boolean(object.silent) : false,
-        };
-    },
+            message.punishmentId = longToNumber(reader.int64());
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
 
-    toJSON(message: PardonPunishmentRequest): unknown {
-        const obj: any = {};
-        if (message.punishmentId !== 0) {
-            obj.punishmentId = Math.round(message.punishmentId);
-        }
-        if (message.reason !== undefined) {
-            obj.reason = message.reason;
-        }
-        if (message.silent !== false) {
-            obj.silent = message.silent;
-        }
-        return obj;
-    },
+            message.reason = reader.string();
+            continue;
+          }
+          case 3: {
+            if (tag !== 24) {
+              break;
+            }
 
-    create<I extends Exact<DeepPartial<PardonPunishmentRequest>, I>>(base?: I): PardonPunishmentRequest {
-        return PardonPunishmentRequest.fromPartial(base ?? ({} as any));
-    },
-    fromPartial<I extends Exact<DeepPartial<PardonPunishmentRequest>, I>>(object: I): PardonPunishmentRequest {
-        const message = createBasePardonPunishmentRequest();
-        message.punishmentId = object.punishmentId ?? 0;
-        message.reason = object.reason ?? undefined;
-        message.silent = object.silent ?? false;
-        return message;
-    },
+            message.silent = reader.bool();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): PardonPunishmentRequest {
+    return {
+      punishmentId: isSet(object.punishmentId)
+        ? globalThis.Number(object.punishmentId)
+        : isSet(object.punishment_id)
+        ? globalThis.Number(object.punishment_id)
+        : 0,
+      reason: isSet(object.reason) ? globalThis.String(object.reason) : undefined,
+      silent: isSet(object.silent) ? globalThis.Boolean(object.silent) : false,
+    };
+  },
+
+  toJSON(message: PardonPunishmentRequest): unknown {
+    const obj: any = {};
+    if (message.punishmentId !== 0) {
+      obj.punishmentId = Math.round(message.punishmentId);
+    }
+    if (message.reason !== undefined) {
+      obj.reason = message.reason;
+    }
+    if (message.silent !== false) {
+      obj.silent = message.silent;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<PardonPunishmentRequest>, I>>(base?: I): PardonPunishmentRequest {
+    return PardonPunishmentRequest.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<PardonPunishmentRequest>, I>>(object: I): PardonPunishmentRequest {
+    const message = createBasePardonPunishmentRequest();
+    message.punishmentId = object.punishmentId ?? 0;
+    message.reason = object.reason ?? undefined;
+    message.silent = object.silent ?? false;
+    return message;
+  },
 };
 
 function createBasePardonPunishmentResponse(): PardonPunishmentResponse {
-    return { success: false, errorMessage: undefined, punishment: undefined };
+  return { success: false, errorMessage: undefined, punishment: undefined };
 }
 
 export const PardonPunishmentResponse: MessageFns<PardonPunishmentResponse> = {
-    encode(message: PardonPunishmentResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-        if (message.success !== false) {
-            writer.uint32(8).bool(message.success);
-        }
-        if (message.errorMessage !== undefined) {
-            writer.uint32(18).string(message.errorMessage);
-        }
-        if (message.punishment !== undefined) {
-            PunishmentEntry.encode(message.punishment, writer.uint32(26).fork()).join();
-        }
-        return writer;
-    },
+  encode(message: PardonPunishmentResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.success !== false) {
+      writer.uint32(8).bool(message.success);
+    }
+    if (message.errorMessage !== undefined) {
+      writer.uint32(18).string(message.errorMessage);
+    }
+    if (message.punishment !== undefined) {
+      PunishmentEntry.encode(message.punishment, writer.uint32(26).fork()).join();
+    }
+    return writer;
+  },
 
-    decode(input: BinaryReader | Uint8Array, length?: number): PardonPunishmentResponse {
-        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-        if (previousRecursionDepth >= 100) {
-            throw new globalThis.Error('protobuf decode recursion limit exceeded');
-        }
-        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-        try {
-            const end = length === undefined ? reader.len : reader.pos + length;
-            const message = createBasePardonPunishmentResponse();
-            while (reader.pos < end) {
-                const tag = reader.uint32();
-                switch (tag >>> 3) {
-                    case 1: {
-                        if (tag !== 8) {
-                            break;
-                        }
-
-                        message.success = reader.bool();
-                        continue;
-                    }
-                    case 2: {
-                        if (tag !== 18) {
-                            break;
-                        }
-
-                        message.errorMessage = reader.string();
-                        continue;
-                    }
-                    case 3: {
-                        if (tag !== 26) {
-                            break;
-                        }
-
-                        message.punishment = PunishmentEntry.decode(reader, reader.uint32());
-                        continue;
-                    }
-                }
-                if ((tag & 7) === 4 || tag === 0) {
-                    break;
-                }
-                reader.skip(tag & 7);
+  decode(input: BinaryReader | Uint8Array, length?: number): PardonPunishmentResponse {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBasePardonPunishmentResponse();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 8) {
+              break;
             }
-            return message;
-        } finally {
-            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-        }
-    },
 
-    fromJSON(object: any): PardonPunishmentResponse {
-        return {
-            success: isSet(object.success) ? globalThis.Boolean(object.success) : false,
-            errorMessage: isSet(object.errorMessage)
-                ? globalThis.String(object.errorMessage)
-                : isSet(object.error_message)
-                  ? globalThis.String(object.error_message)
-                  : undefined,
-            punishment: isSet(object.punishment) ? PunishmentEntry.fromJSON(object.punishment) : undefined,
-        };
-    },
+            message.success = reader.bool();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
 
-    toJSON(message: PardonPunishmentResponse): unknown {
-        const obj: any = {};
-        if (message.success !== false) {
-            obj.success = message.success;
-        }
-        if (message.errorMessage !== undefined) {
-            obj.errorMessage = message.errorMessage;
-        }
-        if (message.punishment !== undefined) {
-            obj.punishment = PunishmentEntry.toJSON(message.punishment);
-        }
-        return obj;
-    },
+            message.errorMessage = reader.string();
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
 
-    create<I extends Exact<DeepPartial<PardonPunishmentResponse>, I>>(base?: I): PardonPunishmentResponse {
-        return PardonPunishmentResponse.fromPartial(base ?? ({} as any));
-    },
-    fromPartial<I extends Exact<DeepPartial<PardonPunishmentResponse>, I>>(object: I): PardonPunishmentResponse {
-        const message = createBasePardonPunishmentResponse();
-        message.success = object.success ?? false;
-        message.errorMessage = object.errorMessage ?? undefined;
-        message.punishment =
-            object.punishment !== undefined && object.punishment !== null
-                ? PunishmentEntry.fromPartial(object.punishment)
-                : undefined;
-        return message;
-    },
+            message.punishment = PunishmentEntry.decode(reader, reader.uint32());
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): PardonPunishmentResponse {
+    return {
+      success: isSet(object.success) ? globalThis.Boolean(object.success) : false,
+      errorMessage: isSet(object.errorMessage)
+        ? globalThis.String(object.errorMessage)
+        : isSet(object.error_message)
+        ? globalThis.String(object.error_message)
+        : undefined,
+      punishment: isSet(object.punishment) ? PunishmentEntry.fromJSON(object.punishment) : undefined,
+    };
+  },
+
+  toJSON(message: PardonPunishmentResponse): unknown {
+    const obj: any = {};
+    if (message.success !== false) {
+      obj.success = message.success;
+    }
+    if (message.errorMessage !== undefined) {
+      obj.errorMessage = message.errorMessage;
+    }
+    if (message.punishment !== undefined) {
+      obj.punishment = PunishmentEntry.toJSON(message.punishment);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<PardonPunishmentResponse>, I>>(base?: I): PardonPunishmentResponse {
+    return PardonPunishmentResponse.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<PardonPunishmentResponse>, I>>(object: I): PardonPunishmentResponse {
+    const message = createBasePardonPunishmentResponse();
+    message.success = object.success ?? false;
+    message.errorMessage = object.errorMessage ?? undefined;
+    message.punishment = (object.punishment !== undefined && object.punishment !== null)
+      ? PunishmentEntry.fromPartial(object.punishment)
+      : undefined;
+    return message;
+  },
 };
 
 function createBaseEvidencePresignedUploadRequest(): EvidencePresignedUploadRequest {
-    return { punishmentId: 0, contentType: '', contentLength: 0 };
+  return { punishmentId: 0, contentType: "", contentLength: 0 };
 }
 
 export const EvidencePresignedUploadRequest: MessageFns<EvidencePresignedUploadRequest> = {
-    encode(message: EvidencePresignedUploadRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-        if (message.punishmentId !== 0) {
-            writer.uint32(8).int64(message.punishmentId);
-        }
-        if (message.contentType !== '') {
-            writer.uint32(18).string(message.contentType);
-        }
-        if (message.contentLength !== 0) {
-            writer.uint32(24).int64(message.contentLength);
-        }
-        return writer;
-    },
+  encode(message: EvidencePresignedUploadRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.punishmentId !== 0) {
+      writer.uint32(8).int64(message.punishmentId);
+    }
+    if (message.contentType !== "") {
+      writer.uint32(18).string(message.contentType);
+    }
+    if (message.contentLength !== 0) {
+      writer.uint32(24).int64(message.contentLength);
+    }
+    return writer;
+  },
 
-    decode(input: BinaryReader | Uint8Array, length?: number): EvidencePresignedUploadRequest {
-        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-        if (previousRecursionDepth >= 100) {
-            throw new globalThis.Error('protobuf decode recursion limit exceeded');
-        }
-        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-        try {
-            const end = length === undefined ? reader.len : reader.pos + length;
-            const message = createBaseEvidencePresignedUploadRequest();
-            while (reader.pos < end) {
-                const tag = reader.uint32();
-                switch (tag >>> 3) {
-                    case 1: {
-                        if (tag !== 8) {
-                            break;
-                        }
-
-                        message.punishmentId = longToNumber(reader.int64());
-                        continue;
-                    }
-                    case 2: {
-                        if (tag !== 18) {
-                            break;
-                        }
-
-                        message.contentType = reader.string();
-                        continue;
-                    }
-                    case 3: {
-                        if (tag !== 24) {
-                            break;
-                        }
-
-                        message.contentLength = longToNumber(reader.int64());
-                        continue;
-                    }
-                }
-                if ((tag & 7) === 4 || tag === 0) {
-                    break;
-                }
-                reader.skip(tag & 7);
+  decode(input: BinaryReader | Uint8Array, length?: number): EvidencePresignedUploadRequest {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseEvidencePresignedUploadRequest();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 8) {
+              break;
             }
-            return message;
-        } finally {
-            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-        }
-    },
 
-    fromJSON(object: any): EvidencePresignedUploadRequest {
-        return {
-            punishmentId: isSet(object.punishmentId)
-                ? globalThis.Number(object.punishmentId)
-                : isSet(object.punishment_id)
-                  ? globalThis.Number(object.punishment_id)
-                  : 0,
-            contentType: isSet(object.contentType)
-                ? globalThis.String(object.contentType)
-                : isSet(object.content_type)
-                  ? globalThis.String(object.content_type)
-                  : '',
-            contentLength: isSet(object.contentLength)
-                ? globalThis.Number(object.contentLength)
-                : isSet(object.content_length)
-                  ? globalThis.Number(object.content_length)
-                  : 0,
-        };
-    },
+            message.punishmentId = longToNumber(reader.int64());
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
 
-    toJSON(message: EvidencePresignedUploadRequest): unknown {
-        const obj: any = {};
-        if (message.punishmentId !== 0) {
-            obj.punishmentId = Math.round(message.punishmentId);
-        }
-        if (message.contentType !== '') {
-            obj.contentType = message.contentType;
-        }
-        if (message.contentLength !== 0) {
-            obj.contentLength = Math.round(message.contentLength);
-        }
-        return obj;
-    },
+            message.contentType = reader.string();
+            continue;
+          }
+          case 3: {
+            if (tag !== 24) {
+              break;
+            }
 
-    create<I extends Exact<DeepPartial<EvidencePresignedUploadRequest>, I>>(base?: I): EvidencePresignedUploadRequest {
-        return EvidencePresignedUploadRequest.fromPartial(base ?? ({} as any));
-    },
-    fromPartial<I extends Exact<DeepPartial<EvidencePresignedUploadRequest>, I>>(
-        object: I
-    ): EvidencePresignedUploadRequest {
-        const message = createBaseEvidencePresignedUploadRequest();
-        message.punishmentId = object.punishmentId ?? 0;
-        message.contentType = object.contentType ?? '';
-        message.contentLength = object.contentLength ?? 0;
-        return message;
-    },
+            message.contentLength = longToNumber(reader.int64());
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): EvidencePresignedUploadRequest {
+    return {
+      punishmentId: isSet(object.punishmentId)
+        ? globalThis.Number(object.punishmentId)
+        : isSet(object.punishment_id)
+        ? globalThis.Number(object.punishment_id)
+        : 0,
+      contentType: isSet(object.contentType)
+        ? globalThis.String(object.contentType)
+        : isSet(object.content_type)
+        ? globalThis.String(object.content_type)
+        : "",
+      contentLength: isSet(object.contentLength)
+        ? globalThis.Number(object.contentLength)
+        : isSet(object.content_length)
+        ? globalThis.Number(object.content_length)
+        : 0,
+    };
+  },
+
+  toJSON(message: EvidencePresignedUploadRequest): unknown {
+    const obj: any = {};
+    if (message.punishmentId !== 0) {
+      obj.punishmentId = Math.round(message.punishmentId);
+    }
+    if (message.contentType !== "") {
+      obj.contentType = message.contentType;
+    }
+    if (message.contentLength !== 0) {
+      obj.contentLength = Math.round(message.contentLength);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<EvidencePresignedUploadRequest>, I>>(base?: I): EvidencePresignedUploadRequest {
+    return EvidencePresignedUploadRequest.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<EvidencePresignedUploadRequest>, I>>(
+    object: I,
+  ): EvidencePresignedUploadRequest {
+    const message = createBaseEvidencePresignedUploadRequest();
+    message.punishmentId = object.punishmentId ?? 0;
+    message.contentType = object.contentType ?? "";
+    message.contentLength = object.contentLength ?? 0;
+    return message;
+  },
 };
 
 function createBaseEvidencePresignedUploadResponse(): EvidencePresignedUploadResponse {
-    return {
-        success: false,
-        errorMessage: undefined,
-        uploadUrl: undefined,
-        objectKey: undefined,
-        expiresInSeconds: undefined,
-    };
+  return {
+    success: false,
+    errorMessage: undefined,
+    uploadUrl: undefined,
+    objectKey: undefined,
+    expiresInSeconds: undefined,
+  };
 }
 
 export const EvidencePresignedUploadResponse: MessageFns<EvidencePresignedUploadResponse> = {
-    encode(message: EvidencePresignedUploadResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-        if (message.success !== false) {
-            writer.uint32(8).bool(message.success);
-        }
-        if (message.errorMessage !== undefined) {
-            writer.uint32(18).string(message.errorMessage);
-        }
-        if (message.uploadUrl !== undefined) {
-            writer.uint32(26).string(message.uploadUrl);
-        }
-        if (message.objectKey !== undefined) {
-            writer.uint32(34).string(message.objectKey);
-        }
-        if (message.expiresInSeconds !== undefined) {
-            writer.uint32(40).int64(message.expiresInSeconds);
-        }
-        return writer;
-    },
+  encode(message: EvidencePresignedUploadResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.success !== false) {
+      writer.uint32(8).bool(message.success);
+    }
+    if (message.errorMessage !== undefined) {
+      writer.uint32(18).string(message.errorMessage);
+    }
+    if (message.uploadUrl !== undefined) {
+      writer.uint32(26).string(message.uploadUrl);
+    }
+    if (message.objectKey !== undefined) {
+      writer.uint32(34).string(message.objectKey);
+    }
+    if (message.expiresInSeconds !== undefined) {
+      writer.uint32(40).int64(message.expiresInSeconds);
+    }
+    return writer;
+  },
 
-    decode(input: BinaryReader | Uint8Array, length?: number): EvidencePresignedUploadResponse {
-        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-        if (previousRecursionDepth >= 100) {
-            throw new globalThis.Error('protobuf decode recursion limit exceeded');
-        }
-        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-        try {
-            const end = length === undefined ? reader.len : reader.pos + length;
-            const message = createBaseEvidencePresignedUploadResponse();
-            while (reader.pos < end) {
-                const tag = reader.uint32();
-                switch (tag >>> 3) {
-                    case 1: {
-                        if (tag !== 8) {
-                            break;
-                        }
-
-                        message.success = reader.bool();
-                        continue;
-                    }
-                    case 2: {
-                        if (tag !== 18) {
-                            break;
-                        }
-
-                        message.errorMessage = reader.string();
-                        continue;
-                    }
-                    case 3: {
-                        if (tag !== 26) {
-                            break;
-                        }
-
-                        message.uploadUrl = reader.string();
-                        continue;
-                    }
-                    case 4: {
-                        if (tag !== 34) {
-                            break;
-                        }
-
-                        message.objectKey = reader.string();
-                        continue;
-                    }
-                    case 5: {
-                        if (tag !== 40) {
-                            break;
-                        }
-
-                        message.expiresInSeconds = longToNumber(reader.int64());
-                        continue;
-                    }
-                }
-                if ((tag & 7) === 4 || tag === 0) {
-                    break;
-                }
-                reader.skip(tag & 7);
+  decode(input: BinaryReader | Uint8Array, length?: number): EvidencePresignedUploadResponse {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseEvidencePresignedUploadResponse();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 8) {
+              break;
             }
-            return message;
-        } finally {
-            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-        }
-    },
 
-    fromJSON(object: any): EvidencePresignedUploadResponse {
-        return {
-            success: isSet(object.success) ? globalThis.Boolean(object.success) : false,
-            errorMessage: isSet(object.errorMessage)
-                ? globalThis.String(object.errorMessage)
-                : isSet(object.error_message)
-                  ? globalThis.String(object.error_message)
-                  : undefined,
-            uploadUrl: isSet(object.uploadUrl)
-                ? globalThis.String(object.uploadUrl)
-                : isSet(object.upload_url)
-                  ? globalThis.String(object.upload_url)
-                  : undefined,
-            objectKey: isSet(object.objectKey)
-                ? globalThis.String(object.objectKey)
-                : isSet(object.object_key)
-                  ? globalThis.String(object.object_key)
-                  : undefined,
-            expiresInSeconds: isSet(object.expiresInSeconds)
-                ? globalThis.Number(object.expiresInSeconds)
-                : isSet(object.expires_in_seconds)
-                  ? globalThis.Number(object.expires_in_seconds)
-                  : undefined,
-        };
-    },
+            message.success = reader.bool();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
 
-    toJSON(message: EvidencePresignedUploadResponse): unknown {
-        const obj: any = {};
-        if (message.success !== false) {
-            obj.success = message.success;
-        }
-        if (message.errorMessage !== undefined) {
-            obj.errorMessage = message.errorMessage;
-        }
-        if (message.uploadUrl !== undefined) {
-            obj.uploadUrl = message.uploadUrl;
-        }
-        if (message.objectKey !== undefined) {
-            obj.objectKey = message.objectKey;
-        }
-        if (message.expiresInSeconds !== undefined) {
-            obj.expiresInSeconds = Math.round(message.expiresInSeconds);
-        }
-        return obj;
-    },
+            message.errorMessage = reader.string();
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
 
-    create<I extends Exact<DeepPartial<EvidencePresignedUploadResponse>, I>>(
-        base?: I
-    ): EvidencePresignedUploadResponse {
-        return EvidencePresignedUploadResponse.fromPartial(base ?? ({} as any));
-    },
-    fromPartial<I extends Exact<DeepPartial<EvidencePresignedUploadResponse>, I>>(
-        object: I
-    ): EvidencePresignedUploadResponse {
-        const message = createBaseEvidencePresignedUploadResponse();
-        message.success = object.success ?? false;
-        message.errorMessage = object.errorMessage ?? undefined;
-        message.uploadUrl = object.uploadUrl ?? undefined;
-        message.objectKey = object.objectKey ?? undefined;
-        message.expiresInSeconds = object.expiresInSeconds ?? undefined;
-        return message;
-    },
+            message.uploadUrl = reader.string();
+            continue;
+          }
+          case 4: {
+            if (tag !== 34) {
+              break;
+            }
+
+            message.objectKey = reader.string();
+            continue;
+          }
+          case 5: {
+            if (tag !== 40) {
+              break;
+            }
+
+            message.expiresInSeconds = longToNumber(reader.int64());
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): EvidencePresignedUploadResponse {
+    return {
+      success: isSet(object.success) ? globalThis.Boolean(object.success) : false,
+      errorMessage: isSet(object.errorMessage)
+        ? globalThis.String(object.errorMessage)
+        : isSet(object.error_message)
+        ? globalThis.String(object.error_message)
+        : undefined,
+      uploadUrl: isSet(object.uploadUrl)
+        ? globalThis.String(object.uploadUrl)
+        : isSet(object.upload_url)
+        ? globalThis.String(object.upload_url)
+        : undefined,
+      objectKey: isSet(object.objectKey)
+        ? globalThis.String(object.objectKey)
+        : isSet(object.object_key)
+        ? globalThis.String(object.object_key)
+        : undefined,
+      expiresInSeconds: isSet(object.expiresInSeconds)
+        ? globalThis.Number(object.expiresInSeconds)
+        : isSet(object.expires_in_seconds)
+        ? globalThis.Number(object.expires_in_seconds)
+        : undefined,
+    };
+  },
+
+  toJSON(message: EvidencePresignedUploadResponse): unknown {
+    const obj: any = {};
+    if (message.success !== false) {
+      obj.success = message.success;
+    }
+    if (message.errorMessage !== undefined) {
+      obj.errorMessage = message.errorMessage;
+    }
+    if (message.uploadUrl !== undefined) {
+      obj.uploadUrl = message.uploadUrl;
+    }
+    if (message.objectKey !== undefined) {
+      obj.objectKey = message.objectKey;
+    }
+    if (message.expiresInSeconds !== undefined) {
+      obj.expiresInSeconds = Math.round(message.expiresInSeconds);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<EvidencePresignedUploadResponse>, I>>(base?: I): EvidencePresignedUploadResponse {
+    return EvidencePresignedUploadResponse.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<EvidencePresignedUploadResponse>, I>>(
+    object: I,
+  ): EvidencePresignedUploadResponse {
+    const message = createBaseEvidencePresignedUploadResponse();
+    message.success = object.success ?? false;
+    message.errorMessage = object.errorMessage ?? undefined;
+    message.uploadUrl = object.uploadUrl ?? undefined;
+    message.objectKey = object.objectKey ?? undefined;
+    message.expiresInSeconds = object.expiresInSeconds ?? undefined;
+    return message;
+  },
 };
 
 function createBaseEvidenceConfirmUploadRequest(): EvidenceConfirmUploadRequest {
-    return {
-        punishmentId: 0,
-        objectKey: '',
-        type: 0,
-        note: undefined,
-        attachedActionIds: [],
-    };
+  return { punishmentId: 0, objectKey: "", type: 0, note: undefined, attachedActionIds: [] };
 }
 
 export const EvidenceConfirmUploadRequest: MessageFns<EvidenceConfirmUploadRequest> = {
-    encode(message: EvidenceConfirmUploadRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-        if (message.punishmentId !== 0) {
-            writer.uint32(8).int64(message.punishmentId);
-        }
-        if (message.objectKey !== '') {
-            writer.uint32(18).string(message.objectKey);
-        }
-        if (message.type !== 0) {
-            writer.uint32(24).int32(message.type);
-        }
-        if (message.note !== undefined) {
-            writer.uint32(34).string(message.note);
-        }
-        if (message.attachedActionIds.length !== 0) {
-            writer.uint32(42).fork();
-            for (const v of message.attachedActionIds) {
-                writer.int64(v);
+  encode(message: EvidenceConfirmUploadRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.punishmentId !== 0) {
+      writer.uint32(8).int64(message.punishmentId);
+    }
+    if (message.objectKey !== "") {
+      writer.uint32(18).string(message.objectKey);
+    }
+    if (message.type !== 0) {
+      writer.uint32(24).int32(message.type);
+    }
+    if (message.note !== undefined) {
+      writer.uint32(34).string(message.note);
+    }
+    if (message.attachedActionIds.length !== 0) {
+      writer.uint32(42).fork();
+      for (const v of message.attachedActionIds) {
+        writer.int64(v);
+      }
+      writer.join();
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): EvidenceConfirmUploadRequest {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseEvidenceConfirmUploadRequest();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 8) {
+              break;
             }
-            writer.join();
-        }
-        return writer;
-    },
 
-    decode(input: BinaryReader | Uint8Array, length?: number): EvidenceConfirmUploadRequest {
-        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-        if (previousRecursionDepth >= 100) {
-            throw new globalThis.Error('protobuf decode recursion limit exceeded');
-        }
-        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-        try {
-            const end = length === undefined ? reader.len : reader.pos + length;
-            const message = createBaseEvidenceConfirmUploadRequest();
-            while (reader.pos < end) {
-                const tag = reader.uint32();
-                switch (tag >>> 3) {
-                    case 1: {
-                        if (tag !== 8) {
-                            break;
-                        }
-
-                        message.punishmentId = longToNumber(reader.int64());
-                        continue;
-                    }
-                    case 2: {
-                        if (tag !== 18) {
-                            break;
-                        }
-
-                        message.objectKey = reader.string();
-                        continue;
-                    }
-                    case 3: {
-                        if (tag !== 24) {
-                            break;
-                        }
-
-                        message.type = reader.int32() as any;
-                        continue;
-                    }
-                    case 4: {
-                        if (tag !== 34) {
-                            break;
-                        }
-
-                        message.note = reader.string();
-                        continue;
-                    }
-                    case 5: {
-                        if (tag === 40) {
-                            message.attachedActionIds.push(longToNumber(reader.int64()));
-
-                            continue;
-                        }
-
-                        if (tag === 42) {
-                            const end2 = reader.uint32() + reader.pos;
-                            while (reader.pos < end2) {
-                                message.attachedActionIds.push(longToNumber(reader.int64()));
-                            }
-
-                            continue;
-                        }
-
-                        break;
-                    }
-                }
-                if ((tag & 7) === 4 || tag === 0) {
-                    break;
-                }
-                reader.skip(tag & 7);
+            message.punishmentId = longToNumber(reader.int64());
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
             }
-            return message;
-        } finally {
-            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-        }
-    },
 
-    fromJSON(object: any): EvidenceConfirmUploadRequest {
-        return {
-            punishmentId: isSet(object.punishmentId)
-                ? globalThis.Number(object.punishmentId)
-                : isSet(object.punishment_id)
-                  ? globalThis.Number(object.punishment_id)
-                  : 0,
-            objectKey: isSet(object.objectKey)
-                ? globalThis.String(object.objectKey)
-                : isSet(object.object_key)
-                  ? globalThis.String(object.object_key)
-                  : '',
-            type: isSet(object.type) ? evidenceTypeFromJSON(object.type) : 0,
-            note: isSet(object.note) ? globalThis.String(object.note) : undefined,
-            attachedActionIds: globalThis.Array.isArray(object?.attachedActionIds)
-                ? object.attachedActionIds.map((e: any) => globalThis.Number(e))
-                : globalThis.Array.isArray(object?.attached_action_ids)
-                  ? object.attached_action_ids.map((e: any) => globalThis.Number(e))
-                  : [],
-        };
-    },
+            message.objectKey = reader.string();
+            continue;
+          }
+          case 3: {
+            if (tag !== 24) {
+              break;
+            }
 
-    toJSON(message: EvidenceConfirmUploadRequest): unknown {
-        const obj: any = {};
-        if (message.punishmentId !== 0) {
-            obj.punishmentId = Math.round(message.punishmentId);
-        }
-        if (message.objectKey !== '') {
-            obj.objectKey = message.objectKey;
-        }
-        if (message.type !== 0) {
-            obj.type = evidenceTypeToJSON(message.type);
-        }
-        if (message.note !== undefined) {
-            obj.note = message.note;
-        }
-        if (message.attachedActionIds?.length) {
-            obj.attachedActionIds = message.attachedActionIds.map((e) => Math.round(e));
-        }
-        return obj;
-    },
+            message.type = reader.int32() as any;
+            continue;
+          }
+          case 4: {
+            if (tag !== 34) {
+              break;
+            }
 
-    create<I extends Exact<DeepPartial<EvidenceConfirmUploadRequest>, I>>(base?: I): EvidenceConfirmUploadRequest {
-        return EvidenceConfirmUploadRequest.fromPartial(base ?? ({} as any));
-    },
-    fromPartial<I extends Exact<DeepPartial<EvidenceConfirmUploadRequest>, I>>(
-        object: I
-    ): EvidenceConfirmUploadRequest {
-        const message = createBaseEvidenceConfirmUploadRequest();
-        message.punishmentId = object.punishmentId ?? 0;
-        message.objectKey = object.objectKey ?? '';
-        message.type = object.type ?? 0;
-        message.note = object.note ?? undefined;
-        message.attachedActionIds = object.attachedActionIds?.map((e) => e) || [];
-        return message;
-    },
+            message.note = reader.string();
+            continue;
+          }
+          case 5: {
+            if (tag === 40) {
+              message.attachedActionIds.push(longToNumber(reader.int64()));
+
+              continue;
+            }
+
+            if (tag === 42) {
+              const end2 = reader.uint32() + reader.pos;
+              while (reader.pos < end2) {
+                message.attachedActionIds.push(longToNumber(reader.int64()));
+              }
+
+              continue;
+            }
+
+            break;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): EvidenceConfirmUploadRequest {
+    return {
+      punishmentId: isSet(object.punishmentId)
+        ? globalThis.Number(object.punishmentId)
+        : isSet(object.punishment_id)
+        ? globalThis.Number(object.punishment_id)
+        : 0,
+      objectKey: isSet(object.objectKey)
+        ? globalThis.String(object.objectKey)
+        : isSet(object.object_key)
+        ? globalThis.String(object.object_key)
+        : "",
+      type: isSet(object.type) ? evidenceTypeFromJSON(object.type) : 0,
+      note: isSet(object.note) ? globalThis.String(object.note) : undefined,
+      attachedActionIds: globalThis.Array.isArray(object?.attachedActionIds)
+        ? object.attachedActionIds.map((e: any) => globalThis.Number(e))
+        : globalThis.Array.isArray(object?.attached_action_ids)
+        ? object.attached_action_ids.map((e: any) => globalThis.Number(e))
+        : [],
+    };
+  },
+
+  toJSON(message: EvidenceConfirmUploadRequest): unknown {
+    const obj: any = {};
+    if (message.punishmentId !== 0) {
+      obj.punishmentId = Math.round(message.punishmentId);
+    }
+    if (message.objectKey !== "") {
+      obj.objectKey = message.objectKey;
+    }
+    if (message.type !== 0) {
+      obj.type = evidenceTypeToJSON(message.type);
+    }
+    if (message.note !== undefined) {
+      obj.note = message.note;
+    }
+    if (message.attachedActionIds?.length) {
+      obj.attachedActionIds = message.attachedActionIds.map((e) => Math.round(e));
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<EvidenceConfirmUploadRequest>, I>>(base?: I): EvidenceConfirmUploadRequest {
+    return EvidenceConfirmUploadRequest.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<EvidenceConfirmUploadRequest>, I>>(object: I): EvidenceConfirmUploadRequest {
+    const message = createBaseEvidenceConfirmUploadRequest();
+    message.punishmentId = object.punishmentId ?? 0;
+    message.objectKey = object.objectKey ?? "";
+    message.type = object.type ?? 0;
+    message.note = object.note ?? undefined;
+    message.attachedActionIds = object.attachedActionIds?.map((e) => e) || [];
+    return message;
+  },
 };
 
 function createBaseEvidenceConfirmUploadResponse(): EvidenceConfirmUploadResponse {
-    return { success: false, errorMessage: undefined, evidence: undefined };
+  return { success: false, errorMessage: undefined, evidence: undefined };
 }
 
 export const EvidenceConfirmUploadResponse: MessageFns<EvidenceConfirmUploadResponse> = {
-    encode(message: EvidenceConfirmUploadResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-        if (message.success !== false) {
-            writer.uint32(8).bool(message.success);
-        }
-        if (message.errorMessage !== undefined) {
-            writer.uint32(18).string(message.errorMessage);
-        }
-        if (message.evidence !== undefined) {
-            PunishmentEvidenceEntry.encode(message.evidence, writer.uint32(26).fork()).join();
-        }
-        return writer;
-    },
+  encode(message: EvidenceConfirmUploadResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.success !== false) {
+      writer.uint32(8).bool(message.success);
+    }
+    if (message.errorMessage !== undefined) {
+      writer.uint32(18).string(message.errorMessage);
+    }
+    if (message.evidence !== undefined) {
+      PunishmentEvidenceEntry.encode(message.evidence, writer.uint32(26).fork()).join();
+    }
+    return writer;
+  },
 
-    decode(input: BinaryReader | Uint8Array, length?: number): EvidenceConfirmUploadResponse {
-        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-        if (previousRecursionDepth >= 100) {
-            throw new globalThis.Error('protobuf decode recursion limit exceeded');
-        }
-        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-        try {
-            const end = length === undefined ? reader.len : reader.pos + length;
-            const message = createBaseEvidenceConfirmUploadResponse();
-            while (reader.pos < end) {
-                const tag = reader.uint32();
-                switch (tag >>> 3) {
-                    case 1: {
-                        if (tag !== 8) {
-                            break;
-                        }
-
-                        message.success = reader.bool();
-                        continue;
-                    }
-                    case 2: {
-                        if (tag !== 18) {
-                            break;
-                        }
-
-                        message.errorMessage = reader.string();
-                        continue;
-                    }
-                    case 3: {
-                        if (tag !== 26) {
-                            break;
-                        }
-
-                        message.evidence = PunishmentEvidenceEntry.decode(reader, reader.uint32());
-                        continue;
-                    }
-                }
-                if ((tag & 7) === 4 || tag === 0) {
-                    break;
-                }
-                reader.skip(tag & 7);
+  decode(input: BinaryReader | Uint8Array, length?: number): EvidenceConfirmUploadResponse {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseEvidenceConfirmUploadResponse();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 8) {
+              break;
             }
-            return message;
-        } finally {
-            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-        }
-    },
 
-    fromJSON(object: any): EvidenceConfirmUploadResponse {
-        return {
-            success: isSet(object.success) ? globalThis.Boolean(object.success) : false,
-            errorMessage: isSet(object.errorMessage)
-                ? globalThis.String(object.errorMessage)
-                : isSet(object.error_message)
-                  ? globalThis.String(object.error_message)
-                  : undefined,
-            evidence: isSet(object.evidence) ? PunishmentEvidenceEntry.fromJSON(object.evidence) : undefined,
-        };
-    },
+            message.success = reader.bool();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
 
-    toJSON(message: EvidenceConfirmUploadResponse): unknown {
-        const obj: any = {};
-        if (message.success !== false) {
-            obj.success = message.success;
-        }
-        if (message.errorMessage !== undefined) {
-            obj.errorMessage = message.errorMessage;
-        }
-        if (message.evidence !== undefined) {
-            obj.evidence = PunishmentEvidenceEntry.toJSON(message.evidence);
-        }
-        return obj;
-    },
+            message.errorMessage = reader.string();
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
 
-    create<I extends Exact<DeepPartial<EvidenceConfirmUploadResponse>, I>>(base?: I): EvidenceConfirmUploadResponse {
-        return EvidenceConfirmUploadResponse.fromPartial(base ?? ({} as any));
-    },
-    fromPartial<I extends Exact<DeepPartial<EvidenceConfirmUploadResponse>, I>>(
-        object: I
-    ): EvidenceConfirmUploadResponse {
-        const message = createBaseEvidenceConfirmUploadResponse();
-        message.success = object.success ?? false;
-        message.errorMessage = object.errorMessage ?? undefined;
-        message.evidence =
-            object.evidence !== undefined && object.evidence !== null
-                ? PunishmentEvidenceEntry.fromPartial(object.evidence)
-                : undefined;
-        return message;
-    },
+            message.evidence = PunishmentEvidenceEntry.decode(reader, reader.uint32());
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): EvidenceConfirmUploadResponse {
+    return {
+      success: isSet(object.success) ? globalThis.Boolean(object.success) : false,
+      errorMessage: isSet(object.errorMessage)
+        ? globalThis.String(object.errorMessage)
+        : isSet(object.error_message)
+        ? globalThis.String(object.error_message)
+        : undefined,
+      evidence: isSet(object.evidence) ? PunishmentEvidenceEntry.fromJSON(object.evidence) : undefined,
+    };
+  },
+
+  toJSON(message: EvidenceConfirmUploadResponse): unknown {
+    const obj: any = {};
+    if (message.success !== false) {
+      obj.success = message.success;
+    }
+    if (message.errorMessage !== undefined) {
+      obj.errorMessage = message.errorMessage;
+    }
+    if (message.evidence !== undefined) {
+      obj.evidence = PunishmentEvidenceEntry.toJSON(message.evidence);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<EvidenceConfirmUploadResponse>, I>>(base?: I): EvidenceConfirmUploadResponse {
+    return EvidenceConfirmUploadResponse.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<EvidenceConfirmUploadResponse>, I>>(
+    object: I,
+  ): EvidenceConfirmUploadResponse {
+    const message = createBaseEvidenceConfirmUploadResponse();
+    message.success = object.success ?? false;
+    message.errorMessage = object.errorMessage ?? undefined;
+    message.evidence = (object.evidence !== undefined && object.evidence !== null)
+      ? PunishmentEvidenceEntry.fromPartial(object.evidence)
+      : undefined;
+    return message;
+  },
 };
 
 function createBaseRemoveEvidenceRequest(): RemoveEvidenceRequest {
-    return { punishmentId: 0, evidenceId: 0 };
+  return { punishmentId: 0, evidenceId: 0 };
 }
 
 export const RemoveEvidenceRequest: MessageFns<RemoveEvidenceRequest> = {
-    encode(message: RemoveEvidenceRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-        if (message.punishmentId !== 0) {
-            writer.uint32(8).int64(message.punishmentId);
-        }
-        if (message.evidenceId !== 0) {
-            writer.uint32(16).int64(message.evidenceId);
-        }
-        return writer;
-    },
+  encode(message: RemoveEvidenceRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.punishmentId !== 0) {
+      writer.uint32(8).int64(message.punishmentId);
+    }
+    if (message.evidenceId !== 0) {
+      writer.uint32(16).int64(message.evidenceId);
+    }
+    return writer;
+  },
 
-    decode(input: BinaryReader | Uint8Array, length?: number): RemoveEvidenceRequest {
-        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-        if (previousRecursionDepth >= 100) {
-            throw new globalThis.Error('protobuf decode recursion limit exceeded');
-        }
-        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-        try {
-            const end = length === undefined ? reader.len : reader.pos + length;
-            const message = createBaseRemoveEvidenceRequest();
-            while (reader.pos < end) {
-                const tag = reader.uint32();
-                switch (tag >>> 3) {
-                    case 1: {
-                        if (tag !== 8) {
-                            break;
-                        }
-
-                        message.punishmentId = longToNumber(reader.int64());
-                        continue;
-                    }
-                    case 2: {
-                        if (tag !== 16) {
-                            break;
-                        }
-
-                        message.evidenceId = longToNumber(reader.int64());
-                        continue;
-                    }
-                }
-                if ((tag & 7) === 4 || tag === 0) {
-                    break;
-                }
-                reader.skip(tag & 7);
+  decode(input: BinaryReader | Uint8Array, length?: number): RemoveEvidenceRequest {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseRemoveEvidenceRequest();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 8) {
+              break;
             }
-            return message;
-        } finally {
-            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-        }
-    },
 
-    fromJSON(object: any): RemoveEvidenceRequest {
-        return {
-            punishmentId: isSet(object.punishmentId)
-                ? globalThis.Number(object.punishmentId)
-                : isSet(object.punishment_id)
-                  ? globalThis.Number(object.punishment_id)
-                  : 0,
-            evidenceId: isSet(object.evidenceId)
-                ? globalThis.Number(object.evidenceId)
-                : isSet(object.evidence_id)
-                  ? globalThis.Number(object.evidence_id)
-                  : 0,
-        };
-    },
+            message.punishmentId = longToNumber(reader.int64());
+            continue;
+          }
+          case 2: {
+            if (tag !== 16) {
+              break;
+            }
 
-    toJSON(message: RemoveEvidenceRequest): unknown {
-        const obj: any = {};
-        if (message.punishmentId !== 0) {
-            obj.punishmentId = Math.round(message.punishmentId);
+            message.evidenceId = longToNumber(reader.int64());
+            continue;
+          }
         }
-        if (message.evidenceId !== 0) {
-            obj.evidenceId = Math.round(message.evidenceId);
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
         }
-        return obj;
-    },
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
 
-    create<I extends Exact<DeepPartial<RemoveEvidenceRequest>, I>>(base?: I): RemoveEvidenceRequest {
-        return RemoveEvidenceRequest.fromPartial(base ?? ({} as any));
-    },
-    fromPartial<I extends Exact<DeepPartial<RemoveEvidenceRequest>, I>>(object: I): RemoveEvidenceRequest {
-        const message = createBaseRemoveEvidenceRequest();
-        message.punishmentId = object.punishmentId ?? 0;
-        message.evidenceId = object.evidenceId ?? 0;
-        return message;
-    },
+  fromJSON(object: any): RemoveEvidenceRequest {
+    return {
+      punishmentId: isSet(object.punishmentId)
+        ? globalThis.Number(object.punishmentId)
+        : isSet(object.punishment_id)
+        ? globalThis.Number(object.punishment_id)
+        : 0,
+      evidenceId: isSet(object.evidenceId)
+        ? globalThis.Number(object.evidenceId)
+        : isSet(object.evidence_id)
+        ? globalThis.Number(object.evidence_id)
+        : 0,
+    };
+  },
+
+  toJSON(message: RemoveEvidenceRequest): unknown {
+    const obj: any = {};
+    if (message.punishmentId !== 0) {
+      obj.punishmentId = Math.round(message.punishmentId);
+    }
+    if (message.evidenceId !== 0) {
+      obj.evidenceId = Math.round(message.evidenceId);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<RemoveEvidenceRequest>, I>>(base?: I): RemoveEvidenceRequest {
+    return RemoveEvidenceRequest.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<RemoveEvidenceRequest>, I>>(object: I): RemoveEvidenceRequest {
+    const message = createBaseRemoveEvidenceRequest();
+    message.punishmentId = object.punishmentId ?? 0;
+    message.evidenceId = object.evidenceId ?? 0;
+    return message;
+  },
 };
 
 function createBaseRemoveEvidenceResponse(): RemoveEvidenceResponse {
-    return { success: false, errorMessage: undefined };
+  return { success: false, errorMessage: undefined };
 }
 
 export const RemoveEvidenceResponse: MessageFns<RemoveEvidenceResponse> = {
-    encode(message: RemoveEvidenceResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-        if (message.success !== false) {
-            writer.uint32(8).bool(message.success);
-        }
-        if (message.errorMessage !== undefined) {
-            writer.uint32(18).string(message.errorMessage);
-        }
-        return writer;
-    },
+  encode(message: RemoveEvidenceResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.success !== false) {
+      writer.uint32(8).bool(message.success);
+    }
+    if (message.errorMessage !== undefined) {
+      writer.uint32(18).string(message.errorMessage);
+    }
+    return writer;
+  },
 
-    decode(input: BinaryReader | Uint8Array, length?: number): RemoveEvidenceResponse {
-        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-        if (previousRecursionDepth >= 100) {
-            throw new globalThis.Error('protobuf decode recursion limit exceeded');
-        }
-        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-        try {
-            const end = length === undefined ? reader.len : reader.pos + length;
-            const message = createBaseRemoveEvidenceResponse();
-            while (reader.pos < end) {
-                const tag = reader.uint32();
-                switch (tag >>> 3) {
-                    case 1: {
-                        if (tag !== 8) {
-                            break;
-                        }
-
-                        message.success = reader.bool();
-                        continue;
-                    }
-                    case 2: {
-                        if (tag !== 18) {
-                            break;
-                        }
-
-                        message.errorMessage = reader.string();
-                        continue;
-                    }
-                }
-                if ((tag & 7) === 4 || tag === 0) {
-                    break;
-                }
-                reader.skip(tag & 7);
+  decode(input: BinaryReader | Uint8Array, length?: number): RemoveEvidenceResponse {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseRemoveEvidenceResponse();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 8) {
+              break;
             }
-            return message;
-        } finally {
-            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-        }
-    },
 
-    fromJSON(object: any): RemoveEvidenceResponse {
-        return {
-            success: isSet(object.success) ? globalThis.Boolean(object.success) : false,
-            errorMessage: isSet(object.errorMessage)
-                ? globalThis.String(object.errorMessage)
-                : isSet(object.error_message)
-                  ? globalThis.String(object.error_message)
-                  : undefined,
-        };
-    },
+            message.success = reader.bool();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
 
-    toJSON(message: RemoveEvidenceResponse): unknown {
-        const obj: any = {};
-        if (message.success !== false) {
-            obj.success = message.success;
+            message.errorMessage = reader.string();
+            continue;
+          }
         }
-        if (message.errorMessage !== undefined) {
-            obj.errorMessage = message.errorMessage;
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
         }
-        return obj;
-    },
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
 
-    create<I extends Exact<DeepPartial<RemoveEvidenceResponse>, I>>(base?: I): RemoveEvidenceResponse {
-        return RemoveEvidenceResponse.fromPartial(base ?? ({} as any));
-    },
-    fromPartial<I extends Exact<DeepPartial<RemoveEvidenceResponse>, I>>(object: I): RemoveEvidenceResponse {
-        const message = createBaseRemoveEvidenceResponse();
-        message.success = object.success ?? false;
-        message.errorMessage = object.errorMessage ?? undefined;
-        return message;
-    },
+  fromJSON(object: any): RemoveEvidenceResponse {
+    return {
+      success: isSet(object.success) ? globalThis.Boolean(object.success) : false,
+      errorMessage: isSet(object.errorMessage)
+        ? globalThis.String(object.errorMessage)
+        : isSet(object.error_message)
+        ? globalThis.String(object.error_message)
+        : undefined,
+    };
+  },
+
+  toJSON(message: RemoveEvidenceResponse): unknown {
+    const obj: any = {};
+    if (message.success !== false) {
+      obj.success = message.success;
+    }
+    if (message.errorMessage !== undefined) {
+      obj.errorMessage = message.errorMessage;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<RemoveEvidenceResponse>, I>>(base?: I): RemoveEvidenceResponse {
+    return RemoveEvidenceResponse.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<RemoveEvidenceResponse>, I>>(object: I): RemoveEvidenceResponse {
+    const message = createBaseRemoveEvidenceResponse();
+    message.success = object.success ?? false;
+    message.errorMessage = object.errorMessage ?? undefined;
+    return message;
+  },
 };
 
 function createBasePunishmentNotification(): PunishmentNotification {
-    return { type: 0, punishment: undefined };
+  return { type: 0, punishment: undefined };
 }
 
 export const PunishmentNotification: MessageFns<PunishmentNotification> = {
-    encode(message: PunishmentNotification, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-        if (message.type !== 0) {
-            writer.uint32(8).int32(message.type);
-        }
-        if (message.punishment !== undefined) {
-            PunishmentEntry.encode(message.punishment, writer.uint32(18).fork()).join();
-        }
-        return writer;
-    },
+  encode(message: PunishmentNotification, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.type !== 0) {
+      writer.uint32(8).int32(message.type);
+    }
+    if (message.punishment !== undefined) {
+      PunishmentEntry.encode(message.punishment, writer.uint32(18).fork()).join();
+    }
+    return writer;
+  },
 
-    decode(input: BinaryReader | Uint8Array, length?: number): PunishmentNotification {
-        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-        if (previousRecursionDepth >= 100) {
-            throw new globalThis.Error('protobuf decode recursion limit exceeded');
-        }
-        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-        try {
-            const end = length === undefined ? reader.len : reader.pos + length;
-            const message = createBasePunishmentNotification();
-            while (reader.pos < end) {
-                const tag = reader.uint32();
-                switch (tag >>> 3) {
-                    case 1: {
-                        if (tag !== 8) {
-                            break;
-                        }
-
-                        message.type = reader.int32() as any;
-                        continue;
-                    }
-                    case 2: {
-                        if (tag !== 18) {
-                            break;
-                        }
-
-                        message.punishment = PunishmentEntry.decode(reader, reader.uint32());
-                        continue;
-                    }
-                }
-                if ((tag & 7) === 4 || tag === 0) {
-                    break;
-                }
-                reader.skip(tag & 7);
+  decode(input: BinaryReader | Uint8Array, length?: number): PunishmentNotification {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBasePunishmentNotification();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 8) {
+              break;
             }
-            return message;
-        } finally {
-            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-        }
-    },
 
-    fromJSON(object: any): PunishmentNotification {
-        return {
-            type: isSet(object.type) ? punishmentNotificationTypeFromJSON(object.type) : 0,
-            punishment: isSet(object.punishment) ? PunishmentEntry.fromJSON(object.punishment) : undefined,
-        };
-    },
+            message.type = reader.int32() as any;
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
 
-    toJSON(message: PunishmentNotification): unknown {
-        const obj: any = {};
-        if (message.type !== 0) {
-            obj.type = punishmentNotificationTypeToJSON(message.type);
+            message.punishment = PunishmentEntry.decode(reader, reader.uint32());
+            continue;
+          }
         }
-        if (message.punishment !== undefined) {
-            obj.punishment = PunishmentEntry.toJSON(message.punishment);
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
         }
-        return obj;
-    },
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
 
-    create<I extends Exact<DeepPartial<PunishmentNotification>, I>>(base?: I): PunishmentNotification {
-        return PunishmentNotification.fromPartial(base ?? ({} as any));
-    },
-    fromPartial<I extends Exact<DeepPartial<PunishmentNotification>, I>>(object: I): PunishmentNotification {
-        const message = createBasePunishmentNotification();
-        message.type = object.type ?? 0;
-        message.punishment =
-            object.punishment !== undefined && object.punishment !== null
-                ? PunishmentEntry.fromPartial(object.punishment)
-                : undefined;
-        return message;
-    },
+  fromJSON(object: any): PunishmentNotification {
+    return {
+      type: isSet(object.type) ? punishmentNotificationTypeFromJSON(object.type) : 0,
+      punishment: isSet(object.punishment) ? PunishmentEntry.fromJSON(object.punishment) : undefined,
+    };
+  },
+
+  toJSON(message: PunishmentNotification): unknown {
+    const obj: any = {};
+    if (message.type !== 0) {
+      obj.type = punishmentNotificationTypeToJSON(message.type);
+    }
+    if (message.punishment !== undefined) {
+      obj.punishment = PunishmentEntry.toJSON(message.punishment);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<PunishmentNotification>, I>>(base?: I): PunishmentNotification {
+    return PunishmentNotification.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<PunishmentNotification>, I>>(object: I): PunishmentNotification {
+    const message = createBasePunishmentNotification();
+    message.type = object.type ?? 0;
+    message.punishment = (object.punishment !== undefined && object.punishment !== null)
+      ? PunishmentEntry.fromPartial(object.punishment)
+      : undefined;
+    return message;
+  },
 };
 
 type Builtin = Date | Function | Uint8Array | string | number | boolean | undefined;
 
-export type DeepPartial<T> = T extends Builtin
-    ? T
-    : T extends globalThis.Array<infer U>
-      ? globalThis.Array<DeepPartial<U>>
-      : T extends ReadonlyArray<infer U>
-        ? ReadonlyArray<DeepPartial<U>>
-        : T extends {}
-          ? { [K in keyof T]?: DeepPartial<T[K]> }
-          : Partial<T>;
+export type DeepPartial<T> = T extends Builtin ? T
+  : T extends globalThis.Array<infer U> ? globalThis.Array<DeepPartial<U>>
+  : T extends ReadonlyArray<infer U> ? ReadonlyArray<DeepPartial<U>>
+  : T extends {} ? { [K in keyof T]?: DeepPartial<T[K]> }
+  : Partial<T>;
 
 type KeysOfUnion<T> = T extends T ? keyof T : never;
-export type Exact<P, I> = P extends Builtin
-    ? P
-    : P & {
-          [K in keyof P as Extract<K, keyof I>]: Exact<P[K], I[K & keyof I]>;
-      } & { [K in Exclude<keyof I, KeysOfUnion<P>>]: never };
+export type Exact<P, I> = P extends Builtin ? P
+  :
+    & P
+    & { [K in keyof P as Extract<K, keyof I>]: Exact<P[K], I[K & keyof I]> }
+    & { [K in Exclude<keyof I, KeysOfUnion<P>>]: never };
 
 function longToNumber(int64: { toString(): string }): number {
-    const num = globalThis.Number(int64.toString());
-    if (num > globalThis.Number.MAX_SAFE_INTEGER) {
-        throw new globalThis.Error('Value is larger than Number.MAX_SAFE_INTEGER');
-    }
-    if (num < globalThis.Number.MIN_SAFE_INTEGER) {
-        throw new globalThis.Error('Value is smaller than Number.MIN_SAFE_INTEGER');
-    }
-    return num;
+  const num = globalThis.Number(int64.toString());
+  if (num > globalThis.Number.MAX_SAFE_INTEGER) {
+    throw new globalThis.Error("Value is larger than Number.MAX_SAFE_INTEGER");
+  }
+  if (num < globalThis.Number.MIN_SAFE_INTEGER) {
+    throw new globalThis.Error("Value is smaller than Number.MIN_SAFE_INTEGER");
+  }
+  return num;
 }
 
 function isSet(value: any): boolean {
-    return value !== null && value !== undefined;
+  return value !== null && value !== undefined;
 }
 
 export interface MessageFns<T> {
-    encode(message: T, writer?: BinaryWriter): BinaryWriter;
-    decode(input: BinaryReader | Uint8Array, length?: number): T;
-    fromJSON(object: any): T;
-    toJSON(message: T): unknown;
-    create<I extends Exact<DeepPartial<T>, I>>(base?: I): T;
-    fromPartial<I extends Exact<DeepPartial<T>, I>>(object: I): T;
+  encode(message: T, writer?: BinaryWriter): BinaryWriter;
+  decode(input: BinaryReader | Uint8Array, length?: number): T;
+  fromJSON(object: any): T;
+  toJSON(message: T): unknown;
+  create<I extends Exact<DeepPartial<T>, I>>(base?: I): T;
+  fromPartial<I extends Exact<DeepPartial<T>, I>>(object: I): T;
 }

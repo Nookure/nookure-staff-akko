@@ -52,6 +52,12 @@ export interface ServerTelemetry {
     memoryUsage: number[];
 }
 
+/** 0x1D (Clientbound) */
+export interface ServerBranding {
+    serverName: string;
+    serverLogoUrl?: string | undefined;
+}
+
 export interface PlayerInfo {
     username: string;
     uuid: string;
@@ -246,6 +252,99 @@ export const ServerTelemetry: MessageFns<ServerTelemetry> = {
         message.tps = object.tps?.map((e) => e) || [];
         message.mspt = object.mspt?.map((e) => e) || [];
         message.memoryUsage = object.memoryUsage?.map((e) => e) || [];
+        return message;
+    },
+};
+
+function createBaseServerBranding(): ServerBranding {
+    return { serverName: '', serverLogoUrl: undefined };
+}
+
+export const ServerBranding: MessageFns<ServerBranding> = {
+    encode(message: ServerBranding, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+        if (message.serverName !== '') {
+            writer.uint32(10).string(message.serverName);
+        }
+        if (message.serverLogoUrl !== undefined) {
+            writer.uint32(18).string(message.serverLogoUrl);
+        }
+        return writer;
+    },
+
+    decode(input: BinaryReader | Uint8Array, length?: number): ServerBranding {
+        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+        if (previousRecursionDepth >= 100) {
+            throw new globalThis.Error('protobuf decode recursion limit exceeded');
+        }
+        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+        try {
+            const end = length === undefined ? reader.len : reader.pos + length;
+            const message = createBaseServerBranding();
+            while (reader.pos < end) {
+                const tag = reader.uint32();
+                switch (tag >>> 3) {
+                    case 1: {
+                        if (tag !== 10) {
+                            break;
+                        }
+
+                        message.serverName = reader.string();
+                        continue;
+                    }
+                    case 2: {
+                        if (tag !== 18) {
+                            break;
+                        }
+
+                        message.serverLogoUrl = reader.string();
+                        continue;
+                    }
+                }
+                if ((tag & 7) === 4 || tag === 0) {
+                    break;
+                }
+                reader.skip(tag & 7);
+            }
+            return message;
+        } finally {
+            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+        }
+    },
+
+    fromJSON(object: any): ServerBranding {
+        return {
+            serverName: isSet(object.serverName)
+                ? globalThis.String(object.serverName)
+                : isSet(object.server_name)
+                  ? globalThis.String(object.server_name)
+                  : '',
+            serverLogoUrl: isSet(object.serverLogoUrl)
+                ? globalThis.String(object.serverLogoUrl)
+                : isSet(object.server_logo_url)
+                  ? globalThis.String(object.server_logo_url)
+                  : undefined,
+        };
+    },
+
+    toJSON(message: ServerBranding): unknown {
+        const obj: any = {};
+        if (message.serverName !== '') {
+            obj.serverName = message.serverName;
+        }
+        if (message.serverLogoUrl !== undefined) {
+            obj.serverLogoUrl = message.serverLogoUrl;
+        }
+        return obj;
+    },
+
+    create<I extends Exact<DeepPartial<ServerBranding>, I>>(base?: I): ServerBranding {
+        return ServerBranding.fromPartial(base ?? ({} as any));
+    },
+    fromPartial<I extends Exact<DeepPartial<ServerBranding>, I>>(object: I): ServerBranding {
+        const message = createBaseServerBranding();
+        message.serverName = object.serverName ?? '';
+        message.serverLogoUrl = object.serverLogoUrl ?? undefined;
         return message;
     },
 };

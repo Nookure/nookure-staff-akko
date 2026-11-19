@@ -21,7 +21,14 @@ import {
     RemoveEvidenceRequest,
     RemoveEvidenceResponse,
 } from '@/protocol/punishment';
-import { BulkPlayerInfo, PlayerJoin, PlayerLeave, ServerBranding, ServerTelemetry, StaffStateUpdate } from '@/protocol/server';
+import {
+    BulkPlayerInfo,
+    PlayerJoin,
+    PlayerLeave,
+    ServerBranding,
+    ServerTelemetry,
+    StaffStateUpdate,
+} from '@/protocol/server';
 import {
     DailyStatisticsQueryRequest,
     DailyStatisticsQueryResponse,

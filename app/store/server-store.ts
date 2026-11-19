@@ -1,9 +1,10 @@
-import { StaffStateUpdateType, type PlayerInfo, type ServerTelemetry } from '@/protocol/server';
+import { ServerBranding, StaffStateUpdateType, type PlayerInfo, type ServerTelemetry } from '@/protocol/server';
 import { create } from 'zustand';
 
 interface ServerStore {
     players: PlayerInfo[];
     telemetry: ServerTelemetry;
+    serverBranding: ServerBranding;
 
     setPlayers: (players: PlayerInfo[]) => void;
     addPlayer: (player: PlayerInfo) => void;
@@ -11,6 +12,7 @@ interface ServerStore {
     updatePlayer: (player: PlayerInfo) => void;
     updateStaffState: (uuid: string, updatedType: StaffStateUpdateType, newValue: boolean) => void;
     setTelemetry: (telemetry: ServerTelemetry) => void;
+    setServerBranding: (branding: ServerBranding) => void;
 }
 
 export const useServerStore = create<ServerStore>()((set) => ({
@@ -20,6 +22,10 @@ export const useServerStore = create<ServerStore>()((set) => ({
         mspt: [0, 0, 0],
         tps: [0, 0, 0],
         memoryUsage: [0, 0, 0],
+    },
+    serverBranding: {
+        serverName: 'Nookure Network',
+        serverLogoUrl: undefined,
     },
     setPlayers: (players) => set({ players }),
     addPlayer: (player) =>
@@ -54,4 +60,5 @@ export const useServerStore = create<ServerStore>()((set) => ({
             }),
         })),
     setTelemetry: (telemetry) => set({ telemetry }),
+    setServerBranding: (branding) => set({ serverBranding: branding }),
 }));

@@ -15,8 +15,7 @@ export const AuthRequest = () => {
     const roomId = params.roomId;
 
     const [key, setKey] = useState<string | undefined>(undefined);
-    const [isAuthenticated, setAuthenticated] = useState(false);
-
+    const {isAuthenticated, setIsAuthenticated} = useDaiana();
     const { daianaClient, setDaianaClient, isConnected, packetListener } = useDaiana();
     const { serverApi } = useDaiana();
 
@@ -42,7 +41,7 @@ export const AuthRequest = () => {
     useTrustedPacketListener(AuthComplete, (packet) => {
         setUser(packet);
         console.log('Authenticated successfully. User info:', packet);
-        setAuthenticated(true);
+        setIsAuthenticated(true);
     });
 
     useEffect(() => {

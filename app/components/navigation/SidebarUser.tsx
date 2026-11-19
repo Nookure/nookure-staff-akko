@@ -27,7 +27,7 @@ export const SidebarUser = ({
     const { t } = useTranslation();
 
     const handleLogout = () => {
-      // TODO: Implement logout functionality
+        // TODO: Implement logout functionality
     };
 
     return (

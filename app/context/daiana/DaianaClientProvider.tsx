@@ -16,6 +16,7 @@ export const DaianaClientProvider: React.FC<DaianaProviderProps> = ({ children }
     const [serverApi, setServerApi] = useState<ServerApi>();
     const [packetListener, setPacketListener] = useState<PacketListenerApi>();
     const [isConnected, setIsConnected] = useState(false);
+    const [isAuthenticated, setIsAuthenticated] = useState(false);
 
     useEffect(() => {
         if (!daianaClient) {
@@ -70,6 +71,8 @@ export const DaianaClientProvider: React.FC<DaianaProviderProps> = ({ children }
                 packetListener,
                 setPacketListener,
                 isConnected,
+                isAuthenticated,
+                setIsAuthenticated,
                 close,
             }}
         >

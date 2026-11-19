@@ -7,49 +7,43 @@ import { useDaiana } from '@/hooks/daiana';
 import { Badge } from '@/components/ui/badge';
 
 export const EditorHeader = () => {
-  const { daianaClient } = useDaiana();
-  const location = useLocation();
-  const { t } = useTranslation();
+    const { daianaClient } = useDaiana();
+    const location = useLocation();
+    const { t } = useTranslation();
 
-  const isActionsPage = location.pathname.endsWith('/actions');
-  const pageTitle = isActionsPage ? t('header.actions') : t('header.dashboard');
+    const isActionsPage = location.pathname.endsWith('/actions');
+    const pageTitle = isActionsPage ? t('header.actions') : t('header.dashboard');
 
-  return (
-    <header className='flex h-(--header-height) shrink-0 items-center gap-2 border-b transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-(--header-height)'>
-      <div className='flex w-full items-center gap-1 px-4 lg:gap-2 lg:px-6'>
-        <SidebarTrigger className='-ml-1' />
-        <Separator
-          orientation='vertical'
-          className='mx-2 data-[orientation=vertical]:h-4'
-        />
-        <h1 className='text-base font-medium'>{pageTitle}</h1>
-        <div className='ml-auto flex items-center gap-2'>
-          <LanguageSelector />
-          <Separator
-            orientation='vertical'
-            className='mx-1 data-[orientation=vertical]:h-4'
-          />
-          {daianaClient != null && daianaClient.isConnected() ? (
-            <Badge
-              variant='ghost'
-              className='border-emerald-200 bg-emerald-100 text-emerald-800 hover:bg-emerald-200 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
-            >
-              <span className='mr-1.5 size-1.5 rounded-full bg-emerald-500' />
-              {t('header.statusConnected')}
-            </Badge>
-          ) : (
-            <Badge
-              variant='ghost'
-              className='border-rose-200 bg-rose-100 text-rose-800 hover:bg-rose-200 dark:border-rose-800 dark:bg-rose-950 dark:text-rose-300'
-            >
-              <span className='mr-1.5 size-1.5 rounded-full bg-rose-500' />
-              {t('header.statusDisconnected')}
-            </Badge>
-          )}
-        </div>
-      </div>
-    </header>
-  );
+    return (
+        <header className='flex h-(--header-height) shrink-0 items-center gap-2 border-b transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-(--header-height)'>
+            <div className='flex w-full items-center gap-1 px-4 lg:gap-2 lg:px-6'>
+                <SidebarTrigger className='-ml-1' />
+                <Separator orientation='vertical' className='mx-2 data-[orientation=vertical]:h-4' />
+                <h1 className='text-base font-medium'>{pageTitle}</h1>
+                <div className='ml-auto flex items-center gap-2'>
+                    <LanguageSelector />
+                    <Separator orientation='vertical' className='mx-1 data-[orientation=vertical]:h-4' />
+                    {daianaClient != null && daianaClient.isConnected() ? (
+                        <Badge
+                            variant='ghost'
+                            className='border-emerald-200 bg-emerald-100 text-emerald-800 hover:bg-emerald-200 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+                        >
+                            <span className='mr-1.5 size-1.5 rounded-full bg-emerald-500' />
+                            {t('header.statusConnected')}
+                        </Badge>
+                    ) : (
+                        <Badge
+                            variant='ghost'
+                            className='border-rose-200 bg-rose-100 text-rose-800 hover:bg-rose-200 dark:border-rose-800 dark:bg-rose-950 dark:text-rose-300'
+                        >
+                            <span className='mr-1.5 size-1.5 rounded-full bg-rose-500' />
+                            {t('header.statusDisconnected')}
+                        </Badge>
+                    )}
+                </div>
+            </div>
+        </header>
+    );
 };
 
 export default EditorHeader;

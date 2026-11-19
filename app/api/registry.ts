@@ -22,6 +22,7 @@ import {
     RemoveEvidenceResponse,
 } from '@/protocol/punishment';
 import { BulkPlayerInfo, PlayerJoin, PlayerLeave, ServerTelemetry, StaffStateUpdate } from '@/protocol/server';
+import { DailyStatisticsQueryRequest, DailyStatisticsQueryResponse, OnlineSnapshotQueryRequest, OnlineSnapshotQueryResponse, PlayerSessionQueryRequest, PlayerSessionQueryResponse } from '@/protocol/statistics';
 
 const Permissions = {
     ACTION_VIEW_PERMISSION: 'nookure.staff.action.view',
@@ -162,6 +163,30 @@ export const AkkoPacketRegistry = {
         ]
     ),
 
+    PLAYER_SESSION_QUERY_REQUEST: new AkkoPacketRegistryEntry(
+        'PLAYER_SESSION_QUERY_REQUEST',
+        0x1A,
+        PlayerSessionQueryRequest,
+        PacketDirection.SERVERBOUND,
+        true,
+        []
+    ),
+    ONLINE_SNAPSHOT_QUERY_REQUEST: new AkkoPacketRegistryEntry(
+        'ONLINE_SNAPSHOT_QUERY_REQUEST',
+        0x1B,
+        OnlineSnapshotQueryRequest,
+        PacketDirection.SERVERBOUND,
+        true,
+        []
+    ),
+    DAILY_STATISTICS_QUERY_REQUEST: new AkkoPacketRegistryEntry(
+        'DAILY_STATISTICS_QUERY_REQUEST',
+        0x1C,
+        DailyStatisticsQueryRequest,
+        PacketDirection.SERVERBOUND,
+        true,
+        []
+    ),
     AUTH_KEY_RESPONSE: new AkkoPacketRegistryEntry(
         'AUTH_KEY_RESPONSE',
         0x02,
@@ -277,6 +302,27 @@ export const AkkoPacketRegistry = {
         0x19,
         ActionDefinitionsSync,
         PacketDirection.CLIENTBOUND
+    ),
+    PLAYER_SESSION_QUERY_RESPONSE: new AkkoPacketRegistryEntry(
+        'PLAYER_SESSION_QUERY_RESPONSE',
+        0x1A,
+        PlayerSessionQueryResponse,
+        PacketDirection.CLIENTBOUND,
+        true
+    ),
+    ONLINE_SNAPSHOT_QUERY_RESPONSE: new AkkoPacketRegistryEntry(
+        'ONLINE_SNAPSHOT_QUERY_RESPONSE',
+        0x1B,
+        OnlineSnapshotQueryResponse,
+        PacketDirection.CLIENTBOUND,
+        true
+    ),
+    DAILY_STATISTICS_QUERY_RESPONSE: new AkkoPacketRegistryEntry(
+        'DAILY_STATISTICS_QUERY_RESPONSE',
+        0x1C,
+        DailyStatisticsQueryResponse,
+        PacketDirection.CLIENTBOUND,
+        true
     ),
 } as const;
 

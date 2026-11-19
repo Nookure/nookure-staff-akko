@@ -99,7 +99,7 @@ export const EditorSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>
                 <SidebarUser
                     user={{
                         name: user.senderUsername.length > 0 ? user.senderUsername : t('sidebar.unknownUser'),
-                        uuid: user.senderUuid.length > 0 ? user.senderUuid : t('sidebar.unknownUuid')
+                        uuid: user.senderUuid.length > 0 ? user.senderUuid : t('sidebar.unknownUuid'),
                     }}
                 />
             </SidebarFooter>

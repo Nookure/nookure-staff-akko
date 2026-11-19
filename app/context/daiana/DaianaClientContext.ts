@@ -15,6 +15,9 @@ export interface DaianaClientContextType {
 
     isConnected: boolean;
     close: () => void;
+
+    isAuthenticated: boolean;
+    setIsAuthenticated: (authenticated: boolean) => void;
 }
 
 export const DaianaClientContext = createContext<DaianaClientContextType | undefined>(undefined);

@@ -21,8 +21,15 @@ import {
     RemoveEvidenceRequest,
     RemoveEvidenceResponse,
 } from '@/protocol/punishment';
-import { BulkPlayerInfo, PlayerJoin, PlayerLeave, ServerTelemetry, StaffStateUpdate } from '@/protocol/server';
-import { DailyStatisticsQueryRequest, DailyStatisticsQueryResponse, OnlineSnapshotQueryRequest, OnlineSnapshotQueryResponse, PlayerSessionQueryRequest, PlayerSessionQueryResponse } from '@/protocol/statistics';
+import { BulkPlayerInfo, PlayerJoin, PlayerLeave, ServerBranding, ServerTelemetry, StaffStateUpdate } from '@/protocol/server';
+import {
+    DailyStatisticsQueryRequest,
+    DailyStatisticsQueryResponse,
+    OnlineSnapshotQueryRequest,
+    OnlineSnapshotQueryResponse,
+    PlayerSessionQueryRequest,
+    PlayerSessionQueryResponse,
+} from '@/protocol/statistics';
 
 const Permissions = {
     ACTION_VIEW_PERMISSION: 'nookure.staff.action.view',
@@ -165,7 +172,7 @@ export const AkkoPacketRegistry = {
 
     PLAYER_SESSION_QUERY_REQUEST: new AkkoPacketRegistryEntry(
         'PLAYER_SESSION_QUERY_REQUEST',
-        0x1A,
+        0x1a,
         PlayerSessionQueryRequest,
         PacketDirection.SERVERBOUND,
         true,
@@ -173,7 +180,7 @@ export const AkkoPacketRegistry = {
     ),
     ONLINE_SNAPSHOT_QUERY_REQUEST: new AkkoPacketRegistryEntry(
         'ONLINE_SNAPSHOT_QUERY_REQUEST',
-        0x1B,
+        0x1b,
         OnlineSnapshotQueryRequest,
         PacketDirection.SERVERBOUND,
         true,
@@ -181,7 +188,7 @@ export const AkkoPacketRegistry = {
     ),
     DAILY_STATISTICS_QUERY_REQUEST: new AkkoPacketRegistryEntry(
         'DAILY_STATISTICS_QUERY_REQUEST',
-        0x1C,
+        0x1c,
         DailyStatisticsQueryRequest,
         PacketDirection.SERVERBOUND,
         true,
@@ -305,24 +312,31 @@ export const AkkoPacketRegistry = {
     ),
     PLAYER_SESSION_QUERY_RESPONSE: new AkkoPacketRegistryEntry(
         'PLAYER_SESSION_QUERY_RESPONSE',
-        0x1A,
+        0x1a,
         PlayerSessionQueryResponse,
         PacketDirection.CLIENTBOUND,
         true
     ),
     ONLINE_SNAPSHOT_QUERY_RESPONSE: new AkkoPacketRegistryEntry(
         'ONLINE_SNAPSHOT_QUERY_RESPONSE',
-        0x1B,
+        0x1b,
         OnlineSnapshotQueryResponse,
         PacketDirection.CLIENTBOUND,
         true
     ),
     DAILY_STATISTICS_QUERY_RESPONSE: new AkkoPacketRegistryEntry(
         'DAILY_STATISTICS_QUERY_RESPONSE',
-        0x1C,
+        0x1c,
         DailyStatisticsQueryResponse,
         PacketDirection.CLIENTBOUND,
         true
+    ),
+    SERVER_BRANDING: new AkkoPacketRegistryEntry(
+        'SERVER_BRANDING',
+        0x1d,
+        ServerBranding,
+        PacketDirection.CLIENTBOUND,
+        false
     ),
 } as const;
 

@@ -1,6 +1,3 @@
-'use client';
-
-import * as React from 'react';
 import { Link, useLocation, useParams } from 'react-router';
 import { IconDashboard, IconGavel, IconHelp, IconHistory, IconSettings } from '@tabler/icons-react';
 
@@ -18,6 +15,8 @@ import { useUserStore } from '@/store/user-store';
 import { MainNavigation } from './MainNavigation';
 import { SecondaryNavigation } from './SecondaryNavigation';
 import SidebarUser from './SidebarUser';
+import { useServerStore } from '@/store/server-store';
+import { useEffect, useState } from 'react';
 
 export const EditorSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>) => {
     const { roomId } = useParams();
@@ -31,6 +30,18 @@ export const EditorSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>
     const isDashboardActive = location.pathname === dashboardUrl;
     const isActionsActive = location.pathname === actionsUrl;
     const isPunishmentsActive = location.pathname === punishmentsUrl;
+
+    const serverBranding = useServerStore((state) => state.serverBranding);
+
+    const [imageSrc, setImageSrc] = useState<string>('/logo.png');
+
+    useEffect(() => {
+        if (serverBranding.serverLogoUrl) {
+            setImageSrc(serverBranding.serverLogoUrl);
+        } else {
+            setImageSrc('/logo.png');
+        }
+    }, [serverBranding.serverLogoUrl]);
 
     const navMainItems = [
         {
@@ -74,12 +85,12 @@ export const EditorSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>
                         <SidebarMenuButton size='lg' className='data-[slot=sidebar-menu-button]:p-1.5!'>
                             <Link to={dashboardUrl} className='flex w-full items-center gap-2 font-semibold'>
                                 <img
-                                    src='/logo.png'
+                                    src={imageSrc}
                                     alt='Logo'
                                     className='flex size-8 h-8 w-8 shrink-0 items-center justify-center rounded-lg'
                                 />
                                 <div className='flex min-w-0 flex-1 flex-col gap-0.5 text-left leading-none'>
-                                    <span className='truncate text-sm font-semibold'>{t('sidebar.title')}</span>
+                                    <span className='truncate text-sm font-semibold'>{serverBranding.serverName}</span>
                                     <span className='truncate text-[10px] font-normal text-muted-foreground'>
                                         {t('sidebar.subtitle')}
                                     </span>

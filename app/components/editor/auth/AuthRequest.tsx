@@ -15,7 +15,7 @@ export const AuthRequest = () => {
     const roomId = params.roomId;
 
     const [key, setKey] = useState<string | undefined>(undefined);
-    const {isAuthenticated, setIsAuthenticated} = useDaiana();
+    const { isAuthenticated, setIsAuthenticated } = useDaiana();
     const { daianaClient, setDaianaClient, isConnected, packetListener } = useDaiana();
     const { serverApi } = useDaiana();
 

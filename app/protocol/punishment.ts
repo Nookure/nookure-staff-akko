@@ -346,6 +346,19 @@ export interface PunishmentNotification {
     punishment: PunishmentEntry | undefined;
 }
 
+export interface PunishmentTemplate {
+    type: PunishmentType;
+    reason: string;
+    duration: string;
+    key: string;
+    displayName: string;
+}
+
+/** 0x1E */
+export interface SyncPunishmentTemplates {
+    templates: PunishmentTemplate[];
+}
+
 function createBasePunishmentEvidenceEntry(): PunishmentEvidenceEntry {
     return {
         id: 0,
@@ -2984,6 +2997,210 @@ export const PunishmentNotification: MessageFns<PunishmentNotification> = {
             object.punishment !== undefined && object.punishment !== null
                 ? PunishmentEntry.fromPartial(object.punishment)
                 : undefined;
+        return message;
+    },
+};
+
+function createBasePunishmentTemplate(): PunishmentTemplate {
+    return { type: 0, reason: '', duration: '', key: '', displayName: '' };
+}
+
+export const PunishmentTemplate: MessageFns<PunishmentTemplate> = {
+    encode(message: PunishmentTemplate, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+        if (message.type !== 0) {
+            writer.uint32(8).int32(message.type);
+        }
+        if (message.reason !== '') {
+            writer.uint32(18).string(message.reason);
+        }
+        if (message.duration !== '') {
+            writer.uint32(26).string(message.duration);
+        }
+        if (message.key !== '') {
+            writer.uint32(34).string(message.key);
+        }
+        if (message.displayName !== '') {
+            writer.uint32(42).string(message.displayName);
+        }
+        return writer;
+    },
+
+    decode(input: BinaryReader | Uint8Array, length?: number): PunishmentTemplate {
+        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+        if (previousRecursionDepth >= 100) {
+            throw new globalThis.Error('protobuf decode recursion limit exceeded');
+        }
+        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+        try {
+            const end = length === undefined ? reader.len : reader.pos + length;
+            const message = createBasePunishmentTemplate();
+            while (reader.pos < end) {
+                const tag = reader.uint32();
+                switch (tag >>> 3) {
+                    case 1: {
+                        if (tag !== 8) {
+                            break;
+                        }
+
+                        message.type = reader.int32() as any;
+                        continue;
+                    }
+                    case 2: {
+                        if (tag !== 18) {
+                            break;
+                        }
+
+                        message.reason = reader.string();
+                        continue;
+                    }
+                    case 3: {
+                        if (tag !== 26) {
+                            break;
+                        }
+
+                        message.duration = reader.string();
+                        continue;
+                    }
+                    case 4: {
+                        if (tag !== 34) {
+                            break;
+                        }
+
+                        message.key = reader.string();
+                        continue;
+                    }
+                    case 5: {
+                        if (tag !== 42) {
+                            break;
+                        }
+
+                        message.displayName = reader.string();
+                        continue;
+                    }
+                }
+                if ((tag & 7) === 4 || tag === 0) {
+                    break;
+                }
+                reader.skip(tag & 7);
+            }
+            return message;
+        } finally {
+            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+        }
+    },
+
+    fromJSON(object: any): PunishmentTemplate {
+        return {
+            type: isSet(object.type) ? punishmentTypeFromJSON(object.type) : 0,
+            reason: isSet(object.reason) ? globalThis.String(object.reason) : '',
+            duration: isSet(object.duration) ? globalThis.String(object.duration) : '',
+            key: isSet(object.key) ? globalThis.String(object.key) : '',
+            displayName: isSet(object.displayName) ? globalThis.String(object.displayName) : '',
+        };
+    },
+
+    toJSON(message: PunishmentTemplate): unknown {
+        const obj: any = {};
+        if (message.type !== 0) {
+            obj.type = punishmentTypeToJSON(message.type);
+        }
+        if (message.reason !== '') {
+            obj.reason = message.reason;
+        }
+        if (message.duration !== '') {
+            obj.duration = message.duration;
+        }
+        if (message.key !== '') {
+            obj.key = message.key;
+        }
+        if (message.displayName !== '') {
+            obj.displayName = message.displayName;
+        }
+        return obj;
+    },
+
+    create<I extends Exact<DeepPartial<PunishmentTemplate>, I>>(base?: I): PunishmentTemplate {
+        return PunishmentTemplate.fromPartial(base ?? ({} as any));
+    },
+    fromPartial<I extends Exact<DeepPartial<PunishmentTemplate>, I>>(object: I): PunishmentTemplate {
+        const message = createBasePunishmentTemplate();
+        message.type = object.type ?? 0;
+        message.reason = object.reason ?? '';
+        message.duration = object.duration ?? '';
+        message.key = object.key ?? '';
+        message.displayName = object.displayName ?? '';
+        return message;
+    },
+};
+
+function createBaseSyncPunishmentTemplates(): SyncPunishmentTemplates {
+    return { templates: [] };
+}
+
+export const SyncPunishmentTemplates: MessageFns<SyncPunishmentTemplates> = {
+    encode(message: SyncPunishmentTemplates, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+        for (const v of message.templates) {
+            PunishmentTemplate.encode(v!, writer.uint32(10).fork()).join();
+        }
+        return writer;
+    },
+
+    decode(input: BinaryReader | Uint8Array, length?: number): SyncPunishmentTemplates {
+        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+        if (previousRecursionDepth >= 100) {
+            throw new globalThis.Error('protobuf decode recursion limit exceeded');
+        }
+        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+        try {
+            const end = length === undefined ? reader.len : reader.pos + length;
+            const message = createBaseSyncPunishmentTemplates();
+            while (reader.pos < end) {
+                const tag = reader.uint32();
+                switch (tag >>> 3) {
+                    case 1: {
+                        if (tag !== 10) {
+                            break;
+                        }
+
+                        message.templates.push(PunishmentTemplate.decode(reader, reader.uint32()));
+                        continue;
+                    }
+                }
+                if ((tag & 7) === 4 || tag === 0) {
+                    break;
+                }
+                reader.skip(tag & 7);
+            }
+            return message;
+        } finally {
+            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+        }
+    },
+
+    fromJSON(object: any): SyncPunishmentTemplates {
+        return {
+            templates: globalThis.Array.isArray(object?.templates)
+                ? object.templates.map((e: any) => PunishmentTemplate.fromJSON(e))
+                : [],
+        };
+    },
+
+    toJSON(message: SyncPunishmentTemplates): unknown {
+        const obj: any = {};
+        if (message.templates?.length) {
+            obj.templates = message.templates.map((e) => PunishmentTemplate.toJSON(e));
+        }
+        return obj;
+    },
+
+    create<I extends Exact<DeepPartial<SyncPunishmentTemplates>, I>>(base?: I): SyncPunishmentTemplates {
+        return SyncPunishmentTemplates.fromPartial(base ?? ({} as any));
+    },
+    fromPartial<I extends Exact<DeepPartial<SyncPunishmentTemplates>, I>>(object: I): SyncPunishmentTemplates {
+        const message = createBaseSyncPunishmentTemplates();
+        message.templates = object.templates?.map((e) => PunishmentTemplate.fromPartial(e)) || [];
         return message;
     },
 };

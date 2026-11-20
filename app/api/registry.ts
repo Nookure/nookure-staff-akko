@@ -20,6 +20,7 @@ import {
     PunishmentQueryResponse,
     RemoveEvidenceRequest,
     RemoveEvidenceResponse,
+    SyncPunishmentTemplates,
 } from '@/protocol/punishment';
 import {
     BulkPlayerInfo,
@@ -342,6 +343,13 @@ export const AkkoPacketRegistry = {
         'SERVER_BRANDING',
         0x1d,
         ServerBranding,
+        PacketDirection.CLIENTBOUND,
+        false
+    ),
+    SYNC_PUNISHMENT_TEMPLATES: new AkkoPacketRegistryEntry(
+        'SYNC_PUNISHMENT_TEMPLATES',
+        0x1e,
+        SyncPunishmentTemplates,
         PacketDirection.CLIENTBOUND,
         false
     ),

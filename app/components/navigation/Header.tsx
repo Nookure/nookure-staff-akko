@@ -2,6 +2,7 @@ import { useLocation } from 'react-router';
 import { Separator } from '@/components/ui/separator';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { LanguageSelector } from '@/components/navigation/LanguageSelector';
+import { ThemeSelector } from '@/components/navigation/ThemeSelector';
 import { useTranslation } from '@/i18n/i18n';
 import { useDaiana } from '@/hooks/daiana';
 import { Badge } from '@/components/ui/badge';
@@ -12,7 +13,12 @@ export const EditorHeader = () => {
     const { t } = useTranslation();
 
     const isActionsPage = location.pathname.endsWith('/actions');
-    const pageTitle = isActionsPage ? t('header.actions') : t('header.dashboard');
+    const isPunishmentsPage = location.pathname.endsWith('/punishments');
+    const pageTitle = isActionsPage
+        ? t('header.actions')
+        : isPunishmentsPage
+          ? t('header.punishments')
+          : t('header.dashboard');
 
     return (
         <header className='flex h-(--header-height) shrink-0 items-center gap-2 border-b transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-(--header-height)'>
@@ -21,6 +27,7 @@ export const EditorHeader = () => {
                 <Separator orientation='vertical' className='mx-2 data-[orientation=vertical]:h-4' />
                 <h1 className='text-base font-medium'>{pageTitle}</h1>
                 <div className='ml-auto flex items-center gap-2'>
+                    <ThemeSelector />
                     <LanguageSelector />
                     <Separator orientation='vertical' className='mx-1 data-[orientation=vertical]:h-4' />
                     {daianaClient != null && daianaClient.isConnected() ? (

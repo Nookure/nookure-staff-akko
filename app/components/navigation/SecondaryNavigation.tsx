@@ -17,6 +17,7 @@ export const SecondaryNavigation = ({
         title: string;
         url: string;
         icon: Icon;
+        onClick?: () => void;
     }[];
 } & React.ComponentPropsWithoutRef<typeof SidebarGroup>) => {
     return (
@@ -29,8 +30,11 @@ export const SecondaryNavigation = ({
                             <SidebarMenuItem key={item.title}>
                                 <SidebarMenuButton
                                     tooltip={item.title}
+                                    onClick={item.onClick}
                                     render={
-                                        isInternal ? (
+                                        item.onClick ? (
+                                            <button type='button' className='flex w-full items-center gap-2' />
+                                        ) : isInternal ? (
                                             <Link to={item.url} className='flex w-full items-center gap-2' />
                                         ) : (
                                             <a href={item.url} className='flex w-full items-center gap-2' />

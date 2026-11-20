@@ -29,17 +29,17 @@ export const ActionBadge = ({ action }: { action: ActionEntry }) => {
     const key = formatTablerIconName(actionDefinition.icon) as keyof typeof TablerIcons;
     const IconComponent = TablerIcons[key] as React.ElementType;
 
-return (
-    <Badge
-        style={{
-            backgroundColor: `color-mix(in srgb, ${actionDefinition.color} 10%, transparent)`,
-            color: actionDefinition.color,
-            textShadow: `0 0 2px ${actionDefinition.color}`,
-        }}
-        className="flex items-center gap-1 text-black dark:text-white"
-    >
-        <IconComponent className="mr-2 h-4 w-4" />
-        {actionDefinition.displayName}
-    </Badge>
-);
+    return (
+        <Badge
+            style={{
+                backgroundColor: `color-mix(in srgb, ${actionDefinition.color} 10%, transparent)`,
+                color: actionDefinition.color,
+                textShadow: `0 0 2px ${actionDefinition.color}`,
+            }}
+            className='flex items-center gap-1 text-black dark:text-white'
+        >
+            <IconComponent className='mr-2 h-4 w-4' />
+            {actionDefinition.displayName}
+        </Badge>
+    );
 };

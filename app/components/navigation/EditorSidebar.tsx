@@ -15,6 +15,7 @@ import { useUserStore } from '@/store/user-store';
 import { MainNavigation } from './MainNavigation';
 import { SecondaryNavigation } from './SecondaryNavigation';
 import SidebarUser from './SidebarUser';
+import { SettingsDialog } from '@/components/settings/SettingsDialog';
 import { useServerStore } from '@/store/server-store';
 import { useEffect, useState } from 'react';
 
@@ -23,6 +24,7 @@ export const EditorSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>
     const location = useLocation();
     const user = useUserStore((state) => state.user);
     const { t } = useTranslation();
+    const [settingsOpen, setSettingsOpen] = useState(false);
 
     const dashboardUrl = roomId ? `/editor/${roomId}` : '/editor';
     const actionsUrl = roomId ? `/editor/${roomId}/actions` : '/editor/actions';
@@ -69,6 +71,7 @@ export const EditorSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>
             title: t('sidebar.settings'),
             url: '#',
             icon: IconSettings,
+            onClick: () => setSettingsOpen(true),
         },
         {
             title: t('sidebar.help'),
@@ -114,6 +117,7 @@ export const EditorSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>
                     }}
                 />
             </SidebarFooter>
+            <SettingsDialog open={settingsOpen} onOpenChange={setSettingsOpen} />
         </Sidebar>
     );
 };

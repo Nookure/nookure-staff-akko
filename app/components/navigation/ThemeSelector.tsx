@@ -35,7 +35,10 @@ export const ThemeSelector = ({ variant = 'dropdown', className }: ThemeSelector
                 variant='ghost'
                 size='sm'
                 onClick={toggleTheme}
-                className={cn('h-8 gap-1.5 px-2 text-xs font-medium text-muted-foreground hover:text-foreground', className)}
+                className={cn(
+                    'h-8 gap-1.5 px-2 text-xs font-medium text-muted-foreground hover:text-foreground',
+                    className
+                )}
                 title={t('common.theme')}
                 aria-label={t('common.theme')}
             >

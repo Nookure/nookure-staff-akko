@@ -1,6 +1,6 @@
-import { useTrustedPacketListener } from "@/hooks/daiana";
-import { SyncPunishmentTemplates } from "@/protocol/punishment";
-import { usePunishmentStore } from "@/store/punishment-store";
+import { useTrustedPacketListener } from '@/hooks/daiana';
+import { SyncPunishmentTemplates } from '@/protocol/punishment';
+import { usePunishmentStore } from '@/store/punishment-store';
 
 export const PunishmentTemplatesSyncListener = () => {
     const setPunishmentTemplates = usePunishmentStore((state) => state.setPunishmentTemplates);
@@ -10,4 +10,4 @@ export const PunishmentTemplatesSyncListener = () => {
     });
 
     return null;
-}
+};

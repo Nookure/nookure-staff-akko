@@ -16,6 +16,7 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/
 import { Skeleton } from '@/components/ui/skeleton';
 import { useDaiana } from '@/hooks/daiana';
 import { useTranslation } from '@/i18n/i18n';
+import { useSettings } from '@/store/settings-store';
 import {
     DailyStatisticsQueryRequest,
     DailyStatisticsQueryResponse,
@@ -42,12 +43,20 @@ interface PlayerStatisticsProps {
     onRangeChange?: (range: StatsTimeRange) => void;
 }
 
-function toIsoDate(date: Date): string {
-    return date.toISOString().slice(0, 10);
+function toLocalIsoDate(date: Date): string {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+}
+
+function normalizeTimestampMs(timestamp: number): number {
+    return timestamp < 1e11 ? timestamp * 1000 : timestamp;
 }
 
 export const PlayerStatistics = ({ range: controlledRange, onRangeChange }: PlayerStatisticsProps) => {
     const { t, locale } = useTranslation();
+    const { hour12 } = useSettings();
     const { serverApi, isAuthenticated } = useDaiana();
 
     const [internalRange, setInternalRange] = React.useState<StatsTimeRange>('today');
@@ -103,7 +112,7 @@ export const PlayerStatistics = ({ range: controlledRange, onRangeChange }: Play
             const request = OnlineSnapshotQueryRequest.create({
                 fromTimestamp,
                 toTimestamp,
-                limit: 120,
+                limit: 1500,
             });
 
             serverApi
@@ -113,12 +122,15 @@ export const PlayerStatistics = ({ range: controlledRange, onRangeChange }: Play
                     const formatter = new Intl.DateTimeFormat(locale === 'es' ? 'es-ES' : 'en-US', {
                         hour: '2-digit',
                         minute: '2-digit',
+                        hour12,
                     });
 
-                    const sorted = [...res.snapshots].sort((a, b) => a.recordedAt - b.recordedAt);
+                    const sorted = [...res.snapshots].sort(
+                        (a, b) => normalizeTimestampMs(a.recordedAt) - normalizeTimestampMs(b.recordedAt)
+                    );
                     setChartData(
                         sorted.map((s) => ({
-                            label: formatter.format(new Date(s.recordedAt)),
+                            label: formatter.format(new Date(normalizeTimestampMs(s.recordedAt))),
                             onlineCount: s.onlineCount,
                         }))
                     );
@@ -139,8 +151,8 @@ export const PlayerStatistics = ({ range: controlledRange, onRangeChange }: Play
             fromDateObj.setDate(fromDateObj.getDate() - (days - 1));
 
             const request = DailyStatisticsQueryRequest.create({
-                fromDate: toIsoDate(fromDateObj),
-                toDate: toIsoDate(now),
+                fromDate: toLocalIsoDate(fromDateObj),
+                toDate: toLocalIsoDate(now),
                 page: 1,
                 pageSize: days,
             });
@@ -189,7 +201,7 @@ export const PlayerStatistics = ({ range: controlledRange, onRangeChange }: Play
         return () => {
             cancelled = true;
         };
-    }, [isAuthenticated, locale, range, serverApi]);
+    }, [hour12, isAuthenticated, locale, range, serverApi]);
 
     const subtitleMap: Record<StatsTimeRange, string> = {
         today: t('dashboard.chart.subtitleToday'),

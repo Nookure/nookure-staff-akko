@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { useTranslation } from '@/i18n/i18n';
 import { cn } from '@/lib/utils';
+import { useSettings } from '@/store/settings-store';
 
 interface RelativeTimeProps {
     timestamp: number;
@@ -31,6 +32,7 @@ function formatRelative(timestampMs: number, locale: string): string {
 
 export function RelativeTime({ timestamp, className }: RelativeTimeProps) {
     const { locale } = useTranslation();
+    const { hour12 } = useSettings();
     const [, setTick] = React.useState(0);
 
     React.useEffect(() => {
@@ -46,6 +48,7 @@ export function RelativeTime({ timestamp, className }: RelativeTimeProps) {
     const fullDate = new Intl.DateTimeFormat(locale === 'es' ? 'es-ES' : 'en-US', {
         dateStyle: 'medium',
         timeStyle: 'medium',
+        hour12,
     }).format(date);
 
     return (

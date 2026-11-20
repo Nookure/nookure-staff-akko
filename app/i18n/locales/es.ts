@@ -417,6 +417,36 @@ export const es = {
             level: 'Nivel {level}',
         },
     },
+    settings: {
+        title: 'Configuración',
+        description: 'Personaliza tus preferencias de visualización y formatos.',
+        sections: {
+            formatting: 'Formato y Hora',
+            appearance: 'Apariencia',
+        },
+        formatting: {
+            title: 'Formato y Hora',
+            description: 'Configura cómo se muestran las fechas y horas en todo el panel.',
+            timeFormatLabel: 'Formato de hora',
+            timeFormatDesc: 'Elige entre formato de 24 horas o de 12 horas (AM/PM).',
+            format24h: '24 horas',
+            format24hExample: '18:40',
+            format12h: '12 horas',
+            format12hExample: '6:40 p. m.',
+            previewLabel: 'Vista previa',
+        },
+        appearance: {
+            title: 'Apariencia',
+            description: 'Ajusta el tema visual y el idioma de la interfaz.',
+            themeLabel: 'Tema',
+            themeDesc: 'Selecciona claro, oscuro o seguir la preferencia del sistema.',
+            themeLight: 'Claro',
+            themeDark: 'Oscuro',
+            themeSystem: 'Sistema',
+            languageLabel: 'Idioma',
+            languageDesc: 'Elige el idioma de la interfaz.',
+        },
+    },
 };
 
 export type Translations = typeof es;

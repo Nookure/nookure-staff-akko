@@ -40,14 +40,14 @@ import {
 } from '@/protocol/statistics';
 
 const Permissions = {
-    ACTION_VIEW_PERMISSION: 'nookure.staff.action.view',
+    ACTION_VIEW_PERMISSION: 'nookure.staff.actions.view',
     STAFF_ROLLBACK_VIEW: 'nookure.staff.rollback.view',
     STAFF_ROLLBACK: 'nookure.staff.rollback',
     STAFF_ROLLBACK_RESTORE: 'nookure.staff.rollback.restore',
-    PUNISHMENT_HISTORY: 'nookure.staff.punishment.history',
-    PUNISHMENT_EVIDENCE: 'nookure.staff.punishment.evidence',
-    PUNISHMENT_EVIDENCE_ADMIN: 'nookure.staff.punishment.evidence.admin',
-    PUNISHMENT_EVIDENCE_REMOVE_OTHERS: 'nookure.staff.punishment.evidence.remove.others',
+    PUNISHMENT_HISTORY: 'nookure.staff.history',
+    PUNISHMENT_EVIDENCE: 'nookure.staff.evidence',
+    PUNISHMENT_EVIDENCE_ADMIN: 'nookure.staff.evidence.admin',
+    PUNISHMENT_EVIDENCE_REMOVE_OTHERS: 'nookure.staff.evidence.remove.others',
 };
 
 export enum PacketDirection {

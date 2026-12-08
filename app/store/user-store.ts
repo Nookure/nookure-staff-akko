@@ -17,7 +17,10 @@ export const useUserStore = create<AkkoUser>((set, get) => ({
     },
     setUser: (user) => set({ user }),
     hasPermission: (permission) => {
-        const { user } = get();
+        const { user, isConsole } = get();
+        if (isConsole()) {
+            return true;
+        }
         return user.permissions.includes(permission);
     },
     updatePermission: (permission, value) => {

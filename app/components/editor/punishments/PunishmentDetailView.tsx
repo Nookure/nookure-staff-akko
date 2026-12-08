@@ -12,7 +12,8 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { toast } from '@/components/ui/toast';
 import PlayerAvatar from '@/components/user/PlayerAvatar';
 import { useDaiana } from '@/hooks/daiana';
 import { useTranslation } from '@/i18n/i18n';
@@ -23,7 +24,7 @@ import {
     getEvidenceActionEntries,
     isVideoUrl,
 } from '@/lib/punishment';
-import { cn, formatActionFullDate } from '@/lib/utils';
+import { cn, formatActionFullDate, normalizeTimestampMs } from '@/lib/utils';
 import type { ActionEntry } from '@/protocol/action';
 import {
     EvidenceType,
@@ -62,10 +63,6 @@ interface PunishmentDetailViewProps {
     onRefresh?: () => void;
 }
 
-function normalizeTimestampMs(timestamp: number): number {
-    return timestamp < 1e11 ? timestamp * 1000 : timestamp;
-}
-
 export const PunishmentDetailView = ({
     punishment: propPunishment,
     variant,
@@ -94,6 +91,7 @@ export const PunishmentDetailView = ({
     const [zoomedMedia, setZoomedMedia] = useState<{ url: string; isVideo: boolean } | null>(null);
     const [selectedAction, setSelectedAction] = useState<ActionEntry | undefined>(undefined);
     const [removingEvidenceId, setRemovingEvidenceId] = useState<number | null>(null);
+    const [evidenceToDelete, setEvidenceToDelete] = useState<PunishmentEvidenceEntry | null>(null);
 
     useEffect(() => {
         if (!punishment.requiresEvidence || !punishment.evidenceDeadline) {
@@ -124,10 +122,10 @@ export const PunishmentDetailView = ({
         setTimeout(() => setCopiedField(null), 2000);
     };
 
-    const handleDeleteEvidence = async (ev: PunishmentEvidenceEntry) => {
-        if (!serverApi || !isAuthenticated) return;
+    const handleConfirmDeleteEvidence = async () => {
+        if (!evidenceToDelete || !serverApi || !isAuthenticated) return;
+        const ev = evidenceToDelete;
         if (!canUserRemoveEvidence(ev, punishment, currentUserUuid, hasPermission)) return;
-        if (!window.confirm(t('punishments.evidence.removeConfirm'))) return;
 
         setRemovingEvidenceId(ev.id);
         try {
@@ -138,10 +136,27 @@ export const PunishmentDetailView = ({
             const res = await serverApi.sendRequest(req, RemoveEvidenceRequest, RemoveEvidenceResponse);
             if (res.success) {
                 removeEvidenceFromPunishment(punishment.id, ev.id);
+                setEvidenceToDelete(null);
+                toast.add({
+                    type: 'success',
+                    title: t('punishments.evidence.title'),
+                    description: `#${ev.id}`,
+                });
                 onRefresh?.();
+            } else {
+                toast.add({
+                    type: 'error',
+                    title: t('punishments.evidence.title'),
+                    description: res.errorMessage || t('dashboard.playerInspect.loadError'),
+                });
             }
         } catch (err) {
             console.error('Failed to remove evidence:', err);
+            toast.add({
+                type: 'error',
+                title: t('punishments.evidence.title'),
+                description: err instanceof Error ? err.message : t('dashboard.playerInspect.loadError'),
+            });
         } finally {
             setRemovingEvidenceId(null);
         }
@@ -434,7 +449,7 @@ export const PunishmentDetailView = ({
                                                     variant='ghost'
                                                     size='icon-xs'
                                                     disabled={removingEvidenceId === ev.id}
-                                                    onClick={() => handleDeleteEvidence(ev)}
+                                                    onClick={() => setEvidenceToDelete(ev)}
                                                     className='text-muted-foreground hover:text-destructive'
                                                 >
                                                     <Trash2 className='size-3.5' />
@@ -626,6 +641,42 @@ export const PunishmentDetailView = ({
                             className='max-h-[85vh] w-full rounded-lg object-contain'
                         />
                     )}
+                </DialogContent>
+            </Dialog>
+
+            {/* Delete evidence confirmation dialog */}
+            <Dialog
+                open={Boolean(evidenceToDelete)}
+                onOpenChange={(open) => !open && !removingEvidenceId && setEvidenceToDelete(null)}
+            >
+                <DialogContent className='sm:max-w-sm'>
+                    <DialogHeader>
+                        <DialogTitle>{t('punishments.evidence.removeConfirm')}</DialogTitle>
+                        <DialogDescription className='text-xs'>
+                            {evidenceToDelete ? `#${evidenceToDelete.id}` : ''}
+                        </DialogDescription>
+                    </DialogHeader>
+                    <DialogFooter>
+                        <Button
+                            type='button'
+                            variant='outline'
+                            size='sm'
+                            disabled={Boolean(removingEvidenceId)}
+                            onClick={() => setEvidenceToDelete(null)}
+                        >
+                            {t('punishments.modal.cancel')}
+                        </Button>
+                        <Button
+                            type='button'
+                            variant='destructive'
+                            size='sm'
+                            disabled={Boolean(removingEvidenceId)}
+                            onClick={handleConfirmDeleteEvidence}
+                        >
+                            <Trash2 className='size-3.5' />
+                            {t('punishments.evidence.title')}
+                        </Button>
+                    </DialogFooter>
                 </DialogContent>
             </Dialog>
         </>

@@ -22,6 +22,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useDaiana } from '@/hooks/daiana';
 import { useTranslation } from '@/i18n/i18n';
+import { normalizeTimestampMs } from '@/lib/utils';
 import {
     ActionCategory,
     ActionQueryRequest,
@@ -51,10 +52,6 @@ interface ActionPickerModalProps {
 }
 
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-function normalizeTimestampMs(timestamp: number): number {
-    return timestamp < 1e11 ? timestamp * 1000 : timestamp;
-}
 
 export const ActionPickerModal = ({
     open,

@@ -16,6 +16,7 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/
 import { Skeleton } from '@/components/ui/skeleton';
 import { useDaiana } from '@/hooks/daiana';
 import { useTranslation } from '@/i18n/i18n';
+import { normalizeTimestampMs } from '@/lib/utils';
 import { useSettings } from '@/store/settings-store';
 import {
     DailyStatisticsQueryRequest,
@@ -48,10 +49,6 @@ function toLocalIsoDate(date: Date): string {
     const month = String(date.getMonth() + 1).padStart(2, '0');
     const day = String(date.getDate()).padStart(2, '0');
     return `${year}-${month}-${day}`;
-}
-
-function normalizeTimestampMs(timestamp: number): number {
-    return timestamp < 1e11 ? timestamp * 1000 : timestamp;
 }
 
 export const PlayerStatistics = ({ range: controlledRange, onRangeChange }: PlayerStatisticsProps) => {

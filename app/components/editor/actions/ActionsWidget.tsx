@@ -6,6 +6,7 @@ import { DataTableColumnHeader } from '@/components/ui/data-table/data-table-col
 import type { DataTableFeatures } from '@/components/ui/data-table/data-table-features';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useTranslation } from '@/i18n/i18n';
+import { normalizeTimestampMs } from '@/lib/utils';
 import { ActionCategory, type ActionEntry } from '@/protocol/action';
 import { useActionStore } from '@/store/action-store';
 import { IconArrowUpRight, IconEye } from '@tabler/icons-react';
@@ -26,10 +27,6 @@ interface ActionsWidgetProps {
 type WidgetFilter = 'all' | 'staff' | 'player' | 'system';
 
 const columnHelper = createColumnHelper<DataTableFeatures, ActionEntry>();
-
-function normalizeTimestampMs(timestamp: number): number {
-    return timestamp < 1e11 ? timestamp * 1000 : timestamp;
-}
 
 export const ActionsWidget = ({ onSelectAction }: ActionsWidgetProps) => {
     const { roomId } = useParams();

@@ -4,7 +4,9 @@ import {
     Activity,
     ChevronLeft,
     ChevronRight,
+    Download,
     Filter,
+    Gavel,
     History,
     RefreshCw,
     RotateCcw,
@@ -20,16 +22,24 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Checkbox } from '@/components/ui/checkbox';
 import { DataTable } from '@/components/ui/data-table/data-table';
 import { DataTableColumnHeader } from '@/components/ui/data-table/data-table-column-header';
 import type { DataTableFeatures } from '@/components/ui/data-table/data-table-features';
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useDaiana } from '@/hooks/daiana';
 import { useTranslation } from '@/i18n/i18n';
-import { formatActionTimestamp, formatLocation } from '@/lib/utils';
+import { downloadCsv, downloadJson } from '@/lib/export';
+import { formatActionTimestamp, formatLocation, normalizeTimestampMs } from '@/lib/utils';
 import {
     ActionCategory,
     ActionQueryRequest,
@@ -39,6 +49,7 @@ import {
     type Pagination,
 } from '@/protocol/action';
 import { useActionStore } from '@/store/action-store';
+import { useGlobalModalsStore } from '@/store/player-inspect-store';
 import { useSettings } from '@/store/settings-store';
 import { PlayerIdentity } from '../shared/PlayerIdentity';
 import { RelativeTime } from '../shared/RelativeTime';
@@ -124,10 +135,6 @@ const buildActionQueryRequest = (
         isEvidence: filters.onlyEvidence ? true : undefined,
     });
 };
-
-function normalizeTimestampMs(timestamp: number): number {
-    return timestamp < 1e11 ? timestamp * 1000 : timestamp;
-}
 
 const HIGHLIGHTED_METADATA_KEYS = [
     'message',
@@ -360,6 +367,30 @@ export const ActionsExplorer = () => {
         setRefreshNonce((n) => n + 1);
     };
 
+    const openCreatePunishment = useGlobalModalsStore((state) => state.openCreatePunishment);
+    const [selectedActionIds, setSelectedActionIds] = useState<number[]>([]);
+
+    const toggleActionSelection = useCallback((id: number) => {
+        if (!id || id <= 0) return;
+        setSelectedActionIds((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
+    }, []);
+
+    const handlePunishSelected = () => {
+        if (selectedActionIds.length === 0) return;
+        const allAvailable = [...actions, ...liveActions];
+        const selectedEntries = selectedActionIds
+            .map((id) => allAvailable.find((a) => a.id === id))
+            .filter((a): a is ActionEntry => Boolean(a));
+        const uniqueActors = Array.from(
+            new Set(selectedEntries.map((a) => a.actor?.username).filter((u): u is string => Boolean(u)))
+        );
+        openCreatePunishment({
+            target: uniqueActors.length === 1 ? uniqueActors[0] : undefined,
+            attachedActionIds: selectedActionIds,
+        });
+        setSelectedActionIds([]);
+    };
+
     const getCategoryLabel = useCallback(
         (category: ActionCategory) => {
             switch (category) {
@@ -379,6 +410,23 @@ export const ActionsExplorer = () => {
     const columns = useMemo(
         () =>
             columnHelper.columns([
+                columnHelper.display({
+                    id: 'select',
+                    enableHiding: false,
+                    cell: ({ row }) => {
+                        const id = row.original.id;
+                        if (!id || id <= 0) return null;
+                        return (
+                            <div className='flex items-center' onClick={(e) => e.stopPropagation()}>
+                                <Checkbox
+                                    checked={selectedActionIds.includes(id)}
+                                    onCheckedChange={() => toggleActionSelection(id)}
+                                    aria-label={`Select action #${id}`}
+                                />
+                            </div>
+                        );
+                    },
+                }),
                 columnHelper.accessor('actor.username', {
                     id: 'actor',
                     enableSorting: false,
@@ -390,6 +438,7 @@ export const ActionsExplorer = () => {
                                 username={action.actor?.username}
                                 uuid={action.actor?.uuid}
                                 avatarSize='sm'
+                                inspectable={Boolean(action.actor?.username || action.actor?.uuid)}
                             />
                         );
                     },
@@ -432,6 +481,7 @@ export const ActionsExplorer = () => {
                                 username={action.target.username}
                                 uuid={action.target.uuid}
                                 avatarSize='sm'
+                                inspectable
                             />
                         );
                     },
@@ -522,7 +572,7 @@ export const ActionsExplorer = () => {
                     ),
                 }),
             ]),
-        [getCategoryLabel, t, timeFormat]
+        [getCategoryLabel, selectedActionIds, t, timeFormat, toggleActionSelection]
     );
 
     const totalPages = Math.max(1, pagination?.totalPages ?? 1);
@@ -557,6 +607,55 @@ export const ActionsExplorer = () => {
                                 </TabsTrigger>
                             </TabsList>
                         </Tabs>
+
+                        <DropdownMenu>
+                            <DropdownMenuTrigger
+                                render={
+                                    <Button
+                                        type='button'
+                                        variant='outline'
+                                        size='sm'
+                                        disabled={displayedData.length === 0}
+                                    />
+                                }
+                            >
+                                <Download className='size-3.5' />
+                                Export
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align='end'>
+                                <DropdownMenuItem
+                                    onClick={() =>
+                                        downloadJson(
+                                            displayedData,
+                                            `actions-${new Date().toISOString().slice(0, 10)}.json`
+                                        )
+                                    }
+                                >
+                                    JSON
+                                </DropdownMenuItem>
+                                <DropdownMenuItem
+                                    onClick={() =>
+                                        downloadCsv(
+                                            displayedData.map((a) => ({
+                                                id: a.id,
+                                                actor: a.actor?.username || '',
+                                                actorUuid: a.actor?.uuid || '',
+                                                actionType: a.actionTypeId || a.actionType,
+                                                target: a.target?.username || '',
+                                                category: getCategoryLabel(a.actionCategory),
+                                                server: a.serverName || '',
+                                                isEvidence: a.isEvidence,
+                                                metadata: JSON.stringify(getActionMetadataRecord(a)),
+                                                createdAt: new Date(normalizeTimestampMs(a.createdAt)).toISOString(),
+                                            })),
+                                            `actions-${new Date().toISOString().slice(0, 10)}.csv`
+                                        )
+                                    }
+                                >
+                                    CSV
+                                </DropdownMenuItem>
+                            </DropdownMenuContent>
+                        </DropdownMenu>
 
                         {mode === 'query' ? (
                             <Button
@@ -934,6 +1033,33 @@ export const ActionsExplorer = () => {
                     )}
                 </CardContent>
             </Card>
+
+            {selectedActionIds.length > 0 && (
+                <div className='sticky bottom-4 z-30 mx-auto flex flex-wrap items-center gap-3 rounded-xl border border-border bg-popover/95 px-4 py-2.5 text-xs shadow-lg backdrop-blur-sm'>
+                    <span className='font-medium text-foreground'>
+                        {t('actions.selectedCount', { count: selectedActionIds.length })}
+                    </span>
+                    <Button
+                        type='button'
+                        size='sm'
+                        variant='destructive'
+                        onClick={handlePunishSelected}
+                        className='h-7 gap-1.5 text-xs'
+                    >
+                        <Gavel className='size-3.5' />
+                        {t('actions.punishWithSelected')}
+                    </Button>
+                    <Button
+                        type='button'
+                        size='sm'
+                        variant='ghost'
+                        onClick={() => setSelectedActionIds([])}
+                        className='h-7 text-xs'
+                    >
+                        {t('actions.clearSelection')}
+                    </Button>
+                </div>
+            )}
 
             <ActionDetailDialog selectedAction={selectedAction} onClose={() => setSelectedAction(undefined)} />
         </div>

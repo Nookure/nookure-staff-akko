@@ -13,6 +13,7 @@ import type { DataTableFeatures } from '@/components/ui/data-table/data-table-fe
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useDaiana } from '@/hooks/daiana';
 import { useTranslation } from '@/i18n/i18n';
+import { normalizeTimestampMs } from '@/lib/utils';
 import { PunishmentQueryRequest, PunishmentQueryResponse, type PunishmentEntry } from '@/protocol/punishment';
 import { usePunishmentStore } from '@/store/punishment-store';
 import { IconArrowUpRight, IconEye } from '@tabler/icons-react';
@@ -24,10 +25,6 @@ import { Link, useNavigate, useParams } from 'react-router';
 type WidgetFilter = 'all' | 'active' | 'pendingEvidence';
 
 const columnHelper = createColumnHelper<DataTableFeatures, PunishmentEntry>();
-
-function normalizeTimestampMs(timestamp: number): number {
-    return timestamp < 1e11 ? timestamp * 1000 : timestamp;
-}
 
 export const PunishmentsWidget = () => {
     const { roomId } = useParams();

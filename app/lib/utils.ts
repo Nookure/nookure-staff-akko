@@ -11,10 +11,13 @@ export const formatLocation = (loc?: ActionLocation | null): string => {
     return `${loc.world} (${x}, ${y}, ${z})`;
 };
 
+export const normalizeTimestampMs = (timestamp: number): number => {
+    return timestamp < 1e11 ? timestamp * 1000 : timestamp;
+};
+
 export const formatActionTimestamp = (timestamp: number): string => {
     if (!timestamp) return '–';
-    // If timestamp is in seconds, convert to ms
-    const tsMs = timestamp < 1e11 ? timestamp * 1000 : timestamp;
+    const tsMs = normalizeTimestampMs(timestamp);
     const date = new Date(tsMs);
     if (isNaN(date.getTime())) return '–';
 

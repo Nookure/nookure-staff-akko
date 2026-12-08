@@ -12,6 +12,7 @@ import {
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
+import { toast } from '@/components/ui/toast';
 import PlayerAvatar from '@/components/user/PlayerAvatar';
 import { useDaiana } from '@/hooks/daiana';
 import { useTranslation } from '@/i18n/i18n';
@@ -77,6 +78,11 @@ export const PardonPunishmentDialog = ({
                 upsertPunishment(response.punishment);
                 onPardoned?.(response.punishment);
             }
+            toast.add({
+                type: 'success',
+                title: t('punishments.pardonDialogTitle', { id: punishment.id }),
+                description: targetName,
+            });
             setReason('');
             setSilent(false);
             onOpenChange(false);

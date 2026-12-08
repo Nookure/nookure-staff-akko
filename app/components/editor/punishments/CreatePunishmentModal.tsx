@@ -15,6 +15,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
+import { toast } from '@/components/ui/toast';
 import { useDaiana } from '@/hooks/daiana';
 import { useTranslation } from '@/i18n/i18n';
 import {
@@ -141,6 +142,12 @@ export const CreatePunishmentModal = ({
                 upsertPunishment(response.punishment);
                 onCreated?.(response.punishment);
             }
+
+            toast.add({
+                type: 'success',
+                title: t('punishments.modal.createTitle'),
+                description: `${target.trim()} — ${reason.trim()}`,
+            });
 
             setReason('');
             setCategory('');

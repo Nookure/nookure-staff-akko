@@ -31,13 +31,14 @@ import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useDaiana } from '@/hooks/daiana';
 import { useTranslation } from '@/i18n/i18n';
+import { downloadCsv, downloadJson } from '@/lib/export';
 import {
     canUserPardonPunishment,
     formatTimeRemaining,
     PUNISHMENT_TYPE_META,
     SELECTABLE_PUNISHMENT_TYPES,
 } from '@/lib/punishment';
-import { formatActionTimestamp } from '@/lib/utils';
+import { formatActionTimestamp, normalizeTimestampMs } from '@/lib/utils';
 import {
     PunishmentQueryRequest,
     PunishmentQueryResponse,
@@ -53,6 +54,7 @@ import {
     Ban,
     ChevronLeft,
     ChevronRight,
+    Download,
     Eye,
     Gavel,
     Maximize2,
@@ -92,10 +94,6 @@ const DEFAULT_FILTERS: PunishmentFilters = {
 
 const PAGE_SIZE_OPTIONS = [15, 25, 50] as const;
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-function normalizeTimestampMs(timestamp: number): number {
-    return timestamp < 1e11 ? timestamp * 1000 : timestamp;
-}
 
 const columnHelper = createColumnHelper<DataTableFeatures, PunishmentEntry>();
 
@@ -270,6 +268,7 @@ export const PunishmentsExplorer = () => {
                                 username={p.target?.username || p.targetIp}
                                 uuid={p.target?.uuid}
                                 avatarSize='sm'
+                                inspectable={Boolean(p.target?.username || p.target?.uuid)}
                             />
                         );
                     },
@@ -316,6 +315,7 @@ export const PunishmentsExplorer = () => {
                                 username={p.punisher?.username || p.punisherName}
                                 uuid={p.punisher?.uuid}
                                 avatarSize='sm'
+                                inspectable={Boolean(p.punisher?.uuid)}
                             />
                         );
                     },
@@ -472,6 +472,55 @@ export const PunishmentsExplorer = () => {
                     </div>
                     <CardDescription>{t('punishments.subtitle')}</CardDescription>
                     <CardAction className='flex flex-wrap items-center gap-2'>
+                        <DropdownMenu>
+                            <DropdownMenuTrigger
+                                render={
+                                    <Button
+                                        type='button'
+                                        variant='outline'
+                                        size='sm'
+                                        disabled={punishments.length === 0}
+                                    />
+                                }
+                            >
+                                <Download className='size-3.5' />
+                                Export
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align='end'>
+                                <DropdownMenuItem
+                                    onClick={() =>
+                                        downloadJson(
+                                            punishments,
+                                            `punishments-${new Date().toISOString().slice(0, 10)}.json`
+                                        )
+                                    }
+                                >
+                                    JSON
+                                </DropdownMenuItem>
+                                <DropdownMenuItem
+                                    onClick={() =>
+                                        downloadCsv(
+                                            punishments.map((p) => ({
+                                                id: p.id,
+                                                target: p.target?.username || p.targetIp || '',
+                                                targetUuid: p.target?.uuid || '',
+                                                type: p.type,
+                                                active: p.active,
+                                                reason: p.reason,
+                                                category: p.category || '',
+                                                staff: p.punisher?.username || p.punisherName,
+                                                server: p.serverName,
+                                                evidences: p.evidences.length,
+                                                createdAt: new Date(normalizeTimestampMs(p.createdAt)).toISOString(),
+                                            })),
+                                            `punishments-${new Date().toISOString().slice(0, 10)}.csv`
+                                        )
+                                    }
+                                >
+                                    CSV
+                                </DropdownMenuItem>
+                            </DropdownMenuContent>
+                        </DropdownMenu>
                         <Button
                             type='button'
                             variant='outline'

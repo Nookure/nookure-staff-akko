@@ -14,6 +14,7 @@ import { Label } from '@/components/ui/label';
 import { Progress } from '@/components/ui/progress';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
+import { toast } from '@/components/ui/toast';
 import { useDaiana } from '@/hooks/daiana';
 import { useTranslation } from '@/i18n/i18n';
 import { uploadFileDirectlyToS3 } from '@/lib/punishment';
@@ -144,6 +145,12 @@ export const AddEvidenceModal = ({ punishment, open, onOpenChange, onAdded }: Ad
                 onAdded?.(confirmRes.evidence);
             }
 
+            toast.add({
+                type: 'success',
+                title: t('punishments.evidence.uploadTitle'),
+                description: `#${punishment.id}`,
+            });
+
             resetForm();
             onOpenChange(false);
         } catch (err) {
@@ -183,6 +190,12 @@ export const AddEvidenceModal = ({ punishment, open, onOpenChange, onAdded }: Ad
                 addEvidenceToPunishment(punishment.id, confirmRes.evidence);
                 onAdded?.(confirmRes.evidence);
             }
+
+            toast.add({
+                type: 'success',
+                title: t('punishments.evidence.saveActionEvidence'),
+                description: `#${punishment.id}`,
+            });
 
             resetForm();
             onOpenChange(false);

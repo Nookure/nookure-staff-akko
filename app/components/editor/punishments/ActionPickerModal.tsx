@@ -41,7 +41,7 @@ import {
     Terminal,
     User,
 } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 interface ActionPickerModalProps {
     open: boolean;
@@ -51,12 +51,13 @@ interface ActionPickerModalProps {
     onConfirm: (selectedActionIds: number[]) => void;
 }
 
+const EMPTY_IDS: number[] = [];
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export const ActionPickerModal = ({
     open,
     onOpenChange,
-    initialSelectedIds = [],
+    initialSelectedIds = EMPTY_IDS,
     initialActorFilter = '',
     onConfirm,
 }: ActionPickerModalProps) => {
@@ -77,6 +78,7 @@ export const ActionPickerModal = ({
     const [queriedActions, setQueriedActions] = useState<ActionEntry[]>([]);
     const [loading, setLoading] = useState(false);
     const [refreshNonce, setRefreshNonce] = useState(0);
+    const wasOpenRef = useRef(false);
 
     const sortedActionDefinitions = useMemo(
         () =>
@@ -87,7 +89,9 @@ export const ActionPickerModal = ({
     );
 
     useEffect(() => {
-        if (!open) return;
+        const justOpened = open && !wasOpenRef.current;
+        wasOpenRef.current = open;
+        if (!justOpened) return;
         setSelectedIds(initialSelectedIds);
         if (initialActorFilter) {
             setActorFilter(initialActorFilter);

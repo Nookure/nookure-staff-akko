@@ -1,5 +1,10 @@
 import { create } from 'zustand';
-import type { PunishmentEntry, PunishmentPagination, PunishmentTemplate } from '@/protocol/punishment';
+import type {
+    PunishmentEntry,
+    PunishmentEvidenceEntry,
+    PunishmentPagination,
+    PunishmentTemplate,
+} from '@/protocol/punishment';
 
 interface PunishmentStore {
     punishments: PunishmentEntry[];
@@ -10,6 +15,8 @@ interface PunishmentStore {
 
     setPunishments: (punishments: PunishmentEntry[], pagination?: PunishmentPagination | null) => void;
     upsertPunishment: (punishment: PunishmentEntry) => void;
+    addEvidenceToPunishment: (punishmentId: number, evidence: PunishmentEvidenceEntry) => void;
+    removeEvidenceFromPunishment: (punishmentId: number, evidenceId: number) => void;
     setIsLoading: (isLoading: boolean) => void;
     setSelectedPunishment: (punishment: PunishmentEntry | null) => void;
     setPunishmentTemplates: (templates: PunishmentTemplate[]) => void;
@@ -45,6 +52,42 @@ export const usePunishmentStore = create<PunishmentStore>()((set) => ({
             };
         }),
 
+    addEvidenceToPunishment: (punishmentId, evidence) =>
+        set((state) => {
+            const patch = (p: PunishmentEntry): PunishmentEntry => {
+                if (p.id !== punishmentId) return p;
+                const alreadyExists = p.evidences.some((e) => e.id === evidence.id);
+                return {
+                    ...p,
+                    requiresEvidence: false,
+                    evidences: alreadyExists
+                        ? p.evidences.map((e) => (e.id === evidence.id ? evidence : e))
+                        : [...p.evidences, evidence],
+                };
+            };
+
+            return {
+                punishments: state.punishments.map(patch),
+                selectedPunishment: state.selectedPunishment ? patch(state.selectedPunishment) : null,
+            };
+        }),
+
+    removeEvidenceFromPunishment: (punishmentId, evidenceId) =>
+        set((state) => {
+            const patch = (p: PunishmentEntry): PunishmentEntry => {
+                if (p.id !== punishmentId) return p;
+                return {
+                    ...p,
+                    evidences: p.evidences.filter((e) => e.id !== evidenceId),
+                };
+            };
+
+            return {
+                punishments: state.punishments.map(patch),
+                selectedPunishment: state.selectedPunishment ? patch(state.selectedPunishment) : null,
+            };
+        }),
+
     setIsLoading: (isLoading) => set({ isLoading }),
 
     setSelectedPunishment: (selectedPunishment) => set({ selectedPunishment }),
@@ -55,5 +98,6 @@ export const usePunishmentStore = create<PunishmentStore>()((set) => ({
             pagination: null,
             selectedPunishment: null,
         }),
+
     setPunishmentTemplates: (templates) => set({ punishmentTemplates: templates }),
 }));

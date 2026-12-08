@@ -13,7 +13,7 @@ export const EditorHeader = () => {
     const { t } = useTranslation();
 
     const isActionsPage = location.pathname.endsWith('/actions');
-    const isPunishmentsPage = location.pathname.endsWith('/punishments');
+    const isPunishmentsPage = location.pathname.includes('/punishments');
     const pageTitle = isActionsPage
         ? t('header.actions')
         : isPunishmentsPage

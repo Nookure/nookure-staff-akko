@@ -1,3 +1,4 @@
+import { useCallback } from 'react';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { es, type Translations } from './locales/es';
@@ -98,9 +99,12 @@ export function translate(
 export function useTranslation() {
     const { locale, setLocale, toggleLocale } = useI18nStore();
 
-    const t = (key: TranslationKey, params?: Record<string, string | number>): string => {
-        return translate(locale, key, params);
-    };
+    const t = useCallback(
+        (key: TranslationKey, params?: Record<string, string | number>): string => {
+            return translate(locale, key, params);
+        },
+        [locale]
+    );
 
     return {
         t,

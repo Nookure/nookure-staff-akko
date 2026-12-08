@@ -1,5 +1,7 @@
 import { ActionNotificationListener } from '@/listeners/action/ActionNotificationListener';
 import { ActionRegistryListener } from '@/listeners/action/ActionRegistryListener';
+import { DisconnectListener } from '@/listeners/auth/DisconnectListener';
+import { PermissionsUpdateListener } from '@/listeners/auth/PermissionsUpdateListener';
 import { PunishmentNotificationListener } from '@/listeners/punishment/PunishmentNotificationListener';
 import { PunishmentTemplatesSyncListener } from '@/listeners/punishment/PunishmentTemplatesSyncListener';
 import { ServerBrandingListener } from '@/listeners/server/ServerBrandingListener';
@@ -9,6 +11,8 @@ import { ServerTelemetryListener } from '@/listeners/server/ServerTelemetryListe
 export const GlobalListeners = () => {
     return (
         <>
+            <DisconnectListener />
+            <PermissionsUpdateListener />
             <ServerTelemetryListener />
             <ServerBrandingListener />
             <ServerPlayersListener />

@@ -1,21 +1,9 @@
 import { Badge } from '@/components/ui/badge';
+import { getActionIcon } from '@/lib/action-icons';
 import { cn } from '@/lib/utils';
 import type { ActionEntry } from '@/protocol/action';
 import { useActionStore } from '@/store/action-store';
-import * as TablerIcons from '@tabler/icons-react';
 import type { CSSProperties } from 'react';
-
-const formatTablerIconName = (name?: string) => {
-    if (!name) return '';
-    if (name.startsWith('Icon')) return name;
-
-    const pascalCase = name
-        .split('-')
-        .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-        .join('');
-
-    return `Icon${pascalCase}`;
-};
 
 const normalizeBadgeColor = (color?: string): string | null => {
     const trimmed = color?.trim();
@@ -52,8 +40,7 @@ export const ActionBadge = ({ action, className }: { action: ActionEntry; classN
         );
     }
 
-    const key = formatTablerIconName(actionDefinition.icon) as keyof typeof TablerIcons;
-    const IconComponent = key ? (TablerIcons[key] as React.ElementType | undefined) : undefined;
+    const IconComponent = getActionIcon(actionDefinition.icon);
     const resolvedColor = normalizeBadgeColor(actionDefinition.color);
 
     return (
@@ -66,7 +53,7 @@ export const ActionBadge = ({ action, className }: { action: ActionEntry; classN
                 className
             )}
         >
-            {IconComponent && <IconComponent className='size-3.5 shrink-0' />}
+            <IconComponent className='size-3.5 shrink-0' />
             <span>{actionDefinition.displayName}</span>
         </Badge>
     );

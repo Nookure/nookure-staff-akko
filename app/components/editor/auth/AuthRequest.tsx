@@ -4,6 +4,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Skeleton } from '@/components/ui/skeleton';
 import { Spinner } from '@/components/ui/spinner';
 import { useDaiana, usePacketListener, useTrustedPacketListener } from '@/hooks/daiana';
+import { useTranslation } from '@/i18n/i18n';
 import { AuthComplete, AuthKey } from '@/protocol/auth';
 import { useUserStore } from '@/store/user-store';
 import { DaianaClient, deriveWebSocketUrl, isValidUuid } from 'daiana4ts';
@@ -11,6 +12,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router';
 
 export const AuthRequest = () => {
+    const { t } = useTranslation();
     const params = useParams();
     const roomId = params.roomId;
 
@@ -87,30 +89,33 @@ export const AuthRequest = () => {
     }, [daianaClient, isConnected, packetListener]);
 
     return (
-        <Dialog defaultOpen={true} open={!isAuthenticated} onOpenChange={(o) => true}>
-            <DialogContent showCloseButton={false}>
-                <Badge className='absolute top-2 right-2 bg-amber-200 text-amber-800 dark:bg-amber-950 dark:text-amber-300'>
-                    <Spinner /> Waiting for approval
-                </Badge>
+        <Dialog defaultOpen={true} open={!isAuthenticated} onOpenChange={() => true}>
+            <DialogContent showCloseButton={false} className='sm:max-w-md'>
                 <DialogHeader>
-                    <DialogTitle>title</DialogTitle>
-                    <DialogDescription>description</DialogDescription>
+                    <div className='flex items-center justify-between gap-2'>
+                        <DialogTitle>{t('auth.authRequiredTitle')}</DialogTitle>
+                        <Badge className='shrink-0 gap-1.5 bg-amber-200 text-amber-800 dark:bg-amber-950 dark:text-amber-300'>
+                            <Spinner />
+                            {key ? t('auth.waitingApproval') : t('auth.connectingBadge')}
+                        </Badge>
+                    </div>
+                    <DialogDescription>{t('auth.authRequiredDesc')}</DialogDescription>
                 </DialogHeader>
                 {key ? (
                     <CodeBlock
                         tabs={[
                             {
-                                label: 'chat',
+                                label: t('auth.chatTab'),
                                 code: `/akko auth ${key}`,
                             },
                             {
-                                label: 'terminal',
+                                label: t('auth.consoleTab'),
                                 code: `akko auth ${key}`,
                             },
                         ]}
                     />
                 ) : timeout.current ? (
-                    <CodeBlock code='No key received. Please try reconnecting.' />
+                    <CodeBlock code={t('auth.unableToConnect')} />
                 ) : (
                     <LoadingKey />
                 )}

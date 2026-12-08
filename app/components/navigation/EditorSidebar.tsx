@@ -16,13 +16,15 @@ import { MainNavigation } from './MainNavigation';
 import { SecondaryNavigation } from './SecondaryNavigation';
 import SidebarUser from './SidebarUser';
 import { SettingsDialog } from '@/components/settings/SettingsDialog';
+import { usePunishmentStore } from '@/store/punishment-store';
 import { useServerStore } from '@/store/server-store';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 export const EditorSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>) => {
     const { roomId } = useParams();
     const location = useLocation();
     const user = useUserStore((state) => state.user);
+    const punishments = usePunishmentStore((state) => state.punishments);
     const { t } = useTranslation();
     const [settingsOpen, setSettingsOpen] = useState(false);
 
@@ -31,7 +33,9 @@ export const EditorSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>
     const punishmentsUrl = roomId ? `/editor/${roomId}/punishments` : '/editor/punishments';
     const isDashboardActive = location.pathname === dashboardUrl;
     const isActionsActive = location.pathname === actionsUrl;
-    const isPunishmentsActive = location.pathname === punishmentsUrl;
+    const isPunishmentsActive = location.pathname.startsWith(punishmentsUrl);
+
+    const pendingEvidenceCount = useMemo(() => punishments.filter((p) => p.requiresEvidence).length, [punishments]);
 
     const serverBranding = useServerStore((state) => state.serverBranding);
 
@@ -63,6 +67,7 @@ export const EditorSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>
             url: punishmentsUrl,
             icon: IconGavel,
             isActive: isPunishmentsActive,
+            badge: pendingEvidenceCount > 0 ? pendingEvidenceCount : undefined,
         },
     ];
 

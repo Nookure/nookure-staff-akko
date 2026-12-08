@@ -4,6 +4,7 @@ import { PlayerAvatar, type PlayerAvatarSize } from '@/components/user/PlayerAva
 import { Button } from '@/components/ui/button';
 import { useTranslation } from '@/i18n/i18n';
 import { cn } from '@/lib/utils';
+import { useGlobalModalsStore } from '@/store/player-inspect-store';
 
 interface PlayerIdentityProps {
     username?: string | null;
@@ -13,6 +14,7 @@ interface PlayerIdentityProps {
     showStatus?: boolean;
     isOnline?: boolean;
     copyable?: boolean;
+    inspectable?: boolean;
     fallbackLabel?: string;
     className?: string;
 }
@@ -25,12 +27,15 @@ export function PlayerIdentity({
     showStatus = false,
     isOnline = true,
     copyable = false,
+    inspectable = false,
     fallbackLabel,
     className,
 }: PlayerIdentityProps) {
     const { t } = useTranslation();
+    const inspectPlayer = useGlobalModalsStore((state) => state.inspectPlayer);
     const [copied, setCopied] = React.useState(false);
 
+    const hasIdentity = Boolean((username && username.trim().length > 0) || (uuid && uuid.trim().length > 0));
     const displayName = username && username.trim().length > 0 ? username : fallbackLabel || t('common.system');
     const shortUuid = uuid ? `${uuid.slice(0, 8)}...` : null;
 
@@ -41,6 +46,12 @@ export function PlayerIdentity({
         navigator.clipboard.writeText(textToCopy);
         setCopied(true);
         setTimeout(() => setCopied(false), 1500);
+    };
+
+    const handleInspect = (event: React.MouseEvent) => {
+        if (!inspectable || !hasIdentity) return;
+        event.stopPropagation();
+        inspectPlayer({ username, uuid });
     };
 
     return (
@@ -54,7 +65,18 @@ export function PlayerIdentity({
             />
             <div className='flex min-w-0 flex-col'>
                 <div className='flex items-center gap-1'>
-                    <span className='truncate text-xs font-medium text-foreground'>{displayName}</span>
+                    {inspectable && hasIdentity ? (
+                        <button
+                            type='button'
+                            onClick={handleInspect}
+                            className='truncate text-left text-xs font-medium text-foreground underline-offset-2 hover:text-primary hover:underline'
+                            title={t('dashboard.playerInspect.title')}
+                        >
+                            {displayName}
+                        </button>
+                    ) : (
+                        <span className='truncate text-xs font-medium text-foreground'>{displayName}</span>
+                    )}
                     {copyable && (uuid || username) && (
                         <Button
                             type='button'

@@ -1,24 +1,16 @@
 import { ActionsWidget } from '@/components/editor/actions/ActionsWidget';
 import { DashboardStatsGrid } from '@/components/editor/dashboard/DashboardStatsGrid';
 import { OnlinePlayersWidget } from '@/components/editor/dashboard/OnlinePlayersWidget';
-import { PlayerInspectDialog } from '@/components/editor/dashboard/PlayerInspectDialog';
-import { CreatePunishmentModal } from '@/components/editor/punishments/CreatePunishmentModal';
 import { PunishmentsWidget } from '@/components/editor/punishments/PunishmentsWidget';
 import type { StatsTimeRange } from '@/components/editor/shared/TimeRangeSelector';
 import { PlayerStatistics } from '@/components/editor/statistics/PlayerStatistics';
-import type { PlayerInfo } from '@/protocol/server';
+import { useGlobalModalsStore } from '@/store/player-inspect-store';
 import { useState } from 'react';
 
 const Dashboard = () => {
     const [statsRange, setStatsRange] = useState<StatsTimeRange>('today');
-    const [inspectedPlayer, setInspectedPlayer] = useState<PlayerInfo | null>(null);
-    const [sanctionTarget, setSanctionTarget] = useState<string>('');
-    const [createPunishmentOpen, setCreatePunishmentOpen] = useState(false);
-
-    const handleSanctionPlayer = (username: string) => {
-        setSanctionTarget(username);
-        setCreatePunishmentOpen(true);
-    };
+    const inspectPlayer = useGlobalModalsStore((state) => state.inspectPlayer);
+    const openCreatePunishment = useGlobalModalsStore((state) => state.openCreatePunishment);
 
     return (
         <div className='flex flex-1 flex-col gap-4 p-4 lg:p-6'>
@@ -30,8 +22,8 @@ const Dashboard = () => {
                 </div>
                 <div className='xl:col-span-5'>
                     <OnlinePlayersWidget
-                        onInspectPlayer={setInspectedPlayer}
-                        onSanctionPlayer={handleSanctionPlayer}
+                        onInspectPlayer={(player) => inspectPlayer(player)}
+                        onSanctionPlayer={(username) => openCreatePunishment({ target: username })}
                     />
                 </div>
             </div>
@@ -44,18 +36,6 @@ const Dashboard = () => {
                     <PunishmentsWidget />
                 </div>
             </div>
-
-            <PlayerInspectDialog
-                player={inspectedPlayer}
-                onClose={() => setInspectedPlayer(null)}
-                onSanctionPlayer={handleSanctionPlayer}
-            />
-
-            <CreatePunishmentModal
-                open={createPunishmentOpen}
-                onOpenChange={setCreatePunishmentOpen}
-                initialTarget={sanctionTarget}
-            />
         </div>
     );
 };

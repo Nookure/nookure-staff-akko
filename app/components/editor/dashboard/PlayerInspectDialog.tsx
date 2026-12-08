@@ -10,7 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import PlayerAvatar from '@/components/user/PlayerAvatar';
 import { useDaiana } from '@/hooks/daiana';
 import { useTranslation } from '@/i18n/i18n';
-import { formatActionFullDate, formatLocation } from '@/lib/utils';
+import { formatActionFullDate, formatLocation, normalizeTimestampMs } from '@/lib/utils';
 import { ActionQueryRequest, ActionQueryResponse, type ActionEntry } from '@/protocol/action';
 import {
     InventoryQueryRequest,
@@ -45,6 +45,7 @@ import { useEffect, useRef, useState } from 'react';
 
 interface PlayerInspectDialogProps {
     player: PlayerInfo | null;
+    isOnline?: boolean;
     onClose: () => void;
     onSanctionPlayer?: (username: string) => void;
 }
@@ -92,10 +93,6 @@ const INITIAL_INVENTORIES: TabState<InventorySnapshotEntry[]> = {
     data: [],
 };
 
-function normalizeTimestampMs(timestamp: number): number {
-    return timestamp < 1e11 ? timestamp * 1000 : timestamp;
-}
-
 function formatDurationSeconds(seconds: number): string {
     const safe = Math.max(0, Math.round(seconds));
     if (safe < 60) return `${safe}s`;
@@ -135,7 +132,12 @@ function formatSnapshotReason(reason: SnapshotReason): string {
     }
 }
 
-export const PlayerInspectDialog = ({ player, onClose, onSanctionPlayer }: PlayerInspectDialogProps) => {
+export const PlayerInspectDialog = ({
+    player,
+    isOnline = true,
+    onClose,
+    onSanctionPlayer,
+}: PlayerInspectDialogProps) => {
     const { t } = useTranslation();
     const { serverApi, isAuthenticated } = useDaiana();
     const hasPermission = useUserStore((state) => state.hasPermission);
@@ -326,8 +328,8 @@ export const PlayerInspectDialog = ({ player, onClose, onSanctionPlayer }: Playe
                                 size='xl'
                                 rounded='lg'
                                 showStatus
-                                isOnline
-                                statusTitle={t('common.online')}
+                                isOnline={isOnline}
+                                statusTitle={isOnline ? t('common.online') : t('common.offline')}
                             />
                             <div className='min-w-0 flex-1'>
                                 <div className='flex flex-wrap items-center gap-1.5'>

@@ -6,8 +6,10 @@ import { ThemeSelector } from '@/components/navigation/ThemeSelector';
 import { useTranslation } from '@/i18n/i18n';
 import { useDaiana } from '@/hooks/daiana';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Search } from 'lucide-react';
 
-export const EditorHeader = () => {
+export const EditorHeader = ({ onOpenCommandPalette }: { onOpenCommandPalette?: () => void }) => {
     const { daianaClient } = useDaiana();
     const location = useLocation();
     const { t } = useTranslation();
@@ -27,6 +29,18 @@ export const EditorHeader = () => {
                 <Separator orientation='vertical' className='mx-2 data-[orientation=vertical]:h-4' />
                 <h1 className='text-base font-medium'>{pageTitle}</h1>
                 <div className='ml-auto flex items-center gap-2'>
+                    {onOpenCommandPalette && (
+                        <Button
+                            type='button'
+                            variant='outline'
+                            size='xs'
+                            onClick={onOpenCommandPalette}
+                            className='hidden h-7 gap-2 px-2.5 text-xs text-muted-foreground sm:inline-flex'
+                        >
+                            <Search className='size-3.5' />
+                            <span>Ctrl+K</span>
+                        </Button>
+                    )}
                     <ThemeSelector />
                     <LanguageSelector />
                     <Separator orientation='vertical' className='mx-1 data-[orientation=vertical]:h-4' />

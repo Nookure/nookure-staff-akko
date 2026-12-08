@@ -288,7 +288,7 @@ export const PunishmentDetailView = ({
                                         )}
                                     </button>
                                 )}
-                                {punishment.targetIp && (
+                                {hasPermission('nookure.staff.iplookup') && punishment.targetIp && (
                                     <button
                                         type='button'
                                         onClick={() => handleCopy(punishment.targetIp!, 'targetIp')}

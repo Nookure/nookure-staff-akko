@@ -397,7 +397,7 @@ export const PlayerInspectDialog = ({
                                                 : t('common.copyUsername')}
                                         </span>
                                     </button>
-                                    {player.ipAddress && (
+                                    {hasPermission('nookure.staff.iplookup') && player.ipAddress && (
                                         <button
                                             type='button'
                                             onClick={() => handleCopy(player.ipAddress!, 'ip')}

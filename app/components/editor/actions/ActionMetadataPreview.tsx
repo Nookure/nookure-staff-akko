@@ -1,6 +1,9 @@
 import { cn } from '@/lib/utils';
 import { ActionType, type ActionEntry } from '@/protocol/action';
+import { useUserStore } from '@/store/user-store';
 import { ArrowRight, Eye, EyeOff, Globe, MessageSquare, Terminal } from 'lucide-react';
+
+const IP_METADATA_KEYS = new Set(['ip', 'ipaddress', 'ip_address', 'targetip', 'target_ip']);
 
 export function getActionMetadataMap(action: ActionEntry): Record<string, string> {
     if (action.metadata && Object.keys(action.metadata).length > 0) {
@@ -36,7 +39,11 @@ export const ActionMetadataPreview = ({
     className?: string;
     maxFallbackEntries?: number;
 }) => {
-    const meta = getActionMetadataMap(action);
+    const canSeeIps = useUserStore((state) => state.hasPermission('nookure.staff.iplookup'));
+    const rawMeta = getActionMetadataMap(action);
+    const meta = canSeeIps
+        ? rawMeta
+        : Object.fromEntries(Object.entries(rawMeta).filter(([k]) => !IP_METADATA_KEYS.has(k.toLowerCase())));
     const typeId = (action.actionTypeId || '').toUpperCase();
 
     // 1. Player Chat

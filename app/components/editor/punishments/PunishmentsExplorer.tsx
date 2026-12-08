@@ -702,19 +702,21 @@ export const PunishmentsExplorer = () => {
                                 />
                             </div>
 
-                            <div className='flex flex-col gap-1.5'>
-                                <Label htmlFor='pun-ip' className='text-xs'>
-                                    {t('punishments.ipFilter')}
-                                </Label>
-                                <Input
-                                    id='pun-ip'
-                                    value={draftFilters.targetIp}
-                                    onChange={(e) =>
-                                        setDraftFilters((prev) => ({ ...prev, targetIp: e.target.value }))
-                                    }
-                                    placeholder='192.168.1.1'
-                                />
-                            </div>
+                            {hasPermission('nookure.staff.iplookup') && (
+                                <div className='flex flex-col gap-1.5'>
+                                    <Label htmlFor='pun-ip' className='text-xs'>
+                                        {t('punishments.ipFilter')}
+                                    </Label>
+                                    <Input
+                                        id='pun-ip'
+                                        value={draftFilters.targetIp}
+                                        onChange={(e) =>
+                                            setDraftFilters((prev) => ({ ...prev, targetIp: e.target.value }))
+                                        }
+                                        placeholder='192.168.1.1'
+                                    />
+                                </div>
+                            )}
 
                             <div className='flex flex-col gap-1.5'>
                                 <Label htmlFor='pun-server' className='text-xs'>

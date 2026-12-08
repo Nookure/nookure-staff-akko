@@ -181,8 +181,49 @@ export const formatTimeRemaining = (
 
 export const isVideoUrl = (url?: string | null): boolean => {
     if (!url) return false;
-    return /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url);
+    return /\.(mp4|webm|ogg|ogv|mov|m4v|mkv|avi)([?#].*)?$/i.test(url);
 };
+
+export const isImageUrl = (url?: string | null): boolean => {
+    if (!url) return false;
+    return /\.(png|jpe?g|gif|webp|avif|bmp|svg)([?#].*)?$/i.test(url);
+};
+
+const EXTENSION_MIME_MAP: Record<string, string> = {
+    mp4: 'video/mp4',
+    webm: 'video/webm',
+    ogg: 'video/ogg',
+    ogv: 'video/ogg',
+    mov: 'video/quicktime',
+    m4v: 'video/x-m4v',
+    mkv: 'video/x-matroska',
+    avi: 'video/x-msvideo',
+    png: 'image/png',
+    jpg: 'image/jpeg',
+    jpeg: 'image/jpeg',
+    gif: 'image/gif',
+    webp: 'image/webp',
+    avif: 'image/avif',
+    pdf: 'application/pdf',
+};
+
+export const resolveMediaMimeType = (file: File): string => {
+    const rawType = file.type?.split(';')[0]?.trim().toLowerCase();
+    if (rawType && rawType !== 'application/octet-stream') {
+        return rawType;
+    }
+    const ext = file.name.split('.').pop()?.toLowerCase();
+    if (ext && EXTENSION_MIME_MAP[ext]) {
+        return EXTENSION_MIME_MAP[ext];
+    }
+    return 'application/octet-stream';
+};
+
+export const isVideoFile = (file: File): boolean =>
+    resolveMediaMimeType(file).startsWith('video/') || isVideoUrl(file.name);
+
+export const isImageFile = (file: File): boolean =>
+    resolveMediaMimeType(file).startsWith('image/') || isImageUrl(file.name);
 
 /**
  * Uploads a file directly to S3/R2 using the presigned PUT URL with progress updates (0-100).
@@ -190,12 +231,13 @@ export const isVideoUrl = (url?: string | null): boolean => {
 export const uploadFileDirectlyToS3 = (
     uploadUrl: string,
     file: File,
-    onProgress?: (percentage: number) => void
+    onProgress?: (percentage: number) => void,
+    contentType?: string
 ): Promise<void> => {
     return new Promise((resolve, reject) => {
         const xhr = new XMLHttpRequest();
         xhr.open('PUT', uploadUrl, true);
-        xhr.setRequestHeader('Content-Type', file.type || 'application/octet-stream');
+        xhr.setRequestHeader('Content-Type', contentType || resolveMediaMimeType(file));
 
         if (xhr.upload && onProgress) {
             xhr.upload.onprogress = (event) => {

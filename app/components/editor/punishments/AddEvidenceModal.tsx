@@ -17,7 +17,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { toast } from '@/components/ui/toast';
 import { useDaiana } from '@/hooks/daiana';
 import { useTranslation } from '@/i18n/i18n';
-import { uploadFileDirectlyToS3 } from '@/lib/punishment';
+import { isImageFile, isVideoFile, resolveMediaMimeType, uploadFileDirectlyToS3 } from '@/lib/punishment';
 import {
     EvidenceConfirmUploadRequest,
     EvidenceConfirmUploadResponse,
@@ -63,7 +63,7 @@ export const AddEvidenceModal = ({ punishment, open, onOpenChange, onAdded }: Ad
             setPreviewUrl(null);
             return;
         }
-        if (selectedFile.type.startsWith('image/') || selectedFile.type.startsWith('video/')) {
+        if (isImageFile(selectedFile) || isVideoFile(selectedFile)) {
             const url = URL.createObjectURL(selectedFile);
             setPreviewUrl(url);
             return () => URL.revokeObjectURL(url);
@@ -103,10 +103,12 @@ export const AddEvidenceModal = ({ punishment, open, onOpenChange, onAdded }: Ad
         setErrorMessage(null);
 
         try {
+            const contentType = resolveMediaMimeType(selectedFile);
+
             // 1. Request presigned S3 upload URL
             const presignedReq = EvidencePresignedUploadRequest.create({
                 punishmentId: punishment.id,
-                contentType: selectedFile.type || 'application/octet-stream',
+                contentType,
                 contentLength: selectedFile.size,
             });
             const presignedRes = await serverApi.sendRequest(
@@ -120,7 +122,7 @@ export const AddEvidenceModal = ({ punishment, open, onOpenChange, onAdded }: Ad
             }
 
             // 2. Upload binary directly to S3/R2
-            await uploadFileDirectlyToS3(presignedRes.uploadUrl, selectedFile, setUploadProgress);
+            await uploadFileDirectlyToS3(presignedRes.uploadUrl, selectedFile, setUploadProgress, contentType);
 
             // 3. Confirm upload with backend
             const confirmReq = EvidenceConfirmUploadRequest.create({
@@ -274,18 +276,21 @@ export const AddEvidenceModal = ({ punishment, open, onOpenChange, onAdded }: Ad
                                 >
                                     {selectedFile ? (
                                         <div className='w-full space-y-2'>
-                                            {previewUrl && selectedFile.type.startsWith('image/') && (
+                                            {previewUrl && isImageFile(selectedFile) && (
                                                 <img
                                                     src={previewUrl}
                                                     alt={selectedFile.name}
                                                     className='mx-auto max-h-44 rounded-lg border object-contain'
                                                 />
                                             )}
-                                            {previewUrl && selectedFile.type.startsWith('video/') && (
+                                            {previewUrl && isVideoFile(selectedFile) && (
                                                 <video
                                                     src={previewUrl}
                                                     controls
-                                                    className='mx-auto max-h-44 rounded-lg border'
+                                                    playsInline
+                                                    preload='metadata'
+                                                    onClick={(e) => e.stopPropagation()}
+                                                    className='mx-auto max-h-48 w-full rounded-lg border bg-black object-contain'
                                                 />
                                             )}
                                             <div className='flex items-center justify-center gap-2'>

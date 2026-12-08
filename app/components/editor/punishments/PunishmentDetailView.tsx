@@ -44,6 +44,7 @@ import {
     Clock,
     ExternalLink,
     FileText,
+    Film,
     Image as ImageIcon,
     Maximize2,
     Plus,
@@ -55,6 +56,73 @@ import {
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
+
+interface EvidenceMediaPreviewProps {
+    url: string;
+    s3Key?: string;
+    alt: string;
+    openLabel: string;
+    onZoom: (media: { url: string; isVideo: boolean }) => void;
+}
+
+const EvidenceMediaPreview = ({ url, s3Key, alt, openLabel, onZoom }: EvidenceMediaPreviewProps) => {
+    const initialIsVideo = isVideoUrl(url) || isVideoUrl(s3Key);
+    const [mode, setMode] = useState<'image' | 'video' | 'fallback'>(initialIsVideo ? 'video' : 'image');
+
+    useEffect(() => {
+        setMode(isVideoUrl(url) || isVideoUrl(s3Key) ? 'video' : 'image');
+    }, [url, s3Key]);
+
+    if (mode === 'video') {
+        return (
+            <div className='overflow-hidden rounded-lg border border-border/70 bg-black'>
+                <video
+                    src={url}
+                    controls
+                    playsInline
+                    preload='metadata'
+                    onError={() => setMode('fallback')}
+                    className='max-h-80 w-full bg-black object-contain'
+                />
+            </div>
+        );
+    }
+
+    if (mode === 'fallback') {
+        return (
+            <div className='flex items-center justify-between gap-2 rounded-lg border border-border/70 bg-muted/20 px-3 py-2.5 text-xs text-muted-foreground'>
+                <span className='truncate'>{alt}</span>
+                <a
+                    href={url}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    className='inline-flex shrink-0 items-center gap-1 font-medium text-primary hover:underline'
+                >
+                    <ExternalLink className='size-3.5' />
+                    {openLabel}
+                </a>
+            </div>
+        );
+    }
+
+    return (
+        <div className='overflow-hidden rounded-lg border border-border/70 bg-muted/20'>
+            <button
+                type='button'
+                onClick={() => onZoom({ url, isVideo: false })}
+                className='block w-full cursor-zoom-in'
+            >
+                <img
+                    src={url}
+                    alt={alt}
+                    onError={() => setMode('video')}
+                    className='max-h-64 w-full object-contain transition-transform hover:scale-[1.01]'
+                    loading='lazy'
+                />
+            </button>
+        </div>
+    );
+};
 
 interface PunishmentDetailViewProps {
     punishment: PunishmentEntry;
@@ -408,7 +476,7 @@ export const PunishmentDetailView = ({
                         const hasMediaUrl =
                             Boolean(ev.evidenceUrl) &&
                             (ev.type === EvidenceType.IMAGE_URL || ev.type === EvidenceType.S3_OBJECT);
-                        const video = isVideoUrl(ev.evidenceUrl);
+                        const video = isVideoUrl(ev.evidenceUrl) || isVideoUrl(ev.s3Key);
 
                         return (
                             <Card key={ev.id} className='gap-2.5 overflow-hidden py-3'>
@@ -416,7 +484,11 @@ export const PunishmentDetailView = ({
                                     <div className='flex items-center justify-between gap-2'>
                                         <div className='flex items-center gap-2'>
                                             {hasMediaUrl ? (
-                                                <ImageIcon className='size-3.5 text-primary' />
+                                                video ? (
+                                                    <Film className='size-3.5 text-primary' />
+                                                ) : (
+                                                    <ImageIcon className='size-3.5 text-primary' />
+                                                )
                                             ) : (
                                                 <FileText className='size-3.5 text-muted-foreground' />
                                             )}
@@ -459,30 +531,13 @@ export const PunishmentDetailView = ({
                                     </div>
 
                                     {hasMediaUrl && ev.evidenceUrl && (
-                                        <div className='overflow-hidden rounded-lg border border-border/70 bg-muted/20'>
-                                            {video ? (
-                                                <video
-                                                    src={ev.evidenceUrl}
-                                                    controls
-                                                    className='max-h-64 w-full bg-black object-contain'
-                                                />
-                                            ) : (
-                                                <button
-                                                    type='button'
-                                                    onClick={() =>
-                                                        setZoomedMedia({ url: ev.evidenceUrl, isVideo: false })
-                                                    }
-                                                    className='block w-full cursor-zoom-in'
-                                                >
-                                                    <img
-                                                        src={ev.evidenceUrl}
-                                                        alt={ev.note || `Evidence #${ev.id}`}
-                                                        className='max-h-64 w-full object-contain transition-transform hover:scale-[1.01]'
-                                                        loading='lazy'
-                                                    />
-                                                </button>
-                                            )}
-                                        </div>
+                                        <EvidenceMediaPreview
+                                            url={ev.evidenceUrl}
+                                            s3Key={ev.s3Key}
+                                            alt={ev.note || `Evidence #${ev.id}`}
+                                            openLabel={t('punishments.evidence.imageUrl')}
+                                            onZoom={setZoomedMedia}
+                                        />
                                     )}
 
                                     {ev.note && (
@@ -634,13 +689,22 @@ export const PunishmentDetailView = ({
             <Dialog open={Boolean(zoomedMedia)} onOpenChange={(open) => !open && setZoomedMedia(null)}>
                 <DialogContent className='max-w-5xl bg-black/95 p-2 sm:max-w-5xl'>
                     <DialogTitle className='sr-only'>{t('punishments.evidence.imageUrl')}</DialogTitle>
-                    {zoomedMedia && (
-                        <img
-                            src={zoomedMedia.url}
-                            alt='Evidence preview'
-                            className='max-h-[85vh] w-full rounded-lg object-contain'
-                        />
-                    )}
+                    {zoomedMedia &&
+                        (zoomedMedia.isVideo ? (
+                            <video
+                                src={zoomedMedia.url}
+                                controls
+                                autoPlay
+                                playsInline
+                                className='max-h-[85vh] w-full rounded-lg bg-black object-contain'
+                            />
+                        ) : (
+                            <img
+                                src={zoomedMedia.url}
+                                alt='Evidence preview'
+                                className='max-h-[85vh] w-full rounded-lg object-contain'
+                            />
+                        ))}
                 </DialogContent>
             </Dialog>
 

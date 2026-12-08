@@ -1,11 +1,9 @@
-import { AuthRequest } from '@/components/editor/auth/AuthRequest';
+import { ActionsExplorer } from '@/components/editor/actions/ActionsExplorer';
 
 const Actions = () => {
     return (
-        <div className='flex flex-1 flex-col'>
-            <div>
-                <h1>Template</h1>
-            </div>
+        <div className='flex flex-1 flex-col gap-4 p-4 lg:p-6'>
+            <ActionsExplorer />
         </div>
     );
 };

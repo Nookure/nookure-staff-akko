@@ -63,14 +63,38 @@ export const ActionDetailDialog = ({
         }
     };
 
-    const metadataEntries = Object.entries(selectedAction.metadata || {});
+    const metadataRecord: Record<string, string> = (() => {
+        if (selectedAction.metadata && Object.keys(selectedAction.metadata).length > 0) {
+            return selectedAction.metadata;
+        }
+        if (selectedAction.metadataJson) {
+            try {
+                const parsed = JSON.parse(selectedAction.metadataJson);
+                if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+                    return Object.fromEntries(
+                        Object.entries(parsed).map(([k, v]) => [k, v == null ? '' : String(v)])
+                    );
+                }
+            } catch {
+                // Ignore malformed metadataJson
+            }
+        }
+        return {};
+    })();
+
+    const metadataEntries = Object.entries(metadataRecord);
     const jsonMetadataString =
         selectedAction.metadataJson ||
-        (metadataEntries.length > 0 ? JSON.stringify(selectedAction.metadata, null, 2) : null);
+        (metadataEntries.length > 0 ? JSON.stringify(metadataRecord, null, 2) : null);
 
     return (
-        <Dialog open={selectedAction !== null}>
-            <DialogContent className='max-h-[90vh] max-w-2xl overflow-y-auto'>
+        <Dialog
+            open={Boolean(selectedAction)}
+            onOpenChange={(open) => {
+                if (!open) onClose();
+            }}
+        >
+            <DialogContent className='max-h-[90vh] max-w-2xl overflow-y-auto sm:max-w-2xl'>
                 <DialogHeader className='border-b pb-2'>
                     <div className='flex items-center justify-between gap-3'>
                         <div className='flex items-center gap-2'>

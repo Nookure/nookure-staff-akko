@@ -1,7 +1,9 @@
 import { Badge } from '@/components/ui/badge';
+import { cn } from '@/lib/utils';
 import type { ActionEntry } from '@/protocol/action';
 import { useActionStore } from '@/store/action-store';
 import * as TablerIcons from '@tabler/icons-react';
+import type { CSSProperties } from 'react';
 
 const formatTablerIconName = (name?: string) => {
     if (!name) return '';
@@ -15,31 +17,57 @@ const formatTablerIconName = (name?: string) => {
     return `Icon${pascalCase}`;
 };
 
-export const ActionBadge = ({ action }: { action: ActionEntry }) => {
+const normalizeBadgeColor = (color?: string): string | null => {
+    const trimmed = color?.trim();
+    if (!trimmed) return null;
+
+    const candidate = /^[0-9a-f]{3,4}$|^[0-9a-f]{6}$|^[0-9a-f]{8}$/i.test(trimmed)
+        ? `#${trimmed}`
+        : trimmed;
+
+    if (typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && !CSS.supports('color', candidate)) {
+        return null;
+    }
+
+    return candidate;
+};
+
+export const ActionBadge = ({ action, className }: { action: ActionEntry; className?: string }) => {
     const actionRegistry = useActionStore((state) => state.actionRegistry);
     if (action.actionTypeId == null) {
-        return <span className='text-sm text-gray-500'>Unknown Action</span>;
+        return (
+            <Badge variant='secondary' className={cn('text-muted-foreground', className)}>
+                Unknown Action
+            </Badge>
+        );
     }
 
     const actionDefinition = actionRegistry.get(action.actionTypeId);
 
     if (actionDefinition == null) {
-        return <span className='text-sm text-gray-500'>{action.actionTypeId}</span>;
+        return (
+            <Badge variant='secondary' className={cn('font-mono text-muted-foreground', className)}>
+                {action.actionTypeId}
+            </Badge>
+        );
     }
+
     const key = formatTablerIconName(actionDefinition.icon) as keyof typeof TablerIcons;
-    const IconComponent = TablerIcons[key] as React.ElementType;
+    const IconComponent = key ? (TablerIcons[key] as React.ElementType | undefined) : undefined;
+    const resolvedColor = normalizeBadgeColor(actionDefinition.color);
 
     return (
         <Badge
-            style={{
-                backgroundColor: `color-mix(in srgb, ${actionDefinition.color} 10%, transparent)`,
-                color: actionDefinition.color,
-                textShadow: `0 0 2px ${actionDefinition.color}`,
-            }}
-            className='flex items-center gap-1 text-black dark:text-white'
+            variant={resolvedColor ? 'outline' : 'secondary'}
+            style={resolvedColor ? ({ '--badge-color': resolvedColor } as CSSProperties) : undefined}
+            className={cn(
+                'inline-flex items-center gap-1.5 font-medium whitespace-nowrap',
+                resolvedColor && 'action-badge-tinted',
+                className
+            )}
         >
-            <IconComponent className='mr-2 h-4 w-4' />
-            {actionDefinition.displayName}
+            {IconComponent && <IconComponent className='size-3.5 shrink-0' />}
+            <span>{actionDefinition.displayName}</span>
         </Badge>
     );
 };

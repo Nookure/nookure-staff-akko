@@ -142,3 +142,15 @@
     @apply font-sans;
     }
 }
+
+.action-badge-tinted {
+    background-color: color-mix(in srgb, var(--badge-color) 13%, transparent);
+    border-color: color-mix(in srgb, var(--badge-color) 32%, transparent);
+    color: color-mix(in srgb, var(--badge-color) 52%, #09090b);
+}
+
+.dark .action-badge-tinted {
+    background-color: color-mix(in srgb, var(--badge-color) 18%, transparent);
+    border-color: color-mix(in srgb, var(--badge-color) 40%, transparent);
+    color: color-mix(in srgb, var(--badge-color) 48%, #fafafa);
+}

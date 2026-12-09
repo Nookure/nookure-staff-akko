@@ -160,9 +160,17 @@ export const ActionMetadataPreview = ({
         }
     }
 
-    // 6. Punishment / Audit actions with reason or pardon_reason
-    if (meta.reason || meta.pardon_reason || meta.note) {
-        const text = meta.reason || meta.pardon_reason || meta.note;
+    // 6. Punishment / Escalation / Audit actions with reason, pardon_reason, note or review_note
+    if (
+        meta.reason ||
+        meta.pardon_reason ||
+        meta.note ||
+        meta.review_note ||
+        action.actionType === ActionType.STAFF_ESCALATION_APPROVE ||
+        action.actionType === ActionType.STAFF_ESCALATION_REJECT
+    ) {
+        const text = meta.review_note || meta.reason || meta.pardon_reason || meta.note || meta.sanction_type || '';
+        const refId = meta.punishment_id || meta.escalation_id || meta.escalationId;
         return (
             <div
                 className={cn(
@@ -170,12 +178,12 @@ export const ActionMetadataPreview = ({
                     className
                 )}
             >
-                {meta.punishment_id && (
+                {refId && (
                     <span className='rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground'>
-                        #{meta.punishment_id}
+                        #{refId}
                     </span>
                 )}
-                <span className='min-w-0 flex-1 break-words'>{text}</span>
+                {text && <span className='min-w-0 flex-1 break-words'>{text}</span>}
                 {meta.category && (
                     <span className='rounded bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground'>
                         {meta.category}

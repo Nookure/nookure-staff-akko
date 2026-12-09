@@ -2,6 +2,7 @@ import { AuthRequest } from '@/components/editor/auth/AuthRequest';
 import { GlobalListeners } from '@/components/editor/GlobalListeners';
 import { PlayerDetailModal } from '@/components/editor/players/PlayerDetailModal';
 import { CreatePunishmentModal } from '@/components/editor/punishments/CreatePunishmentModal';
+import { EscalationReviewModal } from '@/components/editor/punishments/EscalationReviewModal';
 import { CommandPalette } from '@/components/navigation/CommandPalette';
 import { EditorSidebar } from '@/components/navigation/EditorSidebar';
 import EditorHeader from '@/components/navigation/Header';
@@ -64,6 +65,8 @@ const Layout = () => {
                 initialTarget={createPunishmentTarget}
                 initialAttachedActionIds={createPunishmentActionIds}
             />
+
+            <EscalationReviewModal />
 
             <Toaster />
         </DaianaClientProvider>

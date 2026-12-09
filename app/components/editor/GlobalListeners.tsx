@@ -3,6 +3,7 @@ import { ActionRegistryListener } from '@/listeners/action/ActionRegistryListene
 import { DisconnectListener } from '@/listeners/auth/DisconnectListener';
 import { PermissionsUpdateListener } from '@/listeners/auth/PermissionsUpdateListener';
 import { PlayerNoteNotificationListener } from '@/listeners/player/PlayerNoteNotificationListener';
+import { EscalationNotificationListener } from '@/listeners/punishment/EscalationNotificationListener';
 import { PunishmentNotificationListener } from '@/listeners/punishment/PunishmentNotificationListener';
 import { PunishmentTemplatesSyncListener } from '@/listeners/punishment/PunishmentTemplatesSyncListener';
 import { ServerBrandingListener } from '@/listeners/server/ServerBrandingListener';
@@ -21,6 +22,7 @@ export const GlobalListeners = () => {
             <ActionNotificationListener />
             <PunishmentNotificationListener />
             <PunishmentTemplatesSyncListener />
+            <EscalationNotificationListener />
             <PlayerNoteNotificationListener />
         </>
     );

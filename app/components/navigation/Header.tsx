@@ -1,6 +1,7 @@
 import { useLocation } from 'react-router';
 import { Separator } from '@/components/ui/separator';
 import { SidebarTrigger } from '@/components/ui/sidebar';
+import { EscalationNotificationsPopover } from '@/components/navigation/EscalationNotificationsPopover';
 import { LanguageSelector } from '@/components/navigation/LanguageSelector';
 import { ThemeSelector } from '@/components/navigation/ThemeSelector';
 import { useTranslation } from '@/i18n/i18n';
@@ -44,6 +45,7 @@ export const EditorHeader = ({ onOpenCommandPalette }: { onOpenCommandPalette?: 
                             <span>Ctrl+K</span>
                         </Button>
                     )}
+                    <EscalationNotificationsPopover />
                     <ThemeSelector />
                     <LanguageSelector />
                     <Separator orientation='vertical' className='mx-1 data-[orientation=vertical]:h-4' />

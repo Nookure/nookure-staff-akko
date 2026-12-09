@@ -13,7 +13,7 @@ import PlayerAvatar from '@/components/user/PlayerAvatar';
 import { useTranslation } from '@/i18n/i18n';
 import { useGlobalModalsStore } from '@/store/player-inspect-store';
 import { useServerStore } from '@/store/server-store';
-import { Activity, Gavel, LayoutDashboard, Plus, Shield } from 'lucide-react';
+import { Activity, Gavel, LayoutDashboard, Plus, Shield, Users } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 
@@ -52,6 +52,7 @@ export const CommandPalette = ({ open: controlledOpen, onOpenChange }: CommandPa
     }, [isOpen]);
 
     const dashboardUrl = roomId ? `/editor/${roomId}` : '/editor';
+    const playersUrl = roomId ? `/editor/${roomId}/players` : '/editor/players';
     const actionsUrl = roomId ? `/editor/${roomId}/actions` : '/editor/actions';
     const punishmentsUrl = roomId ? `/editor/${roomId}/punishments` : '/editor/punishments';
 
@@ -95,6 +96,13 @@ export const CommandPalette = ({ open: controlledOpen, onOpenChange }: CommandPa
                         >
                             <LayoutDashboard />
                             <span>{t('sidebar.dashboard')}</span>
+                        </CommandItem>
+                        <CommandItem
+                            value={`players jugadores users ${t('sidebar.players')}`}
+                            onSelect={() => handleGo(playersUrl)}
+                        >
+                            <Users />
+                            <span>{t('sidebar.players')}</span>
                         </CommandItem>
                         <CommandItem
                             value={`actions logs ${t('sidebar.actions')}`}

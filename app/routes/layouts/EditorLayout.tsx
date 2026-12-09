@@ -1,6 +1,6 @@
 import { AuthRequest } from '@/components/editor/auth/AuthRequest';
-import { PlayerInspectDialog } from '@/components/editor/dashboard/PlayerInspectDialog';
 import { GlobalListeners } from '@/components/editor/GlobalListeners';
+import { PlayerDetailModal } from '@/components/editor/players/PlayerDetailModal';
 import { CreatePunishmentModal } from '@/components/editor/punishments/CreatePunishmentModal';
 import { CommandPalette } from '@/components/navigation/CommandPalette';
 import { EditorSidebar } from '@/components/navigation/EditorSidebar';
@@ -16,8 +16,8 @@ const Layout = () => {
     const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
 
     const inspected = useGlobalModalsStore((state) => state.inspected);
+    const inspectPlayer = useGlobalModalsStore((state) => state.inspectPlayer);
     const closePlayerInspect = useGlobalModalsStore((state) => state.closePlayerInspect);
-    const openCreatePunishment = useGlobalModalsStore((state) => state.openCreatePunishment);
     const createPunishmentOpen = useGlobalModalsStore((state) => state.createPunishmentOpen);
     const createPunishmentTarget = useGlobalModalsStore((state) => state.createPunishmentTarget);
     const createPunishmentActionIds = useGlobalModalsStore((state) => state.createPunishmentActionIds);
@@ -48,11 +48,14 @@ const Layout = () => {
 
             <CommandPalette open={commandPaletteOpen} onOpenChange={setCommandPaletteOpen} />
 
-            <PlayerInspectDialog
-                player={inspected?.player ?? null}
-                isOnline={inspected?.isOnline ?? true}
-                onClose={closePlayerInspect}
-                onSanctionPlayer={(username) => openCreatePunishment({ target: username })}
+            <PlayerDetailModal
+                playerUuid={inspected?.player.uuid ?? null}
+                playerName={inspected?.player.username ?? null}
+                open={Boolean(inspected)}
+                onOpenChange={(open) => {
+                    if (!open) closePlayerInspect();
+                }}
+                onSelectPlayer={(next) => inspectPlayer({ uuid: next.uuid, username: next.username })}
             />
 
             <CreatePunishmentModal

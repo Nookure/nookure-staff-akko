@@ -5,6 +5,8 @@ export default [
     layout('routes/layouts/EditorLayout.tsx', [
         route('editor/:roomId', 'routes/editor/dashboard.tsx'),
         route('editor/:roomId/actions', 'routes/editor/actions.tsx'),
+        route('editor/:roomId/players', 'routes/editor/players.tsx'),
+        route('editor/:roomId/players/:playerId', 'routes/editor/player-detail.tsx'),
         route('editor/:roomId/punishments', 'routes/editor/punishments.tsx'),
         route('editor/:roomId/punishments/:punishmentId', 'routes/editor/punishment-detail.tsx'),
     ]),

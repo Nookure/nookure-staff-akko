@@ -15,12 +15,15 @@ export const EditorHeader = ({ onOpenCommandPalette }: { onOpenCommandPalette?: 
     const { t } = useTranslation();
 
     const isActionsPage = location.pathname.endsWith('/actions');
+    const isPlayersPage = location.pathname.includes('/players');
     const isPunishmentsPage = location.pathname.includes('/punishments');
     const pageTitle = isActionsPage
         ? t('header.actions')
-        : isPunishmentsPage
-          ? t('header.punishments')
-          : t('header.dashboard');
+        : isPlayersPage
+          ? t('header.players')
+          : isPunishmentsPage
+            ? t('header.punishments')
+            : t('header.dashboard');
 
     return (
         <header className='flex h-(--header-height) shrink-0 items-center gap-2 border-b transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-(--header-height)'>

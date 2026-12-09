@@ -7,6 +7,21 @@ import {
     InventoryRollbackResponse,
 } from '@/protocol/inventory';
 import {
+    CreatePlayerNoteRequest,
+    CreatePlayerNoteResponse,
+    DeletePlayerNoteRequest,
+    DeletePlayerNoteResponse,
+    PlayerNoteNotification,
+    PlayerNotesQueryRequest,
+    PlayerNotesQueryResponse,
+    PlayerProfileRequest,
+    PlayerProfileResponse,
+    PlayerQueryRequest,
+    PlayerQueryResponse,
+    UpdatePlayerNoteRequest,
+    UpdatePlayerNoteResponse,
+} from '@/protocol/player';
+import {
     CreatePunishmentRequest,
     CreatePunishmentResponse,
     EvidenceConfirmUploadRequest,
@@ -40,6 +55,8 @@ import {
 } from '@/protocol/statistics';
 
 const Permissions = {
+    STAFF_PERMISSION: 'nookure.staff',
+    PLAYER_LIST_PERMISSION: 'nookure.staff.player-list',
     ACTION_VIEW_PERMISSION: 'nookure.staff.actions.view',
     STAFF_ROLLBACK_VIEW: 'nookure.staff.rollback.view',
     STAFF_ROLLBACK: 'nookure.staff.rollback',
@@ -48,6 +65,14 @@ const Permissions = {
     PUNISHMENT_EVIDENCE: 'nookure.staff.evidence',
     PUNISHMENT_EVIDENCE_ADMIN: 'nookure.staff.evidence.admin',
     PUNISHMENT_EVIDENCE_REMOVE_OTHERS: 'nookure.staff.evidence.remove.others',
+    STAFF_NOTES: 'nookure.staff.notes',
+    STAFF_NOTES_ADMIN: 'nookure.staff.notes.admin',
+    STAFF_NOTES_LIST: 'nookure.staff.notes.list',
+    STAFF_NOTES_ADD: 'nookure.staff.notes.add',
+    STAFF_NOTES_EDIT: 'nookure.staff.notes.edit',
+    STAFF_NOTES_EDIT_OTHERS: 'nookure.staff.notes.edit.others',
+    STAFF_NOTES_REMOVE: 'nookure.staff.notes.remove',
+    STAFF_NOTES_REMOVE_OTHERS: 'nookure.staff.notes.remove.others',
 };
 
 export enum PacketDirection {
@@ -202,6 +227,54 @@ export const AkkoPacketRegistry = {
         true,
         []
     ),
+    PLAYER_QUERY_REQUEST: new AkkoPacketRegistryEntry(
+        'PLAYER_QUERY_REQUEST',
+        0x1f,
+        PlayerQueryRequest,
+        PacketDirection.SERVERBOUND,
+        true,
+        [Permissions.PLAYER_LIST_PERMISSION, Permissions.STAFF_PERMISSION]
+    ),
+    PLAYER_PROFILE_REQUEST: new AkkoPacketRegistryEntry(
+        'PLAYER_PROFILE_REQUEST',
+        0x20,
+        PlayerProfileRequest,
+        PacketDirection.SERVERBOUND,
+        true,
+        [Permissions.PLAYER_LIST_PERMISSION, Permissions.STAFF_PERMISSION]
+    ),
+    PLAYER_NOTES_QUERY_REQUEST: new AkkoPacketRegistryEntry(
+        'PLAYER_NOTES_QUERY_REQUEST',
+        0x21,
+        PlayerNotesQueryRequest,
+        PacketDirection.SERVERBOUND,
+        true,
+        [Permissions.STAFF_NOTES_LIST, Permissions.STAFF_NOTES, Permissions.STAFF_NOTES_ADMIN]
+    ),
+    CREATE_PLAYER_NOTE_REQUEST: new AkkoPacketRegistryEntry(
+        'CREATE_PLAYER_NOTE_REQUEST',
+        0x22,
+        CreatePlayerNoteRequest,
+        PacketDirection.SERVERBOUND,
+        true,
+        [Permissions.STAFF_NOTES_ADD, Permissions.STAFF_NOTES_ADMIN]
+    ),
+    UPDATE_PLAYER_NOTE_REQUEST: new AkkoPacketRegistryEntry(
+        'UPDATE_PLAYER_NOTE_REQUEST',
+        0x23,
+        UpdatePlayerNoteRequest,
+        PacketDirection.SERVERBOUND,
+        true,
+        [Permissions.STAFF_NOTES_EDIT, Permissions.STAFF_NOTES_EDIT_OTHERS, Permissions.STAFF_NOTES_ADMIN]
+    ),
+    DELETE_PLAYER_NOTE_REQUEST: new AkkoPacketRegistryEntry(
+        'DELETE_PLAYER_NOTE_REQUEST',
+        0x24,
+        DeletePlayerNoteRequest,
+        PacketDirection.SERVERBOUND,
+        true,
+        [Permissions.STAFF_NOTES_REMOVE, Permissions.STAFF_NOTES_REMOVE_OTHERS, Permissions.STAFF_NOTES_ADMIN]
+    ),
     AUTH_KEY_RESPONSE: new AkkoPacketRegistryEntry(
         'AUTH_KEY_RESPONSE',
         0x02,
@@ -350,6 +423,55 @@ export const AkkoPacketRegistry = {
         'SYNC_PUNISHMENT_TEMPLATES',
         0x1e,
         SyncPunishmentTemplates,
+        PacketDirection.CLIENTBOUND,
+        false
+    ),
+    PLAYER_QUERY_RESPONSE: new AkkoPacketRegistryEntry(
+        'PLAYER_QUERY_RESPONSE',
+        0x1f,
+        PlayerQueryResponse,
+        PacketDirection.CLIENTBOUND,
+        true
+    ),
+    PLAYER_PROFILE_RESPONSE: new AkkoPacketRegistryEntry(
+        'PLAYER_PROFILE_RESPONSE',
+        0x20,
+        PlayerProfileResponse,
+        PacketDirection.CLIENTBOUND,
+        true
+    ),
+    PLAYER_NOTES_QUERY_RESPONSE: new AkkoPacketRegistryEntry(
+        'PLAYER_NOTES_QUERY_RESPONSE',
+        0x21,
+        PlayerNotesQueryResponse,
+        PacketDirection.CLIENTBOUND,
+        true
+    ),
+    CREATE_PLAYER_NOTE_RESPONSE: new AkkoPacketRegistryEntry(
+        'CREATE_PLAYER_NOTE_RESPONSE',
+        0x22,
+        CreatePlayerNoteResponse,
+        PacketDirection.CLIENTBOUND,
+        true
+    ),
+    UPDATE_PLAYER_NOTE_RESPONSE: new AkkoPacketRegistryEntry(
+        'UPDATE_PLAYER_NOTE_RESPONSE',
+        0x23,
+        UpdatePlayerNoteResponse,
+        PacketDirection.CLIENTBOUND,
+        true
+    ),
+    DELETE_PLAYER_NOTE_RESPONSE: new AkkoPacketRegistryEntry(
+        'DELETE_PLAYER_NOTE_RESPONSE',
+        0x24,
+        DeletePlayerNoteResponse,
+        PacketDirection.CLIENTBOUND,
+        true
+    ),
+    PLAYER_NOTE_NOTIFICATION: new AkkoPacketRegistryEntry(
+        'PLAYER_NOTE_NOTIFICATION',
+        0x25,
+        PlayerNoteNotification,
         PacketDirection.CLIENTBOUND,
         false
     ),

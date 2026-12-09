@@ -1,5 +1,5 @@
 import { Link, useLocation, useParams } from 'react-router';
-import { IconDashboard, IconGavel, IconHelp, IconHistory, IconSettings } from '@tabler/icons-react';
+import { IconDashboard, IconGavel, IconHelp, IconHistory, IconSettings, IconUsers } from '@tabler/icons-react';
 
 import {
     Sidebar,
@@ -29,9 +29,11 @@ export const EditorSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>
     const [settingsOpen, setSettingsOpen] = useState(false);
 
     const dashboardUrl = roomId ? `/editor/${roomId}` : '/editor';
+    const playersUrl = roomId ? `/editor/${roomId}/players` : '/editor/players';
     const actionsUrl = roomId ? `/editor/${roomId}/actions` : '/editor/actions';
     const punishmentsUrl = roomId ? `/editor/${roomId}/punishments` : '/editor/punishments';
     const isDashboardActive = location.pathname === dashboardUrl;
+    const isPlayersActive = location.pathname.startsWith(playersUrl);
     const isActionsActive = location.pathname === actionsUrl;
     const isPunishmentsActive = location.pathname.startsWith(punishmentsUrl);
 
@@ -55,6 +57,12 @@ export const EditorSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>
             url: dashboardUrl,
             icon: IconDashboard,
             isActive: isDashboardActive,
+        },
+        {
+            title: t('sidebar.players'),
+            url: playersUrl,
+            icon: IconUsers,
+            isActive: isPlayersActive,
         },
         {
             title: t('sidebar.actions'),

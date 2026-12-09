@@ -430,7 +430,9 @@ export const AddEvidenceModal = ({ punishment, open, onOpenChange, onAdded }: Ad
                                 className='gap-1.5'
                             >
                                 <Upload className='size-3.5' />
-                                {uploading ? t('punishments.evidence.uploading') : t('punishments.evidence.uploadButton')}
+                                {uploading
+                                    ? t('punishments.evidence.uploading')
+                                    : t('punishments.evidence.uploadButton')}
                             </Button>
                         ) : (
                             <Button

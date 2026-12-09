@@ -3,16 +3,20 @@ import ActionDetailDialog from '@/components/editor/actions/ActionDetailDialog';
 import { ActionMetadataPreview } from '@/components/editor/actions/ActionMetadataPreview';
 import { AddEvidenceModal } from '@/components/editor/punishments/AddEvidenceModal';
 import { PardonPunishmentDialog } from '@/components/editor/punishments/PardonPunishmentDialog';
-import {
-    PunishmentStatusBadge,
-    PunishmentTypeBadge,
-} from '@/components/editor/punishments/PunishmentTypeBadge';
+import { PunishmentStatusBadge, PunishmentTypeBadge } from '@/components/editor/punishments/PunishmentTypeBadge';
 import { RelativeTime } from '@/components/editor/shared/RelativeTime';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+} from '@/components/ui/dialog';
 import { toast } from '@/components/ui/toast';
 import PlayerAvatar from '@/components/user/PlayerAvatar';
 import { useDaiana } from '@/hooks/daiana';
@@ -142,9 +146,7 @@ export const PunishmentDetailView = ({
     const { serverApi, isAuthenticated } = useDaiana();
 
     // Subscribe to live store updates for this punishment
-    const storePunishment = usePunishmentStore((state) =>
-        state.punishments.find((p) => p.id === propPunishment.id)
-    );
+    const storePunishment = usePunishmentStore((state) => state.punishments.find((p) => p.id === propPunishment.id));
     const removeEvidenceFromPunishment = usePunishmentStore((state) => state.removeEvidenceFromPunishment);
     const actionsById = useActionStore((state) => state.actionsById);
     const currentUserUuid = useUserStore((state) => state.user.senderUuid);
@@ -428,9 +430,7 @@ export const PunishmentDetailView = ({
                                 })}
                             </span>
                         </div>
-                        {punishment.pardonReason && (
-                            <p className='text-foreground'>{punishment.pardonReason}</p>
-                        )}
+                        {punishment.pardonReason && <p className='text-foreground'>{punishment.pardonReason}</p>}
                         {punishment.pardonedAt && (
                             <div className='text-[11px] text-muted-foreground tabular-nums'>
                                 {formatActionFullDate(punishment.pardonedAt)}
@@ -541,9 +541,7 @@ export const PunishmentDetailView = ({
                                     )}
 
                                     {ev.note && (
-                                        <p className='rounded-md bg-muted/30 px-2.5 py-2 text-foreground'>
-                                            {ev.note}
-                                        </p>
+                                        <p className='rounded-md bg-muted/30 px-2.5 py-2 text-foreground'>{ev.note}</p>
                                     )}
 
                                     {attachedEntries.length > 0 && (
@@ -618,9 +616,7 @@ export const PunishmentDetailView = ({
                                 }
                             />
                         )}
-                        <span className='font-mono text-sm font-semibold text-muted-foreground'>
-                            #{punishment.id}
-                        </span>
+                        <span className='font-mono text-sm font-semibold text-muted-foreground'>#{punishment.id}</span>
                         <PunishmentTypeBadge type={punishment.type} />
                         <PunishmentStatusBadge punishment={punishment} />
                     </div>

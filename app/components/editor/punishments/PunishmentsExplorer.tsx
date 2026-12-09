@@ -2,10 +2,7 @@ import { AddEvidenceModal } from '@/components/editor/punishments/AddEvidenceMod
 import { CreatePunishmentModal } from '@/components/editor/punishments/CreatePunishmentModal';
 import { PardonPunishmentDialog } from '@/components/editor/punishments/PardonPunishmentDialog';
 import { PunishmentDetailModal } from '@/components/editor/punishments/PunishmentDetailModal';
-import {
-    PunishmentStatusBadge,
-    PunishmentTypeBadge,
-} from '@/components/editor/punishments/PunishmentTypeBadge';
+import { PunishmentStatusBadge, PunishmentTypeBadge } from '@/components/editor/punishments/PunishmentTypeBadge';
 import { PlayerIdentity } from '@/components/editor/shared/PlayerIdentity';
 import { RelativeTime } from '@/components/editor/shared/RelativeTime';
 import { StatCard } from '@/components/editor/shared/StatCard';
@@ -154,12 +151,7 @@ export const PunishmentsExplorer = () => {
             playerUuid: playerTrimmed && UUID_REGEX.test(playerTrimmed) ? playerTrimmed : undefined,
             playerName: playerTrimmed && !UUID_REGEX.test(playerTrimmed) ? playerTrimmed : undefined,
             type: appliedFilters.type === 'all' ? undefined : appliedFilters.type,
-            active:
-                appliedFilters.status === 'active'
-                    ? true
-                    : appliedFilters.status === 'expired'
-                      ? false
-                      : undefined,
+            active: appliedFilters.status === 'active' ? true : appliedFilters.status === 'expired' ? false : undefined,
             requiresEvidence: appliedFilters.status === 'pendingEvidence' ? true : undefined,
             punisherName: appliedFilters.punisher.trim() || undefined,
             targetIp: appliedFilters.targetIp.trim() || undefined,
@@ -351,7 +343,10 @@ export const PunishmentsExplorer = () => {
                         const count = row.original.evidences.length;
                         return (
                             <div className='flex items-center gap-1'>
-                                <Badge variant={count > 0 ? 'secondary' : 'outline'} className='gap-1 font-mono text-[11px]'>
+                                <Badge
+                                    variant={count > 0 ? 'secondary' : 'outline'}
+                                    className='gap-1 font-mono text-[11px]'
+                                >
                                     <Paperclip className='size-3' />
                                     {count}
                                 </Badge>
@@ -636,7 +631,12 @@ export const PunishmentsExplorer = () => {
                                 )}
                             </Button>
 
-                            <Button type='submit' size='sm' disabled={loading || !isAuthenticated} className='h-8 text-xs'>
+                            <Button
+                                type='submit'
+                                size='sm'
+                                disabled={loading || !isAuthenticated}
+                                className='h-8 text-xs'
+                            >
                                 <Search className='size-3.5' />
                                 {t('punishments.applyFilters')}
                             </Button>
@@ -695,9 +695,7 @@ export const PunishmentsExplorer = () => {
                                 <Input
                                     id='pun-staff'
                                     value={draftFilters.punisher}
-                                    onChange={(e) =>
-                                        setDraftFilters((prev) => ({ ...prev, punisher: e.target.value }))
-                                    }
+                                    onChange={(e) => setDraftFilters((prev) => ({ ...prev, punisher: e.target.value }))}
                                     placeholder={t('punishments.userPlaceholder')}
                                 />
                             </div>

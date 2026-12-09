@@ -63,11 +63,7 @@ export const CommandPalette = ({ open: controlledOpen, onOpenChange }: CommandPa
     return (
         <CommandDialog open={isOpen} onOpenChange={setOpen} className='sm:max-w-lg'>
             <Command>
-                <CommandInput
-                    value={search}
-                    onValueChange={setSearch}
-                    placeholder={t('players.searchPlaceholder')}
-                />
+                <CommandInput value={search} onValueChange={setSearch} placeholder={t('players.searchPlaceholder')} />
                 <CommandList>
                     <CommandEmpty>{t('dashboard.table.noResults')}</CommandEmpty>
 
@@ -93,11 +89,17 @@ export const CommandPalette = ({ open: controlledOpen, onOpenChange }: CommandPa
                     <CommandSeparator />
 
                     <CommandGroup heading={t('sidebar.platform')}>
-                        <CommandItem value={`dashboard ${t('sidebar.dashboard')}`} onSelect={() => handleGo(dashboardUrl)}>
+                        <CommandItem
+                            value={`dashboard ${t('sidebar.dashboard')}`}
+                            onSelect={() => handleGo(dashboardUrl)}
+                        >
                             <LayoutDashboard />
                             <span>{t('sidebar.dashboard')}</span>
                         </CommandItem>
-                        <CommandItem value={`actions logs ${t('sidebar.actions')}`} onSelect={() => handleGo(actionsUrl)}>
+                        <CommandItem
+                            value={`actions logs ${t('sidebar.actions')}`}
+                            onSelect={() => handleGo(actionsUrl)}
+                        >
                             <Activity />
                             <span>{t('sidebar.actions')}</span>
                         </CommandItem>

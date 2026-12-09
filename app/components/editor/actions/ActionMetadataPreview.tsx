@@ -13,9 +13,7 @@ export function getActionMetadataMap(action: ActionEntry): Record<string, string
         try {
             const parsed = JSON.parse(action.metadataJson);
             if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-                return Object.fromEntries(
-                    Object.entries(parsed).map(([k, v]) => [k, v == null ? '' : String(v)])
-                );
+                return Object.fromEntries(Object.entries(parsed).map(([k, v]) => [k, v == null ? '' : String(v)]));
             }
         } catch {
             // Ignore malformed metadataJson

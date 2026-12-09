@@ -3,17 +3,7 @@ import { useTranslation } from '@/i18n/i18n';
 import { getPunishmentMeta } from '@/lib/punishment';
 import { cn } from '@/lib/utils';
 import { PunishmentType, type PunishmentEntry } from '@/protocol/punishment';
-import {
-    AlertTriangle,
-    Ban,
-    Clock,
-    Globe,
-    HelpCircle,
-    LogOut,
-    ShieldAlert,
-    VolumeOff,
-    VolumeX,
-} from 'lucide-react';
+import { AlertTriangle, Ban, Clock, Globe, HelpCircle, LogOut, ShieldAlert, VolumeOff, VolumeX } from 'lucide-react';
 
 export function getPunishmentIcon(type: PunishmentType, className = 'size-3') {
     switch (type) {
@@ -38,21 +28,12 @@ export function getPunishmentIcon(type: PunishmentType, className = 'size-3') {
     }
 }
 
-export const PunishmentTypeBadge = ({
-    type,
-    className,
-}: {
-    type: PunishmentType;
-    className?: string;
-}) => {
+export const PunishmentTypeBadge = ({ type, className }: { type: PunishmentType; className?: string }) => {
     const { t } = useTranslation();
     const meta = getPunishmentMeta(type);
 
     return (
-        <Badge
-            variant='outline'
-            className={cn('gap-1 font-medium whitespace-nowrap', meta.badgeClass, className)}
-        >
+        <Badge variant='outline' className={cn('gap-1 font-medium whitespace-nowrap', meta.badgeClass, className)}>
             {getPunishmentIcon(type, 'size-3 shrink-0')}
             <span>{t(`punishments.types.${meta.key}` as const)}</span>
         </Badge>

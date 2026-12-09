@@ -64,9 +64,7 @@ export function DataTable<TData extends RowData>({
     });
 
     React.useEffect(() => {
-        setPagination((prev) =>
-            prev.pageSize === pageSize ? prev : { ...prev, pageIndex: 0, pageSize }
-        );
+        setPagination((prev) => (prev.pageSize === pageSize ? prev : { ...prev, pageIndex: 0, pageSize }));
     }, [pageSize]);
 
     const table = useTable({

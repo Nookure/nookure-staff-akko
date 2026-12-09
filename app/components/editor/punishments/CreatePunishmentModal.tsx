@@ -259,7 +259,10 @@ export const CreatePunishmentModal = ({
                                         <Sparkles className='size-3.5 text-amber-500' />
                                         {t('punishments.modal.templatesTab')}
                                         {templates.length > 0 && (
-                                            <Badge variant='secondary' className='ml-0.5 h-4 px-1.5 font-mono text-[10px]'>
+                                            <Badge
+                                                variant='secondary'
+                                                className='ml-0.5 h-4 px-1.5 font-mono text-[10px]'
+                                            >
                                                 {templates.length}
                                             </Badge>
                                         )}
@@ -295,7 +298,10 @@ export const CreatePunishmentModal = ({
                                                             {t(`punishments.templateGroups.${group.labelKey}` as const)}
                                                         </span>
                                                     </span>
-                                                    <Badge variant='secondary' className='h-4 px-1.5 font-mono text-[10px]'>
+                                                    <Badge
+                                                        variant='secondary'
+                                                        className='h-4 px-1.5 font-mono text-[10px]'
+                                                    >
                                                         {count}
                                                     </Badge>
                                                 </button>
@@ -425,7 +431,8 @@ export const CreatePunishmentModal = ({
                                     {/* Reason */}
                                     <div className='space-y-1.5'>
                                         <Label htmlFor='punishment-reason' className='text-xs'>
-                                            {t('punishments.modal.reasonLabel')} <span className='text-rose-500'>*</span>
+                                            {t('punishments.modal.reasonLabel')}{' '}
+                                            <span className='text-rose-500'>*</span>
                                         </Label>
                                         <Textarea
                                             id='punishment-reason'

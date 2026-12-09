@@ -21,8 +21,7 @@ function readStoredSettings(): { timeFormat: TimeFormat } {
                 return { timeFormat: parsed.timeFormat };
             }
         }
-    } catch {
-    }
+    } catch {}
     return { timeFormat: '24h' };
 }
 
@@ -32,8 +31,7 @@ function writeStoredSettings(settings: StoredSettings): void {
     }
     try {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
-    } catch {
-    }
+    } catch {}
 }
 
 interface SettingsState {

@@ -17,11 +17,7 @@ import PlayerAvatar from '@/components/user/PlayerAvatar';
 import { useDaiana } from '@/hooks/daiana';
 import { useTranslation } from '@/i18n/i18n';
 import { canUserPardonPunishment } from '@/lib/punishment';
-import {
-    PardonPunishmentRequest,
-    PardonPunishmentResponse,
-    type PunishmentEntry,
-} from '@/protocol/punishment';
+import { PardonPunishmentRequest, PardonPunishmentResponse, type PunishmentEntry } from '@/protocol/punishment';
 import { usePunishmentStore } from '@/store/punishment-store';
 import { useUserStore } from '@/store/user-store';
 import { AlertTriangle, ShieldCheck } from 'lucide-react';
@@ -34,12 +30,7 @@ interface PardonPunishmentDialogProps {
     onPardoned?: (punishment: PunishmentEntry) => void;
 }
 
-export const PardonPunishmentDialog = ({
-    punishment,
-    open,
-    onOpenChange,
-    onPardoned,
-}: PardonPunishmentDialogProps) => {
+export const PardonPunishmentDialog = ({ punishment, open, onOpenChange, onPardoned }: PardonPunishmentDialogProps) => {
     const { t } = useTranslation();
     const { serverApi, isAuthenticated } = useDaiana();
     const upsertPunishment = usePunishmentStore((state) => state.upsertPunishment);

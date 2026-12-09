@@ -10,12 +10,7 @@ interface PunishmentDetailModalProps {
     onRefresh?: () => void;
 }
 
-export const PunishmentDetailModal = ({
-    punishment,
-    open,
-    onOpenChange,
-    onRefresh,
-}: PunishmentDetailModalProps) => {
+export const PunishmentDetailModal = ({ punishment, open, onOpenChange, onRefresh }: PunishmentDetailModalProps) => {
     const { t } = useTranslation();
 
     if (!punishment) return null;

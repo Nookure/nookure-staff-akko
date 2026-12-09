@@ -1,9 +1,6 @@
 import { ActionBadge } from '@/components/editor/actions/ActionBadge';
 import ActionDetailDialog from '@/components/editor/actions/ActionDetailDialog';
-import {
-    ActionMetadataPreview,
-    getActionMetadataMap,
-} from '@/components/editor/actions/ActionMetadataPreview';
+import { ActionMetadataPreview, getActionMetadataMap } from '@/components/editor/actions/ActionMetadataPreview';
 import { PlayerIdentity } from '@/components/editor/shared/PlayerIdentity';
 import { RelativeTime } from '@/components/editor/shared/RelativeTime';
 import { Badge } from '@/components/ui/badge';
@@ -23,24 +20,9 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useDaiana } from '@/hooks/daiana';
 import { useTranslation } from '@/i18n/i18n';
 import { normalizeTimestampMs } from '@/lib/utils';
-import {
-    ActionCategory,
-    ActionQueryRequest,
-    ActionQueryResponse,
-    type ActionEntry,
-} from '@/protocol/action';
+import { ActionCategory, ActionQueryRequest, ActionQueryResponse, type ActionEntry } from '@/protocol/action';
 import { useActionStore } from '@/store/action-store';
-import {
-    Eye,
-    History,
-    MessageSquare,
-    RefreshCw,
-    Search,
-    Shield,
-    ShieldCheck,
-    Terminal,
-    User,
-} from 'lucide-react';
+import { Eye, History, MessageSquare, RefreshCw, Search, Shield, ShieldCheck, Terminal, User } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 interface ActionPickerModalProps {
@@ -81,10 +63,7 @@ export const ActionPickerModal = ({
     const wasOpenRef = useRef(false);
 
     const sortedActionDefinitions = useMemo(
-        () =>
-            Array.from(actionRegistry.values()).sort((a, b) =>
-                a.displayName.localeCompare(b.displayName)
-            ),
+        () => Array.from(actionRegistry.values()).sort((a, b) => a.displayName.localeCompare(b.displayName)),
         [actionRegistry]
     );
 
@@ -478,10 +457,7 @@ export const ActionPickerModal = ({
                 </DialogContent>
             </Dialog>
 
-            <ActionDetailDialog
-                selectedAction={inspectedAction}
-                onClose={() => setInspectedAction(undefined)}
-            />
+            <ActionDetailDialog selectedAction={inspectedAction} onClose={() => setInspectedAction(undefined)} />
         </>
     );
 };

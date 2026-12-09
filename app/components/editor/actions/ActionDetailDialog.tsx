@@ -71,9 +71,7 @@ export const ActionDetailDialog = ({
             try {
                 const parsed = JSON.parse(selectedAction.metadataJson);
                 if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-                    return Object.fromEntries(
-                        Object.entries(parsed).map(([k, v]) => [k, v == null ? '' : String(v)])
-                    );
+                    return Object.fromEntries(Object.entries(parsed).map(([k, v]) => [k, v == null ? '' : String(v)]));
                 }
             } catch {
                 // Ignore malformed metadataJson
@@ -84,8 +82,7 @@ export const ActionDetailDialog = ({
 
     const metadataEntries = Object.entries(metadataRecord);
     const jsonMetadataString =
-        selectedAction.metadataJson ||
-        (metadataEntries.length > 0 ? JSON.stringify(metadataRecord, null, 2) : null);
+        selectedAction.metadataJson || (metadataEntries.length > 0 ? JSON.stringify(metadataRecord, null, 2) : null);
 
     return (
         <Dialog

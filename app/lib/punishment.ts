@@ -1,9 +1,5 @@
 import type { ActionEntry } from '@/protocol/action';
-import {
-    PunishmentType,
-    type PunishmentEntry,
-    type PunishmentEvidenceEntry,
-} from '@/protocol/punishment';
+import { PunishmentType, type PunishmentEntry, type PunishmentEvidenceEntry } from '@/protocol/punishment';
 
 export interface PunishmentTypeMeta {
     type: PunishmentType;
@@ -275,8 +271,8 @@ export function canUserPardonPunishment(
 
     const isOwner = Boolean(
         currentUserUuid &&
-            punishment.punisher?.uuid &&
-            punishment.punisher.uuid.toLowerCase() === currentUserUuid.toLowerCase()
+        punishment.punisher?.uuid &&
+        punishment.punisher.uuid.toLowerCase() === currentUserUuid.toLowerCase()
     );
 
     const canPardonOthers =
@@ -295,14 +291,14 @@ export function canUserRemoveEvidence(
 
     const isEvidenceCreator = Boolean(
         currentUserUuid &&
-            evidence.createdBy?.uuid &&
-            evidence.createdBy.uuid.toLowerCase() === currentUserUuid.toLowerCase()
+        evidence.createdBy?.uuid &&
+        evidence.createdBy.uuid.toLowerCase() === currentUserUuid.toLowerCase()
     );
 
     const isPunishmentCreator = Boolean(
         currentUserUuid &&
-            punishment?.punisher?.uuid &&
-            punishment.punisher.uuid.toLowerCase() === currentUserUuid.toLowerCase()
+        punishment?.punisher?.uuid &&
+        punishment.punisher.uuid.toLowerCase() === currentUserUuid.toLowerCase()
     );
 
     const canRemoveOthers =

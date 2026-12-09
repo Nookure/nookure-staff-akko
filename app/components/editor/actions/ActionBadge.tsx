@@ -9,9 +9,7 @@ const normalizeBadgeColor = (color?: string): string | null => {
     const trimmed = color?.trim();
     if (!trimmed) return null;
 
-    const candidate = /^[0-9a-f]{3,4}$|^[0-9a-f]{6}$|^[0-9a-f]{8}$/i.test(trimmed)
-        ? `#${trimmed}`
-        : trimmed;
+    const candidate = /^[0-9a-f]{3,4}$|^[0-9a-f]{6}$|^[0-9a-f]{8}$/i.test(trimmed) ? `#${trimmed}` : trimmed;
 
     if (typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && !CSS.supports('color', candidate)) {
         return null;

@@ -109,11 +109,7 @@ function countAdvancedFilters(filters: ActionFilterState): number {
     return count;
 }
 
-const buildActionQueryRequest = (
-    filters: ActionFilterState,
-    page: number,
-    pageSize: number
-): ActionQueryRequest => {
+const buildActionQueryRequest = (filters: ActionFilterState, page: number, pageSize: number): ActionQueryRequest => {
     const actor = filters.actor.trim();
     const target = filters.target.trim();
     const serverName = filters.serverName.trim();
@@ -163,9 +159,7 @@ function getActionMetadataRecord(action: ActionEntry): Record<string, string> {
         try {
             const parsed = JSON.parse(action.metadataJson);
             if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-                return Object.fromEntries(
-                    Object.entries(parsed).map(([k, v]) => [k, v == null ? '' : String(v)])
-                );
+                return Object.fromEntries(Object.entries(parsed).map(([k, v]) => [k, v == null ? '' : String(v)]));
             }
         } catch {
             // Ignore malformed metadataJson
@@ -284,10 +278,7 @@ export const ActionsExplorer = () => {
     const [selectedAction, setSelectedAction] = useState<ActionEntry | undefined>(undefined);
 
     const sortedActionDefinitions = useMemo(
-        () =>
-            Array.from(actionRegistry.values()).sort((a, b) =>
-                a.displayName.localeCompare(b.displayName)
-            ),
+        () => Array.from(actionRegistry.values()).sort((a, b) => a.displayName.localeCompare(b.displayName)),
         [actionRegistry]
     );
 
@@ -699,7 +690,9 @@ export const ActionsExplorer = () => {
                             <Button
                                 type='button'
                                 size='sm'
-                                variant={draftFilters.category === ActionCategory.CATEGORY_STAFF ? 'default' : 'outline'}
+                                variant={
+                                    draftFilters.category === ActionCategory.CATEGORY_STAFF ? 'default' : 'outline'
+                                }
                                 onClick={() => handleQuickCategoryChange(ActionCategory.CATEGORY_STAFF)}
                                 className='h-8 gap-1 text-xs'
                             >

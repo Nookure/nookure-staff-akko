@@ -57,9 +57,7 @@ export const DisconnectListener = () => {
                             {t('disconnect.badge')}
                         </Badge>
                     </div>
-                    <DialogDescription className='pt-1 text-xs'>
-                        {getReasonMessage(disconnectReason)}
-                    </DialogDescription>
+                    <DialogDescription className='pt-1 text-xs'>{getReasonMessage(disconnectReason)}</DialogDescription>
                 </DialogHeader>
 
                 <div className='space-y-2 py-2 text-xs'>

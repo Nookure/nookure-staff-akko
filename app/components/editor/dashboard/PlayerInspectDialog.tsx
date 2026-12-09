@@ -25,21 +25,9 @@ import {
     type PunishmentEntry,
 } from '@/protocol/punishment';
 import type { PlayerInfo } from '@/protocol/server';
-import {
-    PlayerSessionQueryRequest,
-    PlayerSessionQueryResponse,
-    type PlayerSessionEntry,
-} from '@/protocol/statistics';
+import { PlayerSessionQueryRequest, PlayerSessionQueryResponse, type PlayerSessionEntry } from '@/protocol/statistics';
 import { useUserStore } from '@/store/user-store';
-import {
-    IconCheck,
-    IconClock,
-    IconCopy,
-    IconEyeOff,
-    IconNetwork,
-    IconShield,
-    IconUser,
-} from '@tabler/icons-react';
+import { IconCheck, IconClock, IconCopy, IconEyeOff, IconNetwork, IconShield, IconUser } from '@tabler/icons-react';
 import { Activity, Backpack, Clock, Gavel, Lock, MapPin, ShieldCheck } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
@@ -155,8 +143,7 @@ export const PlayerInspectDialog = ({
     void userPermissions;
     const canViewActions = hasPermission('nookure.staff.actions.view');
     const canViewPunishments = hasPermission('nookure.staff.history');
-    const canViewInventories =
-        hasPermission('nookure.staff.rollback.view') || hasPermission('nookure.staff.rollback');
+    const canViewInventories = hasPermission('nookure.staff.rollback.view') || hasPermission('nookure.staff.rollback');
 
     const loadedTabsRef = useRef<Set<InspectTab>>(new Set());
     const activePlayerKeyRef = useRef<string | null>(null);
@@ -277,7 +264,16 @@ export const PlayerInspectDialog = ({
                     setInventoriesState((prev) => ({ ...prev, loaded: true, loading: false, error: true }));
                 });
         }
-    }, [activeTab, canViewActions, canViewInventories, canViewPunishments, isAuthenticated, player, playerKey, serverApi]);
+    }, [
+        activeTab,
+        canViewActions,
+        canViewInventories,
+        canViewPunishments,
+        isAuthenticated,
+        player,
+        playerKey,
+        serverApi,
+    ]);
 
     if (!player) return null;
 
@@ -392,9 +388,7 @@ export const PlayerInspectDialog = ({
                                     >
                                         <IconUser className='size-3' />
                                         <span>
-                                            {copiedField === 'username'
-                                                ? t('common.copied')
-                                                : t('common.copyUsername')}
+                                            {copiedField === 'username' ? t('common.copied') : t('common.copyUsername')}
                                         </span>
                                     </button>
                                     {hasPermission('nookure.staff.iplookup') && player.ipAddress && (

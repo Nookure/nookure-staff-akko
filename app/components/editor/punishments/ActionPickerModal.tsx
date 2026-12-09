@@ -1,6 +1,7 @@
 import { ActionBadge } from '@/components/editor/actions/ActionBadge';
 import ActionDetailDialog from '@/components/editor/actions/ActionDetailDialog';
 import { ActionMetadataPreview, getActionMetadataMap } from '@/components/editor/actions/ActionMetadataPreview';
+import { DateRangePicker, type DateTimeRange } from '@/components/editor/shared/DateRangePicker';
 import { PlayerIdentity } from '@/components/editor/shared/PlayerIdentity';
 import { RelativeTime } from '@/components/editor/shared/RelativeTime';
 import { Badge } from '@/components/ui/badge';
@@ -20,9 +21,27 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useDaiana } from '@/hooks/daiana';
 import { useTranslation } from '@/i18n/i18n';
 import { normalizeTimestampMs } from '@/lib/utils';
-import { ActionCategory, ActionQueryRequest, ActionQueryResponse, type ActionEntry } from '@/protocol/action';
+import {
+    ActionCategory,
+    ActionQueryRequest,
+    ActionQueryResponse,
+    type ActionEntry,
+    type Pagination,
+} from '@/protocol/action';
 import { useActionStore } from '@/store/action-store';
-import { Eye, History, MessageSquare, RefreshCw, Search, Shield, ShieldCheck, Terminal, User } from 'lucide-react';
+import {
+    ChevronLeft,
+    ChevronRight,
+    Eye,
+    History,
+    MessageSquare,
+    RefreshCw,
+    Search,
+    Shield,
+    ShieldCheck,
+    Terminal,
+    User,
+} from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 interface ActionPickerModalProps {
@@ -34,6 +53,7 @@ interface ActionPickerModalProps {
 }
 
 const EMPTY_IDS: number[] = [];
+const PAGE_SIZE_OPTIONS = [15, 30, 50] as const;
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export const ActionPickerModal = ({
@@ -54,6 +74,10 @@ export const ActionPickerModal = ({
     const [onlyEvidence, setOnlyEvidence] = useState(false);
     const [category, setCategory] = useState<'all' | ActionCategory>('all');
     const [actionTypeId, setActionTypeId] = useState<string>('all');
+    const [dateRange, setDateRange] = useState<DateTimeRange>({});
+    const [page, setPage] = useState(1);
+    const [pageSize, setPageSize] = useState<number>(30);
+    const [pagination, setPagination] = useState<Pagination | null>(null);
     const [selectedIds, setSelectedIds] = useState<number[]>(initialSelectedIds);
     const [inspectedAction, setInspectedAction] = useState<ActionEntry | undefined>(undefined);
 
@@ -72,6 +96,7 @@ export const ActionPickerModal = ({
         wasOpenRef.current = open;
         if (!justOpened) return;
         setSelectedIds(initialSelectedIds);
+        setPage(1);
         if (initialActorFilter) {
             setActorFilter(initialActorFilter);
         }
@@ -84,13 +109,18 @@ export const ActionPickerModal = ({
         setLoading(true);
 
         const trimmed = actorFilter.trim();
+        const fromTimestamp = dateRange.from ? dateRange.from.getTime() : undefined;
+        const toTimestamp = dateRange.to ? dateRange.to.getTime() : undefined;
+
         const request = ActionQueryRequest.create({
-            page: 1,
-            pageSize: 30,
+            page,
+            pageSize,
             actorUuid: trimmed && UUID_REGEX.test(trimmed) ? trimmed : undefined,
             actorName: trimmed && !UUID_REGEX.test(trimmed) ? trimmed : undefined,
             actionCategory: category === 'all' ? undefined : category,
             actionTypeId: actionTypeId === 'all' ? undefined : actionTypeId,
+            fromTimestamp,
+            toTimestamp,
             isEvidence: onlyEvidence ? true : undefined,
         });
 
@@ -99,6 +129,7 @@ export const ActionPickerModal = ({
             .then((res) => {
                 if (cancelled) return;
                 setQueriedActions(res.actions);
+                setPagination(res.pagination ?? null);
                 cacheActions(res.actions);
             })
             .catch((err) => {
@@ -116,9 +147,13 @@ export const ActionPickerModal = ({
         actorFilter,
         cacheActions,
         category,
+        dateRange.from,
+        dateRange.to,
         isAuthenticated,
         onlyEvidence,
         open,
+        page,
+        pageSize,
         refreshNonce,
         serverApi,
         sourceTab,
@@ -127,10 +162,17 @@ export const ActionPickerModal = ({
     const displayedActions = useMemo(() => {
         if (sourceTab === 'query') return queriedActions;
         const q = actorFilter.trim().toLowerCase();
+        const fromMs = dateRange.from ? dateRange.from.getTime() : undefined;
+        const toMs = dateRange.to ? dateRange.to.getTime() : undefined;
         return liveActions.filter((a) => {
             if (onlyEvidence && !a.isEvidence) return false;
             if (category !== 'all' && a.actionCategory !== category) return false;
             if (actionTypeId !== 'all' && a.actionTypeId !== actionTypeId) return false;
+            if (fromMs !== undefined || toMs !== undefined) {
+                const ts = normalizeTimestampMs(a.createdAt);
+                if (fromMs !== undefined && ts < fromMs) return false;
+                if (toMs !== undefined && ts > toMs) return false;
+            }
             if (!q) return true;
             const metaValues = Object.values(getActionMetadataMap(a));
             return (
@@ -141,7 +183,7 @@ export const ActionPickerModal = ({
                 metaValues.some((v) => v.toLowerCase().includes(q))
             );
         });
-    }, [actionTypeId, actorFilter, category, liveActions, onlyEvidence, queriedActions, sourceTab]);
+    }, [actionTypeId, actorFilter, category, dateRange.from, dateRange.to, liveActions, onlyEvidence, queriedActions, sourceTab]);
 
     const toggleAction = (id: number) => {
         if (!id || id <= 0) return;
@@ -154,6 +196,7 @@ export const ActionPickerModal = ({
     };
 
     const selectQuickPreset = (preset: 'all' | 'chat' | 'command' | 'staff' | 'player') => {
+        setPage(1);
         if (preset === 'all') {
             setCategory('all');
             setActionTypeId('all');
@@ -171,6 +214,9 @@ export const ActionPickerModal = ({
             setActionTypeId('all');
         }
     };
+
+    const totalPages = Math.max(1, pagination?.totalPages ?? 1);
+    const totalElements = pagination?.totalElements ?? queriedActions.length;
 
     return (
         <>
@@ -265,7 +311,10 @@ export const ActionPickerModal = ({
                                 <Search className='pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground' />
                                 <Input
                                     value={actorFilter}
-                                    onChange={(e) => setActorFilter(e.target.value)}
+                                    onChange={(e) => {
+                                        setActorFilter(e.target.value);
+                                        setPage(1);
+                                    }}
                                     placeholder={t('actions.actorFilter')}
                                     className='h-8 pl-8 text-xs'
                                 />
@@ -274,11 +323,12 @@ export const ActionPickerModal = ({
                             <select
                                 aria-label={t('actions.filterCategory')}
                                 value={String(category)}
-                                onChange={(e) =>
+                                onChange={(e) => {
                                     setCategory(
                                         e.target.value === 'all' ? 'all' : (Number(e.target.value) as ActionCategory)
-                                    )
-                                }
+                                    );
+                                    setPage(1);
+                                }}
                                 className='h-8 rounded-lg border border-input bg-transparent px-2.5 text-xs outline-none focus-visible:border-ring dark:bg-input/30'
                             >
                                 <option value='all'>{t('actions.allCategories')}</option>
@@ -296,7 +346,10 @@ export const ActionPickerModal = ({
                             <select
                                 aria-label={t('actions.filterActionType')}
                                 value={actionTypeId}
-                                onChange={(e) => setActionTypeId(e.target.value)}
+                                onChange={(e) => {
+                                    setActionTypeId(e.target.value);
+                                    setPage(1);
+                                }}
                                 className='h-8 max-w-52 rounded-lg border border-input bg-transparent px-2.5 text-xs outline-none focus-visible:border-ring dark:bg-input/30'
                             >
                                 <option value='all'>{t('actions.allTypes')}</option>
@@ -321,7 +374,10 @@ export const ActionPickerModal = ({
                                 type='button'
                                 size='sm'
                                 variant={onlyEvidence ? 'default' : 'outline'}
-                                onClick={() => setOnlyEvidence((prev) => !prev)}
+                                onClick={() => {
+                                    setOnlyEvidence((prev) => !prev);
+                                    setPage(1);
+                                }}
                                 className={
                                     onlyEvidence
                                         ? 'h-8 gap-1.5 bg-amber-600 text-xs text-white hover:bg-amber-700'
@@ -344,6 +400,20 @@ export const ActionPickerModal = ({
                                     <RefreshCw className={loading ? 'size-3.5 animate-spin' : 'size-3.5'} />
                                 </Button>
                             )}
+                        </div>
+
+                        {/* Date Range Filter (shadcn Popover + Calendar) */}
+                        <div className='mt-2 flex flex-wrap items-center gap-2'>
+                            <DateRangePicker
+                                value={dateRange}
+                                onChange={(next) => {
+                                    setDateRange(next);
+                                    setPage(1);
+                                }}
+                                fromLabel={t('actions.fromDate')}
+                                toLabel={t('actions.toDate')}
+                                clearLabel={t('playersPage.resetFilters')}
+                            />
                         </div>
                     </DialogHeader>
 
@@ -440,6 +510,57 @@ export const ActionPickerModal = ({
                             </div>
                         )}
                     </div>
+
+                    {sourceTab === 'query' && (
+                        <div className='flex flex-wrap items-center justify-between gap-2 border-t border-border/60 bg-muted/20 px-5 py-2 text-xs text-muted-foreground'>
+                            <div className='flex items-center gap-2'>
+                                <span className='tabular-nums'>
+                                    {t('actions.totalCount', { count: totalElements })}
+                                </span>
+                                <div className='flex items-center gap-1'>
+                                    {PAGE_SIZE_OPTIONS.map((size) => (
+                                        <Button
+                                            key={size}
+                                            type='button'
+                                            size='xs'
+                                            variant={pageSize === size ? 'secondary' : 'ghost'}
+                                            className='h-6 px-2 text-[11px]'
+                                            onClick={() => {
+                                                setPageSize(size);
+                                                setPage(1);
+                                            }}
+                                        >
+                                            {size}
+                                        </Button>
+                                    ))}
+                                </div>
+                            </div>
+
+                            <div className='flex items-center gap-2'>
+                                <Button
+                                    type='button'
+                                    variant='outline'
+                                    size='xs'
+                                    disabled={page <= 1 || loading}
+                                    onClick={() => setPage((p) => Math.max(1, p - 1))}
+                                >
+                                    <ChevronLeft className='size-3.5' />
+                                </Button>
+                                <span className='tabular-nums'>
+                                    {t('actions.pageInfo', { current: page, total: totalPages })}
+                                </span>
+                                <Button
+                                    type='button'
+                                    variant='outline'
+                                    size='xs'
+                                    disabled={!(pagination?.hasNext ?? page < totalPages) || loading}
+                                    onClick={() => setPage((p) => p + 1)}
+                                >
+                                    <ChevronRight className='size-3.5' />
+                                </Button>
+                            </div>
+                        </div>
+                    )}
 
                     <DialogFooter className='m-0 flex-row items-center justify-between border-t border-border/70 bg-muted/40 px-5 py-3 sm:justify-between'>
                         <span className='text-xs text-muted-foreground'>

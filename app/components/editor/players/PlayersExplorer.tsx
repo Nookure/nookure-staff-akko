@@ -1,4 +1,5 @@
 import { PlayerDetailModal } from '@/components/editor/players/PlayerDetailModal';
+import { DateRangePicker, type DateTimeRange } from '@/components/editor/shared/DateRangePicker';
 import { RelativeTime } from '@/components/editor/shared/RelativeTime';
 import { StatCard } from '@/components/editor/shared/StatCard';
 import { WidgetEmptyState } from '@/components/editor/shared/WidgetEmptyState';
@@ -74,8 +75,7 @@ interface PlayerFilters {
     mutedOnly: boolean;
     hasNotes: boolean;
     ipAddress: string;
-    lastLoginFrom: string;
-    lastLoginTo: string;
+    lastLoginRange: DateTimeRange;
     sortBy: PlayerSortBy;
 }
 
@@ -86,20 +86,13 @@ const DEFAULT_FILTERS: PlayerFilters = {
     mutedOnly: false,
     hasNotes: false,
     ipAddress: '',
-    lastLoginFrom: '',
-    lastLoginTo: '',
+    lastLoginRange: {},
     sortBy: PlayerSortBy.LAST_LOGIN_DESC,
 };
 
 const PAGE_SIZE_OPTIONS = [15, 25, 50] as const;
 
 const columnHelper = createColumnHelper<DataTableFeatures, OfflinePlayerSummary>();
-
-function parseDateTimeLocalMs(value: string): number | undefined {
-    if (!value) return undefined;
-    const ms = Date.parse(value);
-    return Number.isNaN(ms) ? undefined : ms;
-}
 
 export const PlayersExplorer = () => {
     const { roomId } = useParams();
@@ -147,12 +140,7 @@ export const PlayersExplorer = () => {
     useEffect(() => {
         const timer = setTimeout(() => {
             setAppliedFilters((prev) => {
-                if (
-                    prev.query === draftFilters.query &&
-                    prev.ipAddress === draftFilters.ipAddress &&
-                    prev.lastLoginFrom === draftFilters.lastLoginFrom &&
-                    prev.lastLoginTo === draftFilters.lastLoginTo
-                ) {
+                if (prev.query === draftFilters.query && prev.ipAddress === draftFilters.ipAddress) {
                     return prev;
                 }
                 setPage(1);
@@ -160,13 +148,11 @@ export const PlayersExplorer = () => {
                     ...prev,
                     query: draftFilters.query,
                     ipAddress: draftFilters.ipAddress,
-                    lastLoginFrom: draftFilters.lastLoginFrom,
-                    lastLoginTo: draftFilters.lastLoginTo,
                 };
             });
         }, 300);
         return () => clearTimeout(timer);
-    }, [draftFilters.ipAddress, draftFilters.lastLoginFrom, draftFilters.lastLoginTo, draftFilters.query]);
+    }, [draftFilters.ipAddress, draftFilters.query]);
 
     // Fetch players via 0x1F PlayerQueryRequest
     useEffect(() => {
@@ -188,8 +174,10 @@ export const PlayersExplorer = () => {
             bannedOnly: allowPunishments && appliedFilters.bannedOnly ? true : undefined,
             mutedOnly: allowPunishments && appliedFilters.mutedOnly ? true : undefined,
             hasNotes: allowNotes && appliedFilters.hasNotes ? true : undefined,
-            lastLoginFrom: parseDateTimeLocalMs(appliedFilters.lastLoginFrom),
-            lastLoginTo: parseDateTimeLocalMs(appliedFilters.lastLoginTo),
+            lastLoginFrom: appliedFilters.lastLoginRange.from
+                ? appliedFilters.lastLoginRange.from.getTime()
+                : undefined,
+            lastLoginTo: appliedFilters.lastLoginRange.to ? appliedFilters.lastLoginRange.to.getTime() : undefined,
             sortBy: appliedFilters.sortBy,
             page,
             pageSize,
@@ -243,8 +231,7 @@ export const PlayersExplorer = () => {
             appliedFilters.mutedOnly ||
             appliedFilters.hasNotes ||
             (allowIpLookup && appliedFilters.ipAddress.trim().length > 0) ||
-            appliedFilters.lastLoginFrom.length > 0 ||
-            appliedFilters.lastLoginTo.length > 0 ||
+            Boolean(appliedFilters.lastLoginRange.from || appliedFilters.lastLoginRange.to) ||
             appliedFilters.sortBy !== PlayerSortBy.LAST_LOGIN_DESC
         );
     }, [allowIpLookup, appliedFilters]);
@@ -791,7 +778,7 @@ export const PlayersExplorer = () => {
 
                         {/* Advanced Filters Collapsible Panel */}
                         {showAdvancedFilters && (
-                            <div className='grid grid-cols-1 gap-3 rounded-lg border border-border/70 bg-muted/20 p-3 sm:grid-cols-3'>
+                            <div className='grid grid-cols-1 gap-3 rounded-lg border border-border/70 bg-muted/20 p-3 sm:grid-cols-2'>
                                 {allowIpLookup && (
                                     <div className='space-y-1'>
                                         <Label htmlFor='filter-player-ip' className='text-[11px]'>
@@ -809,32 +796,16 @@ export const PlayersExplorer = () => {
                                     </div>
                                 )}
                                 <div className='space-y-1'>
-                                    <Label htmlFor='filter-last-login-from' className='text-[11px]'>
-                                        {t('playersPage.lastLoginFrom')}
-                                    </Label>
-                                    <Input
-                                        id='filter-last-login-from'
-                                        type='datetime-local'
-                                        value={draftFilters.lastLoginFrom}
-                                        onChange={(e) =>
-                                            setDraftFilters((prev) => ({ ...prev, lastLoginFrom: e.target.value }))
-                                        }
-                                        className='h-8 text-xs'
-                                    />
-                                </div>
-                                <div className='space-y-1'>
-                                    <Label htmlFor='filter-last-login-to' className='text-[11px]'>
-                                        {t('playersPage.lastLoginTo')}
-                                    </Label>
-                                    <Input
-                                        id='filter-last-login-to'
-                                        type='datetime-local'
-                                        value={draftFilters.lastLoginTo}
-                                        onChange={(e) =>
-                                            setDraftFilters((prev) => ({ ...prev, lastLoginTo: e.target.value }))
-                                        }
-                                        className='h-8 text-xs'
-                                    />
+                                    <Label className='text-[11px]'>{t('playersPage.table.lastLogin')}</Label>
+                                    <div>
+                                        <DateRangePicker
+                                            value={appliedFilters.lastLoginRange}
+                                            onChange={(next) => updateImmediateFilter('lastLoginRange', next)}
+                                            fromLabel={t('actions.fromDate')}
+                                            toLabel={t('actions.toDate')}
+                                            clearLabel={t('playersPage.resetFilters')}
+                                        />
+                                    </div>
                                 </div>
                             </div>
                         )}

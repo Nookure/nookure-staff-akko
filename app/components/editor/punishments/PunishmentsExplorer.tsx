@@ -29,6 +29,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useDaiana } from '@/hooks/daiana';
 import { useTranslation } from '@/i18n/i18n';
 import { downloadCsv, downloadJson } from '@/lib/export';
+import { canViewEscalations, formatEscalationDuration } from '@/lib/escalation';
 import {
     canUserPardonPunishment,
     formatTimeRemaining,
@@ -37,11 +38,17 @@ import {
 } from '@/lib/punishment';
 import { formatActionTimestamp, normalizeTimestampMs } from '@/lib/utils';
 import {
+    EscalationStatus,
+    PendingEscalationQueryRequest,
+    PendingEscalationQueryResponse,
     PunishmentQueryRequest,
     PunishmentQueryResponse,
     PunishmentType,
+    type PendingEscalationEntry,
     type PunishmentEntry,
+    type PunishmentPagination,
 } from '@/protocol/punishment';
+import { useEscalationStore } from '@/store/escalation-store';
 import { usePunishmentStore } from '@/store/punishment-store';
 import { useSettings } from '@/store/settings-store';
 import { useUserStore } from '@/store/user-store';
@@ -49,8 +56,10 @@ import { createColumnHelper } from '@tanstack/react-table';
 import {
     AlertTriangle,
     Ban,
+    CheckCircle2,
     ChevronLeft,
     ChevronRight,
+    Clock,
     Download,
     Eye,
     Gavel,
@@ -64,16 +73,18 @@ import {
     ShieldAlert,
     ShieldCheck,
     SlidersHorizontal,
+    User,
     X,
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
 
-type StatusFilter = 'all' | 'active' | 'expired' | 'pendingEvidence';
+type StatusFilter = 'all' | 'active' | 'expired' | 'pendingEvidence' | 'pendingApproval';
 
 interface PunishmentFilters {
     player: string;
     status: StatusFilter;
+    onlyMine: boolean;
     type: 'all' | PunishmentType;
     punisher: string;
     targetIp: string;
@@ -83,6 +94,7 @@ interface PunishmentFilters {
 const DEFAULT_FILTERS: PunishmentFilters = {
     player: '',
     status: 'all',
+    onlyMine: false,
     type: 'all',
     punisher: '',
     targetIp: '',
@@ -105,14 +117,25 @@ export const PunishmentsExplorer = () => {
     const punishments = usePunishmentStore((state) => state.punishments);
     const pagination = usePunishmentStore((state) => state.pagination);
     const setPunishments = usePunishmentStore((state) => state.setPunishments);
+    const pendingEscalations = useEscalationStore((state) => state.pendingEscalations);
+    const setPendingEscalations = useEscalationStore((state) => state.setPendingEscalations);
+    const openEscalationReview = useEscalationStore((state) => state.openReview);
     const currentUserUuid = useUserStore((state) => state.user.senderUuid);
+    const currentUserUsername = useUserStore((state) => state.user.senderUsername);
+    const isConsole = useUserStore((state) => state.isConsole);
     const hasPermission = useUserStore((state) => state.hasPermission);
+    const userPermissions = useUserStore((state) => state.user.permissions);
+
+    void userPermissions;
+    const allowViewEscalations = canViewEscalations(hasPermission);
+    const myPunisherName = isConsole() ? 'Web Console' : currentUserUsername.trim();
 
     const [draftFilters, setDraftFilters] = useState<PunishmentFilters>(DEFAULT_FILTERS);
     const [appliedFilters, setAppliedFilters] = useState<PunishmentFilters>(DEFAULT_FILTERS);
     const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
     const [page, setPage] = useState(1);
     const [pageSize, setPageSize] = useState<number>(15);
+    const [escalationPagination, setEscalationPagination] = useState<PunishmentPagination | null>(null);
     const [refreshNonce, setRefreshNonce] = useState(0);
     const [loading, setLoading] = useState(false);
     const [hasError, setHasError] = useState(false);
@@ -123,6 +146,8 @@ export const PunishmentsExplorer = () => {
     const [detailPunishment, setDetailPunishment] = useState<PunishmentEntry | null>(null);
     const [pardonPunishment, setPardonPunishment] = useState<PunishmentEntry | null>(null);
     const [evidencePunishment, setEvidencePunishment] = useState<PunishmentEntry | null>(null);
+
+    const isPendingApprovalTab = appliedFilters.status === 'pendingApproval';
 
     // Support opening create modal via ?target=<username>
     useEffect(() => {
@@ -136,7 +161,7 @@ export const PunishmentsExplorer = () => {
         }
     }, [searchParams, setSearchParams]);
 
-    // Query punishments from server
+    // Query punishments or pending escalations from server
     useEffect(() => {
         if (!serverApi || !isAuthenticated) return;
 
@@ -145,15 +170,59 @@ export const PunishmentsExplorer = () => {
         setHasError(false);
 
         const playerTrimmed = appliedFilters.player.trim();
+
+        if (appliedFilters.status === 'pendingApproval') {
+            if (!allowViewEscalations) {
+                setLoading(false);
+                return;
+            }
+            const req = PendingEscalationQueryRequest.create({
+                status: EscalationStatus.ESCALATION_STATUS_PENDING,
+                targetUuid: playerTrimmed && UUID_REGEX.test(playerTrimmed) ? playerTrimmed : undefined,
+                requestedByUuid:
+                    appliedFilters.onlyMine && !isConsole() && UUID_REGEX.test(currentUserUuid)
+                        ? currentUserUuid
+                        : undefined,
+                page: Math.max(0, page - 1),
+                pageSize,
+            });
+            serverApi
+                .sendRequest(req, PendingEscalationQueryRequest, PendingEscalationQueryResponse)
+                .then((res) => {
+                    if (cancelled) return;
+                    setPendingEscalations(res.escalations, res.pagination?.totalElements ?? res.escalations.length);
+                    setEscalationPagination(res.pagination ?? null);
+                })
+                .catch((err) => {
+                    if (cancelled) return;
+                    console.error('Failed to query PendingEscalationQueryRequest:', err);
+                    setHasError(true);
+                })
+                .finally(() => {
+                    if (!cancelled) setLoading(false);
+                });
+
+            return () => {
+                cancelled = true;
+            };
+        }
+
         const request = PunishmentQueryRequest.create({
             page,
             pageSize,
             playerUuid: playerTrimmed && UUID_REGEX.test(playerTrimmed) ? playerTrimmed : undefined,
             playerName: playerTrimmed && !UUID_REGEX.test(playerTrimmed) ? playerTrimmed : undefined,
             type: appliedFilters.type === 'all' ? undefined : appliedFilters.type,
-            active: appliedFilters.status === 'active' ? true : appliedFilters.status === 'expired' ? false : undefined,
+            active:
+                appliedFilters.status === 'active' || appliedFilters.status === 'pendingEvidence'
+                    ? true
+                    : appliedFilters.status === 'expired'
+                      ? false
+                      : undefined,
             requiresEvidence: appliedFilters.status === 'pendingEvidence' ? true : undefined,
-            punisherName: appliedFilters.punisher.trim() || undefined,
+            punisherName: appliedFilters.onlyMine
+                ? myPunisherName || undefined
+                : appliedFilters.punisher.trim() || undefined,
             targetIp: appliedFilters.targetIp.trim() || undefined,
             serverName: appliedFilters.serverName.trim() || undefined,
         });
@@ -176,7 +245,20 @@ export const PunishmentsExplorer = () => {
         return () => {
             cancelled = true;
         };
-    }, [appliedFilters, isAuthenticated, page, pageSize, refreshNonce, serverApi, setPunishments]);
+    }, [
+        allowViewEscalations,
+        appliedFilters,
+        currentUserUuid,
+        isAuthenticated,
+        isConsole,
+        myPunisherName,
+        page,
+        pageSize,
+        refreshNonce,
+        serverApi,
+        setPendingEscalations,
+        setPunishments,
+    ]);
 
     const handleApplyFilters = (event: React.FormEvent) => {
         event.preventDefault();
@@ -191,6 +273,13 @@ export const PunishmentsExplorer = () => {
         setPage(1);
     };
 
+    const handleToggleOnlyMine = () => {
+        const next = { ...draftFilters, onlyMine: !draftFilters.onlyMine };
+        setDraftFilters(next);
+        setAppliedFilters(next);
+        setPage(1);
+    };
+
     const handleResetFilters = () => {
         setDraftFilters(DEFAULT_FILTERS);
         setAppliedFilters(DEFAULT_FILTERS);
@@ -198,6 +287,11 @@ export const PunishmentsExplorer = () => {
     };
 
     const triggerRefresh = () => setRefreshNonce((n) => n + 1);
+
+    const displayedPunishments = useMemo(() => {
+        if (appliedFilters.status !== 'pendingEvidence') return punishments;
+        return punishments.filter((p) => !p.pardonedAt && !p.pardonReason);
+    }, [appliedFilters.status, punishments]);
 
     const activeCount = useMemo(() => punishments.filter((p) => p.active).length, [punishments]);
     const bansAndMutesCount = useMemo(
@@ -213,7 +307,46 @@ export const PunishmentsExplorer = () => {
             ).length,
         [punishments]
     );
-    const pendingEvidenceCount = useMemo(() => punishments.filter((p) => p.requiresEvidence).length, [punishments]);
+    const pendingEvidenceCount = useMemo(
+        () => punishments.filter((p) => p.requiresEvidence && p.active && !p.pardonedAt && !p.pardonReason).length,
+        [punishments]
+    );
+
+    const filteredPendingEscalations = useMemo(() => {
+        const playerQuery = appliedFilters.player.trim().toLowerCase();
+        const staffQuery = appliedFilters.punisher.trim().toLowerCase();
+        const serverQuery = appliedFilters.serverName.trim().toLowerCase();
+        const myNameLower = myPunisherName.toLowerCase();
+        const myUuidLower = currentUserUuid.toLowerCase();
+        return pendingEscalations.filter((esc) => {
+            if (appliedFilters.type !== 'all' && esc.sanctionType !== appliedFilters.type) return false;
+            if (appliedFilters.onlyMine) {
+                const matchUuid =
+                    Boolean(myUuidLower) &&
+                    Boolean(esc.requestedBy?.uuid) &&
+                    esc.requestedBy!.uuid.toLowerCase() === myUuidLower;
+                const matchName =
+                    Boolean(myNameLower) &&
+                    (esc.requestedBy?.username?.toLowerCase() === myNameLower ||
+                        esc.requestedByName.toLowerCase() === myNameLower);
+                if (!matchUuid && !matchName) return false;
+            }
+            if (playerQuery) {
+                const matchPlayer =
+                    esc.target?.username?.toLowerCase().includes(playerQuery) ||
+                    esc.target?.uuid?.toLowerCase().includes(playerQuery);
+                if (!matchPlayer) return false;
+            }
+            if (staffQuery) {
+                const matchStaff =
+                    esc.requestedBy?.username?.toLowerCase().includes(staffQuery) ||
+                    esc.requestedByName.toLowerCase().includes(staffQuery);
+                if (!matchStaff) return false;
+            }
+            if (serverQuery && !esc.serverName.toLowerCase().includes(serverQuery)) return false;
+            return true;
+        });
+    }, [appliedFilters, currentUserUuid, myPunisherName, pendingEscalations]);
 
     const advancedCount = useMemo(() => {
         let count = 0;
@@ -227,6 +360,7 @@ export const PunishmentsExplorer = () => {
     const hasAnyFilter =
         Boolean(appliedFilters.player.trim()) ||
         appliedFilters.status !== 'all' ||
+        appliedFilters.onlyMine ||
         appliedFilters.type !== 'all' ||
         Boolean(appliedFilters.punisher.trim()) ||
         Boolean(appliedFilters.targetIp.trim()) ||
@@ -587,6 +721,42 @@ export const PunishmentsExplorer = () => {
                                 <AlertTriangle className='size-3.5' />
                                 {t('punishments.pendingEvidenceOnly')}
                             </Button>
+                            {allowViewEscalations && (
+                                <Button
+                                    type='button'
+                                    size='sm'
+                                    variant={draftFilters.status === 'pendingApproval' ? 'default' : 'outline'}
+                                    onClick={() => handleStatusChange('pendingApproval')}
+                                    className={
+                                        draftFilters.status === 'pendingApproval'
+                                            ? 'h-8 gap-1.5 bg-rose-600 text-xs text-white hover:bg-rose-700'
+                                            : 'h-8 gap-1.5 text-xs'
+                                    }
+                                >
+                                    <ShieldAlert className='size-3.5' />
+                                    {t('punishments.pendingApprovalOnly')}
+                                    {pendingEscalations.length > 0 && (
+                                        <Badge
+                                            variant={
+                                                draftFilters.status === 'pendingApproval' ? 'secondary' : 'outline'
+                                            }
+                                            className='ml-0.5 h-4 px-1.5 text-[10px] tabular-nums'
+                                        >
+                                            {pendingEscalations.length}
+                                        </Badge>
+                                    )}
+                                </Button>
+                            )}
+                            <Button
+                                type='button'
+                                size='sm'
+                                variant={draftFilters.onlyMine ? 'default' : 'outline'}
+                                onClick={handleToggleOnlyMine}
+                                className='h-8 gap-1.5 text-xs'
+                            >
+                                <User className='size-3.5' />
+                                {t('punishments.byMeOnly')}
+                            </Button>
                         </div>
 
                         {/* Search + Advanced Toggle */}
@@ -743,7 +913,114 @@ export const PunishmentsExplorer = () => {
             {/* Table Card */}
             <Card>
                 <CardContent className='flex flex-col gap-4 pt-4'>
-                    {loading && punishments.length === 0 ? (
+                    {isPendingApprovalTab ? (
+                        loading && filteredPendingEscalations.length === 0 ? (
+                            <div className='flex flex-col gap-2'>
+                                {Array.from({ length: 5 }).map((_, idx) => (
+                                    <Skeleton key={idx} className='h-16 w-full rounded-lg' />
+                                ))}
+                            </div>
+                        ) : filteredPendingEscalations.length === 0 ? (
+                            <WidgetEmptyState
+                                icon={<ShieldCheck />}
+                                title={t('escalations.emptyTitle')}
+                                description={t('escalations.emptyDesc')}
+                            />
+                        ) : (
+                            <div className='flex flex-col gap-2'>
+                                {filteredPendingEscalations.map((esc) => {
+                                    const targetName = esc.target?.username || t('common.unknown');
+                                    const staffName =
+                                        esc.requestedBy?.username || esc.requestedByName || t('common.system');
+                                    const duration = formatEscalationDuration(esc.durationSeconds);
+                                    const evidencesCount = esc.triggerWarn?.evidences?.length ?? 0;
+
+                                    return (
+                                        <div
+                                            key={esc.id}
+                                            onClick={() => openEscalationReview(esc.id)}
+                                            className='flex cursor-pointer flex-wrap items-center justify-between gap-3 rounded-lg border border-border/70 bg-card/70 px-4 py-3 text-xs transition-colors hover:border-border hover:bg-accent/40'
+                                        >
+                                            <div className='flex min-w-0 flex-1 flex-wrap items-center gap-3'>
+                                                <PlayerIdentity
+                                                    username={targetName}
+                                                    uuid={esc.target?.uuid}
+                                                    avatarSize='sm'
+                                                    showUuid
+                                                    inspectable
+                                                />
+                                                <div className='flex min-w-0 flex-1 flex-col gap-1'>
+                                                    <div className='flex flex-wrap items-center gap-1.5'>
+                                                        <PunishmentTypeBadge type={esc.sanctionType} />
+                                                        <Badge
+                                                            variant='outline'
+                                                            className='h-5 gap-1 px-1.5 font-mono text-[10px]'
+                                                        >
+                                                            <Clock className='size-2.5' />
+                                                            {duration ?? t('escalations.permanent')}
+                                                        </Badge>
+                                                        {esc.readyForApproval ? (
+                                                            <Badge
+                                                                variant='outline'
+                                                                className='h-5 gap-1 border-emerald-500/40 bg-emerald-500/10 px-1.5 text-[10px] text-emerald-600 dark:text-emerald-400'
+                                                            >
+                                                                <CheckCircle2 className='size-2.5' />
+                                                                {t('escalations.readyBadge')}
+                                                            </Badge>
+                                                        ) : (
+                                                            <Badge
+                                                                variant='outline'
+                                                                className='h-5 gap-1 border-amber-500/40 bg-amber-500/10 px-1.5 text-[10px] text-amber-600 dark:text-amber-400'
+                                                            >
+                                                                <AlertTriangle className='size-2.5' />
+                                                                {t('escalations.waitingEvidenceBadge')}
+                                                            </Badge>
+                                                        )}
+                                                        <span className='text-[11px] text-muted-foreground'>
+                                                            {t('escalations.categoryWarns', {
+                                                                category: esc.category,
+                                                                count: esc.warnCount,
+                                                            })}
+                                                        </span>
+                                                    </div>
+                                                    {esc.reason && (
+                                                        <p className='truncate text-xs text-foreground'>{esc.reason}</p>
+                                                    )}
+                                                    <div className='flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground'>
+                                                        <span>
+                                                            {t('escalations.requestedBy', { staff: staffName })}
+                                                        </span>
+                                                        {esc.serverName && (
+                                                            <span className='font-mono'>{esc.serverName}</span>
+                                                        )}
+                                                        <span className='inline-flex items-center gap-0.5 font-mono'>
+                                                            <Paperclip className='size-3' />
+                                                            {evidencesCount}
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div
+                                                className='flex shrink-0 items-center gap-3'
+                                                onClick={(e) => e.stopPropagation()}
+                                            >
+                                                <RelativeTime timestamp={normalizeTimestampMs(esc.createdAt)} />
+                                                <Button
+                                                    type='button'
+                                                    size='xs'
+                                                    variant={esc.readyForApproval ? 'default' : 'outline'}
+                                                    onClick={() => openEscalationReview(esc.id)}
+                                                >
+                                                    {t('escalations.reviewAction')}
+                                                </Button>
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        )
+                    ) : loading && displayedPunishments.length === 0 ? (
                         <div className='flex flex-col gap-2'>
                             {Array.from({ length: 6 }).map((_, idx) => (
                                 <Skeleton key={idx} className='h-12 w-full rounded-lg' />
@@ -752,7 +1029,7 @@ export const PunishmentsExplorer = () => {
                     ) : (
                         <DataTable
                             columns={columns}
-                            data={punishments}
+                            data={displayedPunishments}
                             ariaLabel={t('punishments.title')}
                             pageSize={pageSize}
                             showPagination={false}
@@ -799,14 +1076,24 @@ export const PunishmentsExplorer = () => {
 
                         <div className='flex items-center gap-2'>
                             <span className='text-muted-foreground tabular-nums'>
-                                {t('punishments.pageInfo', { current: page, total: totalPages })}
+                                {t('punishments.pageInfo', {
+                                    current: page,
+                                    total: isPendingApprovalTab
+                                        ? Math.max(1, escalationPagination?.totalPages ?? 1)
+                                        : totalPages,
+                                })}
                             </span>
                             <div className='flex items-center gap-1'>
                                 <Button
                                     type='button'
                                     variant='outline'
                                     size='sm'
-                                    disabled={loading || !pagination?.hasPrevious}
+                                    disabled={
+                                        loading ||
+                                        !(isPendingApprovalTab
+                                            ? escalationPagination?.hasPrevious
+                                            : pagination?.hasPrevious)
+                                    }
                                     onClick={() => setPage((p) => Math.max(1, p - 1))}
                                 >
                                     <ChevronLeft className='size-3.5' />
@@ -816,7 +1103,10 @@ export const PunishmentsExplorer = () => {
                                     type='button'
                                     variant='outline'
                                     size='sm'
-                                    disabled={loading || !pagination?.hasNext}
+                                    disabled={
+                                        loading ||
+                                        !(isPendingApprovalTab ? escalationPagination?.hasNext : pagination?.hasNext)
+                                    }
                                     onClick={() => setPage((p) => p + 1)}
                                 >
                                     {t('punishments.next')}

@@ -37,7 +37,10 @@ export const EditorSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>
     const isActionsActive = location.pathname === actionsUrl;
     const isPunishmentsActive = location.pathname.startsWith(punishmentsUrl);
 
-    const pendingEvidenceCount = useMemo(() => punishments.filter((p) => p.requiresEvidence).length, [punishments]);
+    const pendingEvidenceCount = useMemo(
+        () => punishments.filter((p) => p.requiresEvidence && p.active && !p.pardonedAt && !p.pardonReason).length,
+        [punishments]
+    );
 
     const serverBranding = useServerStore((state) => state.serverBranding);
 

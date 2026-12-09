@@ -13,22 +13,19 @@ import { useDaiana, useTrustedPacketListener } from '@/hooks/daiana';
 import { useTranslation } from '@/i18n/i18n';
 import { Disconnect, DisconnectReason } from '@/protocol/auth';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
-import { useState } from 'react';
 
 export const DisconnectListener = () => {
     const { t } = useTranslation();
-    const { daianaClient } = useDaiana();
-    const [reason, setReason] = useState<DisconnectReason | null>(null);
+    const { disconnectReason, close } = useDaiana();
 
     useTrustedPacketListener(Disconnect, (packet) => {
-        setReason(packet.reason);
-        daianaClient?.disconnect();
+        close(packet.reason);
     });
 
-    if (reason === null) return null;
+    if (disconnectReason === null) return null;
 
-    const getReasonMessage = (disconnectReason: DisconnectReason): string => {
-        switch (disconnectReason) {
+    const getReasonMessage = (reason: DisconnectReason): string => {
+        switch (reason) {
             case DisconnectReason.PLAYER_DISCONNECTED:
                 return t('disconnect.reasonPlayerDisconnected');
             case DisconnectReason.SERVER_SHUTDOWN:
@@ -60,7 +57,9 @@ export const DisconnectListener = () => {
                             {t('disconnect.badge')}
                         </Badge>
                     </div>
-                    <DialogDescription className='pt-1 text-xs'>{getReasonMessage(reason)}</DialogDescription>
+                    <DialogDescription className='pt-1 text-xs'>
+                        {getReasonMessage(disconnectReason)}
+                    </DialogDescription>
                 </DialogHeader>
 
                 <div className='space-y-2 py-2 text-xs'>

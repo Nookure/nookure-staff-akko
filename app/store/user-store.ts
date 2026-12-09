@@ -7,14 +7,17 @@ interface AkkoUser {
     hasPermission: (permission: string) => boolean;
     updatePermission: (permission: string, value: boolean) => void;
     isConsole: () => boolean;
+    reset: () => void;
 }
 
+const initialUser: AuthComplete = {
+    senderUsername: '',
+    senderUuid: '',
+    permissions: [],
+};
+
 export const useUserStore = create<AkkoUser>((set, get) => ({
-    user: {
-        senderUsername: '',
-        senderUuid: '',
-        permissions: [],
-    },
+    user: initialUser,
     setUser: (user) => set({ user }),
     hasPermission: (permission) => {
         const { user, isConsole } = get();
@@ -35,4 +38,5 @@ export const useUserStore = create<AkkoUser>((set, get) => ({
         const { user } = get();
         return user.senderUuid === '00000000-0000-0000-0000-000000000000';
     },
+    reset: () => set({ user: initialUser }),
 }));

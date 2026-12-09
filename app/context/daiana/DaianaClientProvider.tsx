@@ -4,6 +4,7 @@ import { ServerApiImpl } from '@/api/server';
 import { PacketDispatcher } from '@/api/dispatcher';
 import type { ServerApi } from '@/api/server';
 import type { PacketListenerApi } from '@/api/dispatcher';
+import type { DisconnectReason } from '@/protocol/auth';
 import { DaianaClientContext } from './DaianaClientContext';
 
 interface DaianaProviderProps {
@@ -17,6 +18,7 @@ export const DaianaClientProvider: React.FC<DaianaProviderProps> = ({ children }
     const [packetListener, setPacketListener] = useState<PacketListenerApi>();
     const [isConnected, setIsConnected] = useState(false);
     const [isAuthenticated, setIsAuthenticated] = useState(false);
+    const [disconnectReason, setDisconnectReason] = useState<DisconnectReason | null>(null);
 
     useEffect(() => {
         if (!daianaClient) {
@@ -54,12 +56,20 @@ export const DaianaClientProvider: React.FC<DaianaProviderProps> = ({ children }
         };
     }, [daianaClient]);
 
-    const close = useCallback(() => {
-        if (daianaClient) {
-            daianaClient.disconnect(); // O el método equivalente en daiana4ts
-            setDaianaClient(undefined);
-        }
-    }, [daianaClient]);
+    const close = useCallback(
+        (reason?: DisconnectReason) => {
+            if (daianaClient) {
+                daianaClient.disconnect();
+                setDaianaClient(undefined);
+            }
+            setIsConnected(false);
+            setIsAuthenticated(false);
+            if (reason !== undefined) {
+                setDisconnectReason(reason);
+            }
+        },
+        [daianaClient]
+    );
 
     return (
         <DaianaClientContext.Provider
@@ -73,6 +83,8 @@ export const DaianaClientProvider: React.FC<DaianaProviderProps> = ({ children }
                 isConnected,
                 isAuthenticated,
                 setIsAuthenticated,
+                disconnectReason,
+                setDisconnectReason,
                 close,
             }}
         >

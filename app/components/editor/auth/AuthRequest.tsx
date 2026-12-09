@@ -20,7 +20,7 @@ export const AuthRequest = () => {
 
     const [key, setKey] = useState<string | undefined>(undefined);
     const [timedOut, setTimedOut] = useState(false);
-    const { isAuthenticated, setIsAuthenticated } = useDaiana();
+    const { isAuthenticated, setIsAuthenticated, disconnectReason } = useDaiana();
     const { daianaClient, setDaianaClient, isConnected, packetListener } = useDaiana();
     const { serverApi } = useDaiana();
 
@@ -68,7 +68,7 @@ export const AuthRequest = () => {
     }, [key, isAuthenticated]);
 
     useEffect(() => {
-        if (daianaClient || isConnecting.current || !roomId || !isValidUuid(roomId)) {
+        if (daianaClient || isConnecting.current || disconnectReason !== null || !roomId || !isValidUuid(roomId)) {
             return;
         }
 
@@ -90,7 +90,7 @@ export const AuthRequest = () => {
             .finally(() => {
                 isConnecting.current = false;
             });
-    }, [roomId, SERVER_URL, daianaClient, setDaianaClient]);
+    }, [roomId, SERVER_URL, daianaClient, setDaianaClient, disconnectReason]);
 
     const requestAuthKey = () => {
         if (!daianaClient || !isConnected) return;
@@ -115,6 +115,10 @@ export const AuthRequest = () => {
             requestAuthKey();
         }
     }, [daianaClient, isConnected, packetListener]);
+
+    if (disconnectReason !== null) {
+        return null;
+    }
 
     return (
         <Dialog defaultOpen={true} open={!isAuthenticated} onOpenChange={() => true}>

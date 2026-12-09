@@ -14,6 +14,13 @@ import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from '@/c
 import { Menu } from '@base-ui/react';
 import { useTranslation } from '@/i18n/i18n';
 import { PlayerAvatar } from '@/components/user/PlayerAvatar';
+import { useDaiana } from '@/hooks/daiana';
+import { DisconnectReason } from '@/protocol/auth';
+import { useUserStore } from '@/store/user-store';
+import { useServerStore } from '@/store/server-store';
+import { useActionStore } from '@/store/action-store';
+import { usePunishmentStore } from '@/store/punishment-store';
+import { useGlobalModalsStore } from '@/store/player-inspect-store';
 
 export const SidebarUser = ({
     user,
@@ -25,9 +32,16 @@ export const SidebarUser = ({
 }) => {
     const { isMobile } = useSidebar();
     const { t } = useTranslation();
+    const { close } = useDaiana();
 
     const handleLogout = () => {
-        // TODO: Implement logout functionality
+        close(DisconnectReason.AKKO_CLOSED);
+        useUserStore.getState().reset();
+        useServerStore.getState().setPlayers([]);
+        useActionStore.getState().clearActions();
+        usePunishmentStore.getState().clearPunishments();
+        useGlobalModalsStore.getState().closePlayerInspect();
+        useGlobalModalsStore.getState().setCreatePunishmentOpen(false);
     };
 
     return (

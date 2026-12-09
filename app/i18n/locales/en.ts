@@ -55,6 +55,7 @@ export const en: Translations = {
         punishments: 'Punishments',
         settings: 'Settings',
         help: 'Help',
+        buyNookureStaff: 'Buy NookureStaff+',
         unknownUser: 'Unknown User',
         unknownUuid: 'Unknown UUID',
         logout: 'Log out',

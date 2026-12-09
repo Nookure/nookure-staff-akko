@@ -53,6 +53,7 @@ export const es = {
         punishments: 'Sanciones',
         settings: 'Configuración',
         help: 'Ayuda',
+        buyNookureStaff: 'Comprar NookureStaff+',
         unknownUser: 'Usuario Desconocido',
         unknownUuid: 'UUID Desconocido',
         logout: 'Cerrar sesión',

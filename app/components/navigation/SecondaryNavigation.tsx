@@ -18,6 +18,7 @@ export const SecondaryNavigation = ({
         url: string;
         icon: Icon;
         onClick?: () => void;
+        highlighted?: boolean;
     }[];
 } & React.ComponentPropsWithoutRef<typeof SidebarGroup>) => {
     return (
@@ -31,13 +32,23 @@ export const SecondaryNavigation = ({
                                 <SidebarMenuButton
                                     tooltip={item.title}
                                     onClick={item.onClick}
+                                    className={
+                                        item.highlighted
+                                            ? 'bg-sidebar-primary font-medium text-sidebar-primary-foreground shadow-xs hover:bg-sidebar-primary/90 hover:text-sidebar-primary-foreground active:bg-sidebar-primary/85 active:text-sidebar-primary-foreground'
+                                            : undefined
+                                    }
                                     render={
                                         item.onClick ? (
                                             <button type='button' className='flex w-full items-center gap-2' />
                                         ) : isInternal ? (
                                             <Link to={item.url} className='flex w-full items-center gap-2' />
                                         ) : (
-                                            <a href={item.url} className='flex w-full items-center gap-2' />
+                                            <a
+                                                href={item.url}
+                                                target='_blank'
+                                                rel='noopener noreferrer'
+                                                className='flex w-full items-center gap-2'
+                                            />
                                         )
                                     }
                                 >

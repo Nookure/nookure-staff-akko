@@ -1,5 +1,13 @@
 import { Link, useLocation, useParams } from 'react-router';
-import { IconDashboard, IconGavel, IconHelp, IconHistory, IconSettings, IconUsers } from '@tabler/icons-react';
+import {
+    IconDashboard,
+    IconGavel,
+    IconHelp,
+    IconHistory,
+    IconSettings,
+    IconShoppingCart,
+    IconUsers,
+} from '@tabler/icons-react';
 
 import {
     Sidebar,
@@ -91,8 +99,14 @@ export const EditorSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>
         },
         {
             title: t('sidebar.help'),
-            url: '#',
+            url: 'https://docs.nookure.com/nookure-staff/',
             icon: IconHelp,
+        },
+        {
+            title: t('sidebar.buyNookureStaff'),
+            url: 'https://builtbybit.com/resources/nookure-staff-staffmode-staff-utils.25460/',
+            icon: IconShoppingCart,
+            highlighted: true,
         },
     ];
 

@@ -183,7 +183,17 @@ export const ActionPickerModal = ({
                 metaValues.some((v) => v.toLowerCase().includes(q))
             );
         });
-    }, [actionTypeId, actorFilter, category, dateRange.from, dateRange.to, liveActions, onlyEvidence, queriedActions, sourceTab]);
+    }, [
+        actionTypeId,
+        actorFilter,
+        category,
+        dateRange.from,
+        dateRange.to,
+        liveActions,
+        onlyEvidence,
+        queriedActions,
+        sourceTab,
+    ]);
 
     const toggleAction = (id: number) => {
         if (!id || id <= 0) return;

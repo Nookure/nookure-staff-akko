@@ -40,11 +40,7 @@ export function canCreateNotes(hasPermission: PermissionCheck): boolean {
     return canSeeAdminNotes(hasPermission) || hasPermission('nookure.staff.notes.add');
 }
 
-export function canEditNote(
-    note: PlayerNoteEntry,
-    currentUserUuid: string,
-    hasPermission: PermissionCheck
-): boolean {
+export function canEditNote(note: PlayerNoteEntry, currentUserUuid: string, hasPermission: PermissionCheck): boolean {
     if (canSeeAdminNotes(hasPermission)) return true;
     const isOwn =
         Boolean(currentUserUuid) &&
@@ -56,11 +52,7 @@ export function canEditNote(
     return hasPermission('nookure.staff.notes.edit.others');
 }
 
-export function canDeleteNote(
-    note: PlayerNoteEntry,
-    currentUserUuid: string,
-    hasPermission: PermissionCheck
-): boolean {
+export function canDeleteNote(note: PlayerNoteEntry, currentUserUuid: string, hasPermission: PermissionCheck): boolean {
     if (canSeeAdminNotes(hasPermission)) return true;
     const isOwn =
         Boolean(currentUserUuid) &&

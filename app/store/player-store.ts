@@ -52,9 +52,7 @@ export const usePlayerStore = create<PlayerStore>((set) => ({
             if (existing) {
                 const idx = existing.notes.findIndex((n) => n.id === note.id);
                 const nextNotes =
-                    idx >= 0
-                        ? existing.notes.map((n, i) => (i === idx ? note : n))
-                        : [note, ...existing.notes];
+                    idx >= 0 ? existing.notes.map((n, i) => (i === idx ? note : n)) : [note, ...existing.notes];
                 delta = idx >= 0 ? 0 : 1;
                 const nextTotalNotes = Math.max(0, existing.totalNotes + delta);
                 nextProfiles = {
@@ -73,9 +71,7 @@ export const usePlayerStore = create<PlayerStore>((set) => ({
             const nextPlayers =
                 delta !== 0
                     ? state.players.map((p) =>
-                          normalizeUuid(p.uuid) === key
-                              ? { ...p, notesCount: Math.max(0, p.notesCount + delta) }
-                              : p
+                          normalizeUuid(p.uuid) === key ? { ...p, notesCount: Math.max(0, p.notesCount + delta) } : p
                       )
                     : state.players;
 
@@ -112,9 +108,7 @@ export const usePlayerStore = create<PlayerStore>((set) => ({
             }
 
             const nextPlayers = state.players.map((p) =>
-                normalizeUuid(p.uuid) === key
-                    ? { ...p, notesCount: Math.max(0, p.notesCount - (removed ? 1 : 0)) }
-                    : p
+                normalizeUuid(p.uuid) === key ? { ...p, notesCount: Math.max(0, p.notesCount - (removed ? 1 : 0)) } : p
             );
 
             return { profilesByUuid: nextProfiles, players: nextPlayers };
@@ -157,9 +151,7 @@ export const usePlayerStore = create<PlayerStore>((set) => ({
                 if (existing) {
                     const idx = existing.notes.findIndex((n) => n.id === note.id);
                     const nextNotes =
-                        idx >= 0
-                            ? existing.notes.map((n, i) => (i === idx ? note : n))
-                            : [note, ...existing.notes];
+                        idx >= 0 ? existing.notes.map((n, i) => (i === idx ? note : n)) : [note, ...existing.notes];
                     nextProfiles = {
                         ...state.profilesByUuid,
                         [key]: {
@@ -194,9 +186,7 @@ export const usePlayerStore = create<PlayerStore>((set) => ({
             const nextPlayers =
                 delta !== 0
                     ? state.players.map((p) =>
-                          normalizeUuid(p.uuid) === key
-                              ? { ...p, notesCount: Math.max(0, p.notesCount + delta) }
-                              : p
+                          normalizeUuid(p.uuid) === key ? { ...p, notesCount: Math.max(0, p.notesCount + delta) } : p
                       )
                     : state.players;
 

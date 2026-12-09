@@ -28,12 +28,7 @@ import { useTranslation } from '@/i18n/i18n';
 import { downloadCsv, downloadJson } from '@/lib/export';
 import { canSeeNotes, canSeePunishments, formatPlaytimeSeconds } from '@/lib/player';
 import { formatActionFullDate, normalizeTimestampMs } from '@/lib/utils';
-import {
-    PlayerQueryRequest,
-    PlayerQueryResponse,
-    PlayerSortBy,
-    type OfflinePlayerSummary,
-} from '@/protocol/player';
+import { PlayerQueryRequest, PlayerQueryResponse, PlayerSortBy, type OfflinePlayerSummary } from '@/protocol/player';
 import { useGlobalModalsStore } from '@/store/player-inspect-store';
 import { usePlayerStore } from '@/store/player-store';
 import { useServerStore } from '@/store/server-store';
@@ -311,241 +306,244 @@ export const PlayersExplorer = () => {
         sortOptions.find((o) => o.value === appliedFilters.sortBy)?.label ?? t('playersPage.sort.lastLoginDesc');
 
     const columns = useMemo(
-        () => [
-            columnHelper.accessor('username', {
-                header: ({ column }) => (
-                    <DataTableColumnHeader column={column} title={t('playersPage.table.player')} />
-                ),
-                cell: ({ row }) => {
-                    const p = row.original;
-                    const shortUuid = p.uuid ? `${p.uuid.slice(0, 8)}...` : '';
-                    return (
-                        <div className='flex min-w-44 items-center gap-2.5'>
-                            <PlayerAvatar
-                                uuid={p.uuid}
-                                username={p.username}
-                                size='sm'
-                                showStatus
-                                isOnline={p.online}
-                                statusTitle={p.online ? t('common.online') : t('common.offline')}
-                            />
-                            <div className='min-w-0 flex-1'>
-                                <div className='flex flex-wrap items-center gap-1'>
-                                    <span className='truncate text-xs font-semibold text-foreground'>
-                                        {p.username || t('common.unknown')}
-                                    </span>
-                                    {p.isStaff && (
-                                        <Badge
-                                            variant='outline'
-                                            className='h-4 gap-0.5 border-amber-500/30 bg-amber-500/10 px-1 text-[9px] font-semibold text-amber-600 dark:text-amber-400'
-                                        >
-                                            <IconShield className='size-2.5' />
-                                            {t('players.staffBadge')}
-                                        </Badge>
-                                    )}
-                                    {p.vanished && (
-                                        <Badge
-                                            variant='outline'
-                                            className='h-4 gap-0.5 border-purple-500/30 bg-purple-500/10 px-1 text-[9px] text-purple-600 dark:text-purple-400'
-                                        >
-                                            <IconEyeOff className='size-2.5' />
-                                        </Badge>
-                                    )}
-                                    {p.frozen && (
-                                        <Badge
-                                            variant='outline'
-                                            className='h-4 gap-0.5 border-cyan-500/40 bg-cyan-500/10 px-1 text-[9px] text-cyan-600 dark:text-cyan-400'
-                                        >
-                                            <IconSnowflake className='size-2.5' />
-                                        </Badge>
+        () =>
+            [
+                columnHelper.accessor('username', {
+                    header: ({ column }) => (
+                        <DataTableColumnHeader column={column} title={t('playersPage.table.player')} />
+                    ),
+                    cell: ({ row }) => {
+                        const p = row.original;
+                        const shortUuid = p.uuid ? `${p.uuid.slice(0, 8)}...` : '';
+                        return (
+                            <div className='flex min-w-44 items-center gap-2.5'>
+                                <PlayerAvatar
+                                    uuid={p.uuid}
+                                    username={p.username}
+                                    size='sm'
+                                    showStatus
+                                    isOnline={p.online}
+                                    statusTitle={p.online ? t('common.online') : t('common.offline')}
+                                />
+                                <div className='min-w-0 flex-1'>
+                                    <div className='flex flex-wrap items-center gap-1'>
+                                        <span className='truncate text-xs font-semibold text-foreground'>
+                                            {p.username || t('common.unknown')}
+                                        </span>
+                                        {p.isStaff && (
+                                            <Badge
+                                                variant='outline'
+                                                className='h-4 gap-0.5 border-amber-500/30 bg-amber-500/10 px-1 text-[9px] font-semibold text-amber-600 dark:text-amber-400'
+                                            >
+                                                <IconShield className='size-2.5' />
+                                                {t('players.staffBadge')}
+                                            </Badge>
+                                        )}
+                                        {p.vanished && (
+                                            <Badge
+                                                variant='outline'
+                                                className='h-4 gap-0.5 border-purple-500/30 bg-purple-500/10 px-1 text-[9px] text-purple-600 dark:text-purple-400'
+                                            >
+                                                <IconEyeOff className='size-2.5' />
+                                            </Badge>
+                                        )}
+                                        {p.frozen && (
+                                            <Badge
+                                                variant='outline'
+                                                className='h-4 gap-0.5 border-cyan-500/40 bg-cyan-500/10 px-1 text-[9px] text-cyan-600 dark:text-cyan-400'
+                                            >
+                                                <IconSnowflake className='size-2.5' />
+                                            </Badge>
+                                        )}
+                                    </div>
+                                    {shortUuid && (
+                                        <div className='truncate font-mono text-[10px] text-muted-foreground'>
+                                            {shortUuid}
+                                        </div>
                                     )}
                                 </div>
-                                {shortUuid && (
-                                    <div className='truncate font-mono text-[10px] text-muted-foreground'>
-                                        {shortUuid}
-                                    </div>
+                            </div>
+                        );
+                    },
+                }),
+                columnHelper.display({
+                    id: 'status',
+                    header: () => <span className='text-xs'>{t('playersPage.table.status')}</span>,
+                    cell: ({ row }) => {
+                        const p = row.original;
+                        return (
+                            <div className='flex flex-wrap items-center gap-1'>
+                                <Badge
+                                    variant='outline'
+                                    className={
+                                        p.online
+                                            ? 'h-5 border-emerald-500/40 bg-emerald-500/10 px-1.5 text-[10px] text-emerald-600 dark:text-emerald-400'
+                                            : 'h-5 px-1.5 text-[10px] text-muted-foreground'
+                                    }
+                                >
+                                    {p.online ? t('common.online') : t('common.offline')}
+                                </Badge>
+                                {p.isBanned && (
+                                    <Badge
+                                        variant='outline'
+                                        className='h-5 gap-0.5 border-rose-500/40 bg-rose-500/10 px-1.5 text-[10px] text-rose-600 dark:text-rose-400'
+                                    >
+                                        <Ban className='size-2.5' />
+                                        {t('playersPage.table.bannedBadge')}
+                                    </Badge>
+                                )}
+                                {p.isMuted && (
+                                    <Badge
+                                        variant='outline'
+                                        className='h-5 gap-0.5 border-orange-500/40 bg-orange-500/10 px-1.5 text-[10px] text-orange-600 dark:text-orange-400'
+                                    >
+                                        <VolumeX className='size-2.5' />
+                                        {t('playersPage.table.mutedBadge')}
+                                    </Badge>
+                                )}
+                                {p.activeWarningsCount > 0 && (
+                                    <Badge
+                                        variant='outline'
+                                        className='h-5 border-amber-500/40 bg-amber-500/10 px-1.5 text-[10px] text-amber-600 dark:text-amber-400'
+                                    >
+                                        {t('playersPage.table.warningsCount', { count: p.activeWarningsCount })}
+                                    </Badge>
                                 )}
                             </div>
-                        </div>
-                    );
-                },
-            }),
-            columnHelper.display({
-                id: 'status',
-                header: () => <span className='text-xs'>{t('playersPage.table.status')}</span>,
-                cell: ({ row }) => {
-                    const p = row.original;
-                    return (
-                        <div className='flex flex-wrap items-center gap-1'>
+                        );
+                    },
+                }),
+                columnHelper.accessor('totalPlaytimeSeconds', {
+                    header: ({ column }) => (
+                        <DataTableColumnHeader column={column} title={t('playersPage.table.playtime')} />
+                    ),
+                    cell: ({ row }) => (
+                        <span className='inline-flex items-center gap-1 font-mono text-xs text-muted-foreground tabular-nums'>
+                            <Clock className='size-3 opacity-70' />
+                            {formatPlaytimeSeconds(row.original.totalPlaytimeSeconds)}
+                        </span>
+                    ),
+                }),
+                columnHelper.accessor('totalPunishmentsCount', {
+                    header: ({ column }) => (
+                        <DataTableColumnHeader column={column} title={t('playersPage.table.punishments')} />
+                    ),
+                    cell: ({ row }) => {
+                        const count = row.original.totalPunishmentsCount;
+                        return (
                             <Badge
-                                variant='outline'
-                                className={
-                                    p.online
-                                        ? 'h-5 border-emerald-500/40 bg-emerald-500/10 px-1.5 text-[10px] text-emerald-600 dark:text-emerald-400'
-                                        : 'h-5 px-1.5 text-[10px] text-muted-foreground'
-                                }
+                                variant={count > 0 ? 'secondary' : 'outline'}
+                                className='font-mono text-[11px] tabular-nums'
                             >
-                                {p.online ? t('common.online') : t('common.offline')}
+                                {count}
                             </Badge>
-                            {p.isBanned && (
-                                <Badge
-                                    variant='outline'
-                                    className='h-5 gap-0.5 border-rose-500/40 bg-rose-500/10 px-1.5 text-[10px] text-rose-600 dark:text-rose-400'
-                                >
-                                    <Ban className='size-2.5' />
-                                    {t('playersPage.table.bannedBadge')}
-                                </Badge>
-                            )}
-                            {p.isMuted && (
-                                <Badge
-                                    variant='outline'
-                                    className='h-5 gap-0.5 border-orange-500/40 bg-orange-500/10 px-1.5 text-[10px] text-orange-600 dark:text-orange-400'
-                                >
-                                    <VolumeX className='size-2.5' />
-                                    {t('playersPage.table.mutedBadge')}
-                                </Badge>
-                            )}
-                            {p.activeWarningsCount > 0 && (
-                                <Badge
-                                    variant='outline'
-                                    className='h-5 border-amber-500/40 bg-amber-500/10 px-1.5 text-[10px] text-amber-600 dark:text-amber-400'
-                                >
-                                    {t('playersPage.table.warningsCount', { count: p.activeWarningsCount })}
-                                </Badge>
-                            )}
-                        </div>
-                    );
-                },
-            }),
-            columnHelper.accessor('totalPlaytimeSeconds', {
-                header: ({ column }) => (
-                    <DataTableColumnHeader column={column} title={t('playersPage.table.playtime')} />
-                ),
-                cell: ({ row }) => (
-                    <span className='inline-flex items-center gap-1 font-mono text-xs text-muted-foreground tabular-nums'>
-                        <Clock className='size-3 opacity-70' />
-                        {formatPlaytimeSeconds(row.original.totalPlaytimeSeconds)}
-                    </span>
-                ),
-            }),
-            columnHelper.accessor('totalPunishmentsCount', {
-                header: ({ column }) => (
-                    <DataTableColumnHeader column={column} title={t('playersPage.table.punishments')} />
-                ),
-                cell: ({ row }) => {
-                    const count = row.original.totalPunishmentsCount;
-                    return (
-                        <Badge
-                            variant={count > 0 ? 'secondary' : 'outline'}
-                            className='font-mono text-[11px] tabular-nums'
-                        >
-                            {count}
-                        </Badge>
-                    );
-                },
-            }),
-            columnHelper.accessor('notesCount', {
-                header: ({ column }) => <DataTableColumnHeader column={column} title={t('playersPage.table.notes')} />,
-                cell: ({ row }) => {
-                    const count = row.original.notesCount;
-                    return (
-                        <Badge
-                            variant={count > 0 ? 'secondary' : 'outline'}
-                            className='gap-1 font-mono text-[11px] tabular-nums'
-                        >
-                            <StickyNote className='size-3 opacity-70' />
-                            {count}
-                        </Badge>
-                    );
-                },
-            }),
-            columnHelper.accessor('lastLogin', {
-                header: ({ column }) => (
-                    <DataTableColumnHeader column={column} title={t('playersPage.table.lastLogin')} />
-                ),
-                cell: ({ row }) =>
-                    row.original.lastLogin > 0 ? (
-                        <span
-                            className='text-xs text-muted-foreground tabular-nums'
-                            title={formatActionFullDate(row.original.lastLogin)}
-                        >
-                            <RelativeTime timestamp={normalizeTimestampMs(row.original.lastLogin)} />
-                        </span>
-                    ) : (
-                        <span className='text-xs text-muted-foreground'>—</span>
+                        );
+                    },
+                }),
+                columnHelper.accessor('notesCount', {
+                    header: ({ column }) => (
+                        <DataTableColumnHeader column={column} title={t('playersPage.table.notes')} />
                     ),
-            }),
-            columnHelper.accessor('firstLogin', {
-                header: ({ column }) => (
-                    <DataTableColumnHeader column={column} title={t('playersPage.table.firstLogin')} />
-                ),
-                cell: ({ row }) =>
-                    row.original.firstLogin > 0 ? (
-                        <span
-                            className='text-xs text-muted-foreground tabular-nums'
-                            title={formatActionFullDate(row.original.firstLogin)}
-                        >
-                            <RelativeTime timestamp={normalizeTimestampMs(row.original.firstLogin)} />
-                        </span>
-                    ) : (
-                        <span className='text-xs text-muted-foreground'>—</span>
+                    cell: ({ row }) => {
+                        const count = row.original.notesCount;
+                        return (
+                            <Badge
+                                variant={count > 0 ? 'secondary' : 'outline'}
+                                className='gap-1 font-mono text-[11px] tabular-nums'
+                            >
+                                <StickyNote className='size-3 opacity-70' />
+                                {count}
+                            </Badge>
+                        );
+                    },
+                }),
+                columnHelper.accessor('lastLogin', {
+                    header: ({ column }) => (
+                        <DataTableColumnHeader column={column} title={t('playersPage.table.lastLogin')} />
                     ),
-            }),
-            ...(allowIpLookup
-                ? [
-                      columnHelper.accessor('lastIp', {
-                          header: () => <span className='text-xs'>{t('playersPage.table.ip')}</span>,
-                          cell: ({ row }) => (
-                              <span className='font-mono text-xs text-muted-foreground'>
-                                  {row.original.lastIp || '—'}
-                              </span>
-                          ),
-                      }),
-                  ]
-                : []),
-            columnHelper.display({
-                id: 'actions',
-                header: () => <span className='sr-only'>{t('playersPage.table.actions')}</span>,
-                cell: ({ row }) => {
-                    const p = row.original;
-                    return (
-                        <div className='flex justify-end' onClick={(e) => e.stopPropagation()}>
-                            <DropdownMenu>
-                                <DropdownMenuTrigger
-                                    render={
-                                        <Button type='button' variant='ghost' size='icon-xs'>
-                                            <MoreHorizontal className='size-4' />
-                                            <span className='sr-only'>{t('playersPage.table.actions')}</span>
-                                        </Button>
-                                    }
-                                />
-                                <DropdownMenuContent align='end' className='w-48'>
-                                    <DropdownMenuGroup>
-                                        <DropdownMenuLabel>{p.username}</DropdownMenuLabel>
-                                        <DropdownMenuItem onClick={() => handleOpenModal(p)}>
-                                            <Eye className='size-3.5' />
-                                            {t('playersPage.table.viewModal')}
-                                        </DropdownMenuItem>
-                                        <DropdownMenuItem onClick={() => handleOpenFullscreen(p)}>
-                                            <Maximize2 className='size-3.5' />
-                                            {t('playersPage.table.viewFullscreen')}
-                                        </DropdownMenuItem>
-                                        <DropdownMenuSeparator />
-                                        <DropdownMenuItem
-                                            onClick={() => openCreatePunishment({ target: p.username })}
-                                            className='text-destructive focus:text-destructive'
-                                        >
-                                            <Gavel className='size-3.5' />
-                                            {t('playersPage.table.sanction')}
-                                        </DropdownMenuItem>
-                                    </DropdownMenuGroup>
-                                </DropdownMenuContent>
-                            </DropdownMenu>
-                        </div>
-                    );
-                },
-            }),
-        ] as ColumnDef<DataTableFeatures, OfflinePlayerSummary>[],
+                    cell: ({ row }) =>
+                        row.original.lastLogin > 0 ? (
+                            <span
+                                className='text-xs text-muted-foreground tabular-nums'
+                                title={formatActionFullDate(row.original.lastLogin)}
+                            >
+                                <RelativeTime timestamp={normalizeTimestampMs(row.original.lastLogin)} />
+                            </span>
+                        ) : (
+                            <span className='text-xs text-muted-foreground'>—</span>
+                        ),
+                }),
+                columnHelper.accessor('firstLogin', {
+                    header: ({ column }) => (
+                        <DataTableColumnHeader column={column} title={t('playersPage.table.firstLogin')} />
+                    ),
+                    cell: ({ row }) =>
+                        row.original.firstLogin > 0 ? (
+                            <span
+                                className='text-xs text-muted-foreground tabular-nums'
+                                title={formatActionFullDate(row.original.firstLogin)}
+                            >
+                                <RelativeTime timestamp={normalizeTimestampMs(row.original.firstLogin)} />
+                            </span>
+                        ) : (
+                            <span className='text-xs text-muted-foreground'>—</span>
+                        ),
+                }),
+                ...(allowIpLookup
+                    ? [
+                          columnHelper.accessor('lastIp', {
+                              header: () => <span className='text-xs'>{t('playersPage.table.ip')}</span>,
+                              cell: ({ row }) => (
+                                  <span className='font-mono text-xs text-muted-foreground'>
+                                      {row.original.lastIp || '—'}
+                                  </span>
+                              ),
+                          }),
+                      ]
+                    : []),
+                columnHelper.display({
+                    id: 'actions',
+                    header: () => <span className='sr-only'>{t('playersPage.table.actions')}</span>,
+                    cell: ({ row }) => {
+                        const p = row.original;
+                        return (
+                            <div className='flex justify-end' onClick={(e) => e.stopPropagation()}>
+                                <DropdownMenu>
+                                    <DropdownMenuTrigger
+                                        render={
+                                            <Button type='button' variant='ghost' size='icon-xs'>
+                                                <MoreHorizontal className='size-4' />
+                                                <span className='sr-only'>{t('playersPage.table.actions')}</span>
+                                            </Button>
+                                        }
+                                    />
+                                    <DropdownMenuContent align='end' className='w-48'>
+                                        <DropdownMenuGroup>
+                                            <DropdownMenuLabel>{p.username}</DropdownMenuLabel>
+                                            <DropdownMenuItem onClick={() => handleOpenModal(p)}>
+                                                <Eye className='size-3.5' />
+                                                {t('playersPage.table.viewModal')}
+                                            </DropdownMenuItem>
+                                            <DropdownMenuItem onClick={() => handleOpenFullscreen(p)}>
+                                                <Maximize2 className='size-3.5' />
+                                                {t('playersPage.table.viewFullscreen')}
+                                            </DropdownMenuItem>
+                                            <DropdownMenuSeparator />
+                                            <DropdownMenuItem
+                                                onClick={() => openCreatePunishment({ target: p.username })}
+                                                className='text-destructive focus:text-destructive'
+                                            >
+                                                <Gavel className='size-3.5' />
+                                                {t('playersPage.table.sanction')}
+                                            </DropdownMenuItem>
+                                        </DropdownMenuGroup>
+                                    </DropdownMenuContent>
+                                </DropdownMenu>
+                            </div>
+                        );
+                    },
+                }),
+            ] as ColumnDef<DataTableFeatures, OfflinePlayerSummary>[],
         [allowIpLookup, openCreatePunishment, t]
     );
 
@@ -645,18 +643,18 @@ export const PlayersExplorer = () => {
                         <div className='flex flex-wrap items-center gap-2'>
                             {/* Main search input */}
                             <div className='relative min-w-56 flex-1'>
-                                <Search className='pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground' />
+                                <Search className='pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground' />
                                 <Input
                                     value={draftFilters.query}
                                     onChange={(e) => setDraftFilters((prev) => ({ ...prev, query: e.target.value }))}
                                     placeholder={t('playersPage.searchPlaceholder')}
-                                    className='h-8 pl-8 pr-8 text-xs'
+                                    className='h-8 pr-8 pl-8 text-xs'
                                 />
                                 {draftFilters.query && (
                                     <button
                                         type='button'
                                         onClick={() => updateImmediateFilter('query', '')}
-                                        className='absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground'
+                                        className='absolute top-1/2 right-2 -translate-y-1/2 text-muted-foreground hover:text-foreground'
                                     >
                                         <X className='size-3.5' />
                                     </button>
@@ -744,9 +742,7 @@ export const PlayersExplorer = () => {
                                         type='button'
                                         size='xs'
                                         variant={appliedFilters.bannedOnly ? 'destructive' : 'outline'}
-                                        onClick={() =>
-                                            updateImmediateFilter('bannedOnly', !appliedFilters.bannedOnly)
-                                        }
+                                        onClick={() => updateImmediateFilter('bannedOnly', !appliedFilters.bannedOnly)}
                                     >
                                         <Ban className='size-3' />
                                         {t('playersPage.filters.banned')}
@@ -847,7 +843,8 @@ export const PlayersExplorer = () => {
                     <div className='flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-3 text-xs text-muted-foreground'>
                         <div className='flex items-center gap-2'>
                             <span className='tabular-nums'>
-                                {t('playersPage.stats.totalPlayers')}: <strong className='text-foreground'>{totalElements}</strong>
+                                {t('playersPage.stats.totalPlayers')}:{' '}
+                                <strong className='text-foreground'>{totalElements}</strong>
                             </span>
                             <div className='flex items-center gap-1'>
                                 {PAGE_SIZE_OPTIONS.map((size) => (

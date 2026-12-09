@@ -62,12 +62,7 @@ interface PlayerNotesSectionProps {
     variant: 'modal' | 'page';
 }
 
-export const PlayerNotesSection = ({
-    playerUuid,
-    playerUsername,
-    notes,
-    variant,
-}: PlayerNotesSectionProps) => {
+export const PlayerNotesSection = ({ playerUuid, playerUsername, notes, variant }: PlayerNotesSectionProps) => {
     const { t } = useTranslation();
     const { serverApi, isAuthenticated } = useDaiana();
     const hasPermission = useUserStore((state) => state.hasPermission);
@@ -404,11 +399,7 @@ export const PlayerNotesSection = ({
                             >
                                 {t('playerProfile.notes.cancel')}
                             </Button>
-                            <Button
-                                type='submit'
-                                size='xs'
-                                disabled={creating || newNoteText.trim().length === 0}
-                            >
+                            <Button type='submit' size='xs' disabled={creating || newNoteText.trim().length === 0}>
                                 {creating && <Loader2 className='size-3 animate-spin' />}
                                 {t('playerProfile.notes.create')}
                             </Button>
@@ -526,7 +517,7 @@ export const PlayerNotesSection = ({
                                 ) : (
                                     <div className='space-y-2'>
                                         <div className='flex items-start justify-between gap-2'>
-                                            <p className='whitespace-pre-wrap break-words text-xs leading-relaxed text-foreground'>
+                                            <p className='text-xs leading-relaxed break-words whitespace-pre-wrap text-foreground'>
                                                 {note.note}
                                             </p>
                                             {(allowEdit || allowDelete) && (

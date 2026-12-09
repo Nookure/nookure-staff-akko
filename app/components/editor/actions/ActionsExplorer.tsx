@@ -1,3 +1,4 @@
+import { DateRangePicker, type DateTimeRange } from '@/components/editor/shared/DateRangePicker';
 import { createColumnHelper } from '@tanstack/react-table';
 import { IconEye } from '@tabler/icons-react';
 import {
@@ -69,8 +70,7 @@ interface ActionFilterState {
     category: 'all' | ActionCategory;
     actionTypeId: string;
     serverName: string;
-    fromDate: string;
-    toDate: string;
+    dateRange: DateTimeRange;
     onlyEvidence: boolean;
 }
 
@@ -80,8 +80,7 @@ const DEFAULT_FILTERS: ActionFilterState = {
     category: 'all',
     actionTypeId: 'all',
     serverName: '',
-    fromDate: '',
-    toDate: '',
+    dateRange: {},
     onlyEvidence: false,
 };
 
@@ -92,8 +91,7 @@ function countActiveFilters(filters: ActionFilterState): number {
     if (filters.category !== 'all') count++;
     if (filters.actionTypeId !== 'all') count++;
     if (filters.serverName.trim()) count++;
-    if (filters.fromDate) count++;
-    if (filters.toDate) count++;
+    if (filters.dateRange.from || filters.dateRange.to) count++;
     if (filters.onlyEvidence) count++;
     return count;
 }
@@ -104,8 +102,7 @@ function countAdvancedFilters(filters: ActionFilterState): number {
     if (filters.target.trim()) count++;
     if (filters.actionTypeId !== 'all') count++;
     if (filters.serverName.trim()) count++;
-    if (filters.fromDate) count++;
-    if (filters.toDate) count++;
+    if (filters.dateRange.from || filters.dateRange.to) count++;
     return count;
 }
 
@@ -113,8 +110,8 @@ const buildActionQueryRequest = (filters: ActionFilterState, page: number, pageS
     const actor = filters.actor.trim();
     const target = filters.target.trim();
     const serverName = filters.serverName.trim();
-    const fromMs = filters.fromDate ? new Date(filters.fromDate).getTime() : undefined;
-    const toMs = filters.toDate ? new Date(filters.toDate).getTime() : undefined;
+    const fromMs = filters.dateRange.from ? filters.dateRange.from.getTime() : undefined;
+    const toMs = filters.dateRange.to ? filters.dateRange.to.getTime() : undefined;
 
     return ActionQueryRequest.create({
         page,
@@ -224,13 +221,11 @@ function matchesLiveFilters(action: ActionEntry, filters: ActionFilterState, qui
     }
 
     const tsMs = normalizeTimestampMs(action.createdAt);
-    if (filters.fromDate) {
-        const fromMs = new Date(filters.fromDate).getTime();
-        if (!Number.isNaN(fromMs) && tsMs < fromMs) return false;
+    if (filters.dateRange.from && tsMs < filters.dateRange.from.getTime()) {
+        return false;
     }
-    if (filters.toDate) {
-        const toMs = new Date(filters.toDate).getTime();
-        if (!Number.isNaN(toMs) && tsMs > toMs) return false;
+    if (filters.dateRange.to && tsMs > filters.dateRange.to.getTime()) {
+        return false;
     }
 
     const q = quickSearch.trim().toLowerCase();
@@ -865,32 +860,21 @@ export const ActionsExplorer = () => {
                                     />
                                 </div>
 
-                                <div className='flex flex-col gap-1.5'>
-                                    <Label htmlFor='filter-from' className='text-xs'>
-                                        {t('actions.fromDate')}
+                                <div className='flex flex-col gap-1.5 sm:col-span-2'>
+                                    <Label className='text-xs'>
+                                        {t('actions.fromDate')} / {t('actions.toDate')}
                                     </Label>
-                                    <Input
-                                        id='filter-from'
-                                        type='datetime-local'
-                                        value={draftFilters.fromDate}
-                                        onChange={(e) =>
-                                            setDraftFilters((prev) => ({ ...prev, fromDate: e.target.value }))
-                                        }
-                                    />
-                                </div>
-
-                                <div className='flex flex-col gap-1.5'>
-                                    <Label htmlFor='filter-to' className='text-xs'>
-                                        {t('actions.toDate')}
-                                    </Label>
-                                    <Input
-                                        id='filter-to'
-                                        type='datetime-local'
-                                        value={draftFilters.toDate}
-                                        onChange={(e) =>
-                                            setDraftFilters((prev) => ({ ...prev, toDate: e.target.value }))
-                                        }
-                                    />
+                                    <div>
+                                        <DateRangePicker
+                                            value={draftFilters.dateRange}
+                                            onChange={(next) =>
+                                                setDraftFilters((prev) => ({ ...prev, dateRange: next }))
+                                            }
+                                            fromLabel={t('actions.fromDate')}
+                                            toLabel={t('actions.toDate')}
+                                            clearLabel={t('actions.clearFilters')}
+                                        />
+                                    </div>
                                 </div>
                             </div>
 

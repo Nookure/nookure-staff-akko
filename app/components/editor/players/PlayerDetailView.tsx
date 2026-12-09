@@ -2,10 +2,7 @@ import { ActionBadge } from '@/components/editor/actions/ActionBadge';
 import ActionDetailDialog from '@/components/editor/actions/ActionDetailDialog';
 import { PlayerNotesSection } from '@/components/editor/players/PlayerNotesSection';
 import { PunishmentDetailModal } from '@/components/editor/punishments/PunishmentDetailModal';
-import {
-    PunishmentStatusBadge,
-    PunishmentTypeBadge,
-} from '@/components/editor/punishments/PunishmentTypeBadge';
+import { PunishmentStatusBadge, PunishmentTypeBadge } from '@/components/editor/punishments/PunishmentTypeBadge';
 import { RelativeTime } from '@/components/editor/shared/RelativeTime';
 import { WidgetEmptyState } from '@/components/editor/shared/WidgetEmptyState';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -218,7 +215,17 @@ export const PlayerDetailView = ({
                 setLoading(false);
             }
         }
-    }, [initialSummary?.username, isAuthenticated, normalizedLookupUuid, playerName, serverApi, setProfileInStore, t, targetKey, variant]);
+    }, [
+        initialSummary?.username,
+        isAuthenticated,
+        normalizedLookupUuid,
+        playerName,
+        serverApi,
+        setProfileInStore,
+        t,
+        targetKey,
+        variant,
+    ]);
 
     // Reset & load profile when player changes
     useEffect(() => {
@@ -440,7 +447,7 @@ export const PlayerDetailView = ({
                 className={
                     variant === 'page'
                         ? 'rounded-xl border border-border/80 bg-card p-5 shadow-xs'
-                        : 'border-b border-border/70 pb-4 pr-6'
+                        : 'border-b border-border/70 pr-6 pb-4'
                 }
             >
                 <div className='flex flex-wrap items-start justify-between gap-4'>
@@ -697,7 +704,9 @@ export const PlayerDetailView = ({
                     {/* Summary Metrics Strip */}
                     <div className='grid grid-cols-2 gap-2.5 sm:grid-cols-4'>
                         <div className='rounded-lg border border-border/70 bg-muted/20 p-3'>
-                            <div className='text-[11px] text-muted-foreground'>{t('playerProfile.summary.playtime')}</div>
+                            <div className='text-[11px] text-muted-foreground'>
+                                {t('playerProfile.summary.playtime')}
+                            </div>
                             <div className='mt-0.5 text-base font-semibold tabular-nums'>
                                 {formatPlaytimeSeconds(totalPlaytime)}
                             </div>
@@ -712,7 +721,9 @@ export const PlayerDetailView = ({
                         </div>
 
                         <div className='rounded-lg border border-border/70 bg-muted/20 p-3'>
-                            <div className='text-[11px] text-muted-foreground'>{t('playerProfile.summary.lastSeen')}</div>
+                            <div className='text-[11px] text-muted-foreground'>
+                                {t('playerProfile.summary.lastSeen')}
+                            </div>
                             <div className='mt-0.5 text-sm font-semibold tabular-nums'>
                                 {summary?.lastLogin ? (
                                     <span title={formatActionFullDate(summary.lastLogin)}>
@@ -868,15 +879,13 @@ export const PlayerDetailView = ({
                             ) : (
                                 <div
                                     className={
-                                        variant === 'page'
-                                            ? 'grid grid-cols-1 gap-5 lg:grid-cols-2'
-                                            : 'space-y-5'
+                                        variant === 'page' ? 'grid grid-cols-1 gap-5 lg:grid-cols-2' : 'space-y-5'
                                     }
                                 >
                                     {/* Recent Sessions */}
                                     {allowStats && (
                                         <div className='space-y-2'>
-                                            <h3 className='flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground'>
+                                            <h3 className='flex items-center gap-1.5 text-xs font-semibold tracking-wide text-muted-foreground uppercase'>
                                                 <Clock className='size-3.5' />
                                                 {t('playerProfile.activity.recentSessions')}
                                             </h3>
@@ -900,11 +909,16 @@ export const PlayerDetailView = ({
                                                                     <div className='text-[11px] text-muted-foreground'>
                                                                         {session.endedAt > 0
                                                                             ? formatActionFullDate(session.endedAt)
-                                                                            : t('dashboard.playerInspect.activeSession')}
+                                                                            : t(
+                                                                                  'dashboard.playerInspect.activeSession'
+                                                                              )}
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <Badge variant='secondary' className='font-mono text-[11px]'>
+                                                            <Badge
+                                                                variant='secondary'
+                                                                className='font-mono text-[11px]'
+                                                            >
                                                                 {formatPlaytimeSeconds(session.durationSeconds)}
                                                             </Badge>
                                                         </div>
@@ -917,7 +931,7 @@ export const PlayerDetailView = ({
                                     {/* Recent Actions */}
                                     {allowActions && (
                                         <div className='space-y-2'>
-                                            <h3 className='flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground'>
+                                            <h3 className='flex items-center gap-1.5 text-xs font-semibold tracking-wide text-muted-foreground uppercase'>
                                                 <Activity className='size-3.5' />
                                                 {t('playerProfile.activity.recentActions')}
                                             </h3>

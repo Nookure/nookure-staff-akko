@@ -47,6 +47,8 @@ export enum ActionType {
     STAFF_ALT_APPROVE = 32,
     STAFF_ALT_UNAPPROVE = 33,
     STAFF_NOTE_EDIT = 34,
+    STAFF_ESCALATION_APPROVE = 35,
+    STAFF_ESCALATION_REJECT = 36,
     UNRECOGNIZED = -1,
 }
 
@@ -157,6 +159,12 @@ export function actionTypeFromJSON(object: any): ActionType {
         case 34:
         case 'STAFF_NOTE_EDIT':
             return ActionType.STAFF_NOTE_EDIT;
+        case 35:
+        case 'STAFF_ESCALATION_APPROVE':
+            return ActionType.STAFF_ESCALATION_APPROVE;
+        case 36:
+        case 'STAFF_ESCALATION_REJECT':
+            return ActionType.STAFF_ESCALATION_REJECT;
         case -1:
         case 'UNRECOGNIZED':
         default:
@@ -236,6 +244,10 @@ export function actionTypeToJSON(object: ActionType): string {
             return 'STAFF_ALT_UNAPPROVE';
         case ActionType.STAFF_NOTE_EDIT:
             return 'STAFF_NOTE_EDIT';
+        case ActionType.STAFF_ESCALATION_APPROVE:
+            return 'STAFF_ESCALATION_APPROVE';
+        case ActionType.STAFF_ESCALATION_REJECT:
+            return 'STAFF_ESCALATION_REJECT';
         case ActionType.UNRECOGNIZED:
         default:
             return 'UNRECOGNIZED';

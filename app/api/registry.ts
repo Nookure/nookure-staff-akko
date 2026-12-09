@@ -22,17 +22,24 @@ import {
     UpdatePlayerNoteResponse,
 } from '@/protocol/player';
 import {
+    ApproveEscalationRequest,
+    ApproveEscalationResponse,
     CreatePunishmentRequest,
     CreatePunishmentResponse,
+    EscalationNotification,
     EvidenceConfirmUploadRequest,
     EvidenceConfirmUploadResponse,
     EvidencePresignedUploadRequest,
     EvidencePresignedUploadResponse,
     PardonPunishmentRequest,
     PardonPunishmentResponse,
+    PendingEscalationQueryRequest,
+    PendingEscalationQueryResponse,
     PunishmentNotification,
     PunishmentQueryRequest,
     PunishmentQueryResponse,
+    RejectEscalationRequest,
+    RejectEscalationResponse,
     RemoveEvidenceRequest,
     RemoveEvidenceResponse,
     SyncPunishmentTemplates,
@@ -56,6 +63,7 @@ import {
 
 const Permissions = {
     STAFF_PERMISSION: 'nookure.staff',
+    STAFF_ADMIN_PERMISSION: 'nookure.staff.admin',
     PLAYER_LIST_PERMISSION: 'nookure.staff.player-list',
     ACTION_VIEW_PERMISSION: 'nookure.staff.actions.view',
     STAFF_ROLLBACK_VIEW: 'nookure.staff.rollback.view',
@@ -65,6 +73,9 @@ const Permissions = {
     PUNISHMENT_EVIDENCE: 'nookure.staff.evidence',
     PUNISHMENT_EVIDENCE_ADMIN: 'nookure.staff.evidence.admin',
     PUNISHMENT_EVIDENCE_REMOVE_OTHERS: 'nookure.staff.evidence.remove.others',
+    PUNISHMENT_ESCALATION_VIEW: 'nookure.staff.warn.escalation.view',
+    PUNISHMENT_ESCALATION_APPROVE: 'nookure.staff.warn.escalation.approve',
+    PUNISHMENT_ESCALATION_APPROVE_FORCE: 'nookure.staff.warn.escalation.approve.force',
     STAFF_NOTES: 'nookure.staff.notes',
     STAFF_NOTES_ADMIN: 'nookure.staff.notes.admin',
     STAFF_NOTES_LIST: 'nookure.staff.notes.list',
@@ -275,6 +286,34 @@ export const AkkoPacketRegistry = {
         true,
         [Permissions.STAFF_NOTES_REMOVE, Permissions.STAFF_NOTES_REMOVE_OTHERS, Permissions.STAFF_NOTES_ADMIN]
     ),
+    PENDING_ESCALATION_QUERY_REQUEST: new AkkoPacketRegistryEntry(
+        'PENDING_ESCALATION_QUERY_REQUEST',
+        0x26,
+        PendingEscalationQueryRequest,
+        PacketDirection.SERVERBOUND,
+        true,
+        [
+            Permissions.PUNISHMENT_ESCALATION_VIEW,
+            Permissions.PUNISHMENT_ESCALATION_APPROVE,
+            Permissions.STAFF_ADMIN_PERMISSION,
+        ]
+    ),
+    APPROVE_ESCALATION_REQUEST: new AkkoPacketRegistryEntry(
+        'APPROVE_ESCALATION_REQUEST',
+        0x27,
+        ApproveEscalationRequest,
+        PacketDirection.SERVERBOUND,
+        true,
+        [Permissions.PUNISHMENT_ESCALATION_APPROVE, Permissions.STAFF_ADMIN_PERMISSION]
+    ),
+    REJECT_ESCALATION_REQUEST: new AkkoPacketRegistryEntry(
+        'REJECT_ESCALATION_REQUEST',
+        0x28,
+        RejectEscalationRequest,
+        PacketDirection.SERVERBOUND,
+        true,
+        [Permissions.PUNISHMENT_ESCALATION_APPROVE, Permissions.STAFF_ADMIN_PERMISSION]
+    ),
     AUTH_KEY_RESPONSE: new AkkoPacketRegistryEntry(
         'AUTH_KEY_RESPONSE',
         0x02,
@@ -472,6 +511,34 @@ export const AkkoPacketRegistry = {
         'PLAYER_NOTE_NOTIFICATION',
         0x25,
         PlayerNoteNotification,
+        PacketDirection.CLIENTBOUND,
+        false
+    ),
+    PENDING_ESCALATION_QUERY_RESPONSE: new AkkoPacketRegistryEntry(
+        'PENDING_ESCALATION_QUERY_RESPONSE',
+        0x26,
+        PendingEscalationQueryResponse,
+        PacketDirection.CLIENTBOUND,
+        true
+    ),
+    APPROVE_ESCALATION_RESPONSE: new AkkoPacketRegistryEntry(
+        'APPROVE_ESCALATION_RESPONSE',
+        0x27,
+        ApproveEscalationResponse,
+        PacketDirection.CLIENTBOUND,
+        true
+    ),
+    REJECT_ESCALATION_RESPONSE: new AkkoPacketRegistryEntry(
+        'REJECT_ESCALATION_RESPONSE',
+        0x28,
+        RejectEscalationResponse,
+        PacketDirection.CLIENTBOUND,
+        true
+    ),
+    ESCALATION_NOTIFICATION: new AkkoPacketRegistryEntry(
+        'ESCALATION_NOTIFICATION',
+        0x29,
+        EscalationNotification,
         PacketDirection.CLIENTBOUND,
         false
     ),

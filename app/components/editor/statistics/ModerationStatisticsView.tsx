@@ -47,7 +47,6 @@ export function ModerationStatisticsView({ data, loading = false }: ModerationSt
         return data.dailyTrend.map((point) => ({
             label: formatter.format(new Date(`${point.dayDate}T00:00:00`)),
             punishmentsCount: point.punishmentsCount,
-            actionsCount: point.actionsCount,
         }));
     }, [data, locale]);
 
@@ -58,13 +57,19 @@ export function ModerationStatisticsView({ data, loading = false }: ModerationSt
                     label: t('statistics.moderation.punishmentsSeries'),
                     color: 'var(--chart-1)',
                 },
-                actionsCount: {
-                    label: t('statistics.moderation.actionsSeries'),
-                    color: 'var(--chart-2)',
-                },
             }) satisfies ChartConfig,
         [t]
     );
+
+    const rankedStaff = React.useMemo(() => {
+        if (!data) return [];
+        return data.topStaff
+            .filter((staff) => staff.punishmentsIssued + staff.pardonsIssued > 0)
+            .sort(
+                (a, b) =>
+                    b.punishmentsIssued + b.pardonsIssued - (a.punishmentsIssued + a.pardonsIssued)
+            );
+    }, [data]);
 
     if (loading && !data) {
         return (
@@ -142,7 +147,7 @@ export function ModerationStatisticsView({ data, loading = false }: ModerationSt
                             <CardDescription>{t('statistics.moderation.trendDesc')}</CardDescription>
                         </CardHeader>
                         <CardContent>
-                            {trendData.length === 0 ? (
+                            {trendData.length === 0 || !data?.includePunishments ? (
                                 <Empty className='h-72 border'>
                                     <EmptyHeader>
                                         <EmptyMedia variant='icon'>
@@ -176,26 +181,14 @@ export function ModerationStatisticsView({ data, loading = false }: ModerationSt
                                         />
                                         <ChartTooltip content={<ChartTooltipContent indicator='line' />} />
                                         <ChartLegend content={<ChartLegendContent />} />
-                                        {data?.includePunishments && (
-                                            <Area
-                                                dataKey='punishmentsCount'
-                                                type='monotone'
-                                                fill='var(--color-punishmentsCount)'
-                                                fillOpacity={0.28}
-                                                stroke='var(--color-punishmentsCount)'
-                                                strokeWidth={2}
-                                            />
-                                        )}
-                                        {data?.includeActions && (
-                                            <Area
-                                                dataKey='actionsCount'
-                                                type='monotone'
-                                                fill='var(--color-actionsCount)'
-                                                fillOpacity={0.18}
-                                                stroke='var(--color-actionsCount)'
-                                                strokeWidth={2}
-                                            />
-                                        )}
+                                        <Area
+                                            dataKey='punishmentsCount'
+                                            type='monotone'
+                                            fill='var(--color-punishmentsCount)'
+                                            fillOpacity={0.28}
+                                            stroke='var(--color-punishmentsCount)'
+                                            strokeWidth={2}
+                                        />
                                     </AreaChart>
                                 </ChartContainer>
                             )}
@@ -255,7 +248,7 @@ export function ModerationStatisticsView({ data, loading = false }: ModerationSt
                             <CardDescription>{t('statistics.moderation.staffRankingDesc')}</CardDescription>
                         </CardHeader>
                         <CardContent>
-                            {!data || data.topStaff.length === 0 ? (
+                            {rankedStaff.length === 0 ? (
                                 <Empty className='h-64 border'>
                                     <EmptyHeader>
                                         <EmptyMedia variant='icon'>
@@ -279,19 +272,13 @@ export function ModerationStatisticsView({ data, loading = false }: ModerationSt
                                                     {t('statistics.moderation.colPardons')}
                                                 </TableHead>
                                                 <TableHead className='text-right'>
-                                                    {t('statistics.moderation.colActions')}
-                                                </TableHead>
-                                                <TableHead className='text-right'>
                                                     {t('statistics.moderation.colTotal')}
                                                 </TableHead>
                                             </TableRow>
                                         </TableHeader>
                                         <TableBody>
-                                            {data.topStaff.map((staff, idx) => {
-                                                const total =
-                                                    staff.punishmentsIssued +
-                                                    staff.pardonsIssued +
-                                                    staff.actionsLogged;
+                                            {rankedStaff.map((staff, idx) => {
+                                                const total = staff.punishmentsIssued + staff.pardonsIssued;
                                                 return (
                                                     <TableRow key={staff.staff?.uuid || staff.staffName || idx}>
                                                         <TableCell className='font-mono text-xs text-muted-foreground'>
@@ -310,9 +297,6 @@ export function ModerationStatisticsView({ data, loading = false }: ModerationSt
                                                         </TableCell>
                                                         <TableCell className='text-right text-xs text-muted-foreground tabular-nums'>
                                                             {staff.pardonsIssued}
-                                                        </TableCell>
-                                                        <TableCell className='text-right text-xs text-muted-foreground tabular-nums'>
-                                                            {staff.actionsLogged}
                                                         </TableCell>
                                                         <TableCell className='text-right'>
                                                             <Badge

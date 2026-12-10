@@ -78,15 +78,17 @@ export default function StatisticsModerationPage() {
 
     const handleExportCsv = () => {
         if (!data) return;
+        const rankedStaff = data.topStaff
+            .filter((s) => s.punishmentsIssued + s.pardonsIssued > 0)
+            .sort((a, b) => b.punishmentsIssued + b.pardonsIssued - (a.punishmentsIssued + a.pardonsIssued));
         downloadCsv(
-            data.topStaff.map((s, idx) => ({
+            rankedStaff.map((s, idx) => ({
                 rank: idx + 1,
                 staffName: s.staff?.username || s.staffName,
                 uuid: s.staff?.uuid ?? '',
                 punishmentsIssued: s.punishmentsIssued,
                 pardonsIssued: s.pardonsIssued,
-                actionsLogged: s.actionsLogged,
-                total: s.punishmentsIssued + s.pardonsIssued + s.actionsLogged,
+                total: s.punishmentsIssued + s.pardonsIssued,
             })),
             `moderation-staff-stats-${preset}`
         );

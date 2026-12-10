@@ -62,7 +62,7 @@ export const DisconnectListener = () => {
 
                 <div className='space-y-2 py-2 text-xs'>
                     <p className='text-muted-foreground'>{t('disconnect.newSessionHint')}</p>
-                    <CodeBlock code='/akko connect' />
+                    <CodeBlock code='/staff editor' />
                 </div>
 
                 <DialogFooter>

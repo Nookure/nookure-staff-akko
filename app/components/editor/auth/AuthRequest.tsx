@@ -138,11 +138,11 @@ export const AuthRequest = () => {
                         tabs={[
                             {
                                 label: t('auth.chatTab'),
-                                code: `/akko auth ${key}`,
+                                code: `/staff editor auth ${key}`,
                             },
                             {
                                 label: t('auth.consoleTab'),
-                                code: `akko auth ${key}`,
+                                code: `staff editor auth ${key}`,
                             },
                         ]}
                     />

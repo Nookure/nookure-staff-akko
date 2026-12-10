@@ -11,6 +11,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <meta name='viewport' content='width=device-width, initial-scale=1' />
                 <meta name='color-scheme' content='light dark' />
                 <link rel='shortcut icon' href='/favicon.svg' type='image/svg+xml' />
+                <script src='/env-config.js' />
                 <script
                     dangerouslySetInnerHTML={{
                         __html: `(function(){try{var t=localStorage.getItem('color-scheme');var m=document.querySelector('meta[name="color-scheme"]');if(t==='light'||t==='dark'){if(m)m.content=t;document.documentElement.classList.toggle('dark',t==='dark');}else{if(m)m.content='light dark';document.documentElement.classList.toggle('dark',window.matchMedia('(prefers-color-scheme: dark)').matches);}}catch(e){}})();`,

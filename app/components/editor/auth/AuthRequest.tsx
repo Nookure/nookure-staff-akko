@@ -6,6 +6,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Spinner } from '@/components/ui/spinner';
 import { useDaiana, usePacketListener, useTrustedPacketListener } from '@/hooks/daiana';
 import { useTranslation } from '@/i18n/i18n';
+import { getDaianaHost } from '@/lib/env';
 import { AuthComplete, AuthKey } from '@/protocol/auth';
 import { useUserStore } from '@/store/user-store';
 import { DaianaClient, deriveWebSocketUrl, isValidUuid } from 'daiana4ts';
@@ -26,7 +27,7 @@ export const AuthRequest = () => {
 
     const setUser = useUserStore((state) => state.setUser);
 
-    const SERVER_URL = import.meta.env.VITE_DAIANA_HOST || 'https://daiana.nookure.com';
+    const SERVER_URL = getDaianaHost();
 
     const isConnecting = useRef(false);
     const hasRequestedKey = useRef(false);

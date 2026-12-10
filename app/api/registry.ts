@@ -53,12 +53,18 @@ import {
     StaffStateUpdate,
 } from '@/protocol/server';
 import {
+    ActivityInsightsQueryRequest,
+    ActivityInsightsQueryResponse,
     DailyStatisticsQueryRequest,
     DailyStatisticsQueryResponse,
+    ModerationStatisticsQueryRequest,
+    ModerationStatisticsQueryResponse,
     OnlineSnapshotQueryRequest,
     OnlineSnapshotQueryResponse,
     PlayerSessionQueryRequest,
     PlayerSessionQueryResponse,
+    TopPlayersQueryRequest,
+    TopPlayersQueryResponse,
 } from '@/protocol/statistics';
 
 const Permissions = {
@@ -66,6 +72,7 @@ const Permissions = {
     STAFF_ADMIN_PERMISSION: 'nookure.staff.admin',
     PLAYER_LIST_PERMISSION: 'nookure.staff.player-list',
     ACTION_VIEW_PERMISSION: 'nookure.staff.actions.view',
+    STATISTICS_VIEW_PERMISSION: 'nookure.staff.statistics.view',
     STAFF_ROLLBACK_VIEW: 'nookure.staff.rollback.view',
     STAFF_ROLLBACK: 'nookure.staff.rollback',
     STAFF_ROLLBACK_RESTORE: 'nookure.staff.rollback.restore',
@@ -314,6 +321,30 @@ export const AkkoPacketRegistry = {
         true,
         [Permissions.PUNISHMENT_ESCALATION_APPROVE, Permissions.STAFF_ADMIN_PERMISSION]
     ),
+    TOP_PLAYERS_QUERY_REQUEST: new AkkoPacketRegistryEntry(
+        'TOP_PLAYERS_QUERY_REQUEST',
+        0x2a,
+        TopPlayersQueryRequest,
+        PacketDirection.SERVERBOUND,
+        true,
+        [Permissions.STATISTICS_VIEW_PERMISSION, Permissions.STAFF_ADMIN_PERMISSION]
+    ),
+    ACTIVITY_INSIGHTS_QUERY_REQUEST: new AkkoPacketRegistryEntry(
+        'ACTIVITY_INSIGHTS_QUERY_REQUEST',
+        0x2b,
+        ActivityInsightsQueryRequest,
+        PacketDirection.SERVERBOUND,
+        true,
+        [Permissions.STATISTICS_VIEW_PERMISSION, Permissions.STAFF_ADMIN_PERMISSION]
+    ),
+    MODERATION_STATISTICS_QUERY_REQUEST: new AkkoPacketRegistryEntry(
+        'MODERATION_STATISTICS_QUERY_REQUEST',
+        0x2c,
+        ModerationStatisticsQueryRequest,
+        PacketDirection.SERVERBOUND,
+        true,
+        [Permissions.STATISTICS_VIEW_PERMISSION, Permissions.STAFF_ADMIN_PERMISSION]
+    ),
     AUTH_KEY_RESPONSE: new AkkoPacketRegistryEntry(
         'AUTH_KEY_RESPONSE',
         0x02,
@@ -541,6 +572,27 @@ export const AkkoPacketRegistry = {
         EscalationNotification,
         PacketDirection.CLIENTBOUND,
         false
+    ),
+    TOP_PLAYERS_QUERY_RESPONSE: new AkkoPacketRegistryEntry(
+        'TOP_PLAYERS_QUERY_RESPONSE',
+        0x2a,
+        TopPlayersQueryResponse,
+        PacketDirection.CLIENTBOUND,
+        true
+    ),
+    ACTIVITY_INSIGHTS_QUERY_RESPONSE: new AkkoPacketRegistryEntry(
+        'ACTIVITY_INSIGHTS_QUERY_RESPONSE',
+        0x2b,
+        ActivityInsightsQueryResponse,
+        PacketDirection.CLIENTBOUND,
+        true
+    ),
+    MODERATION_STATISTICS_QUERY_RESPONSE: new AkkoPacketRegistryEntry(
+        'MODERATION_STATISTICS_QUERY_RESPONSE',
+        0x2c,
+        ModerationStatisticsQueryResponse,
+        PacketDirection.CLIENTBOUND,
+        true
     ),
 } as const;
 

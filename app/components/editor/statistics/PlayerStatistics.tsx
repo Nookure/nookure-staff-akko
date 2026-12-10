@@ -1,5 +1,6 @@
 import * as React from 'react';
-import { BarChart3 } from 'lucide-react';
+import { ArrowUpRight, BarChart3 } from 'lucide-react';
+import { Link, useParams } from 'react-router';
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from 'recharts';
 import { TimeRangeSelector, type StatsTimeRange } from '@/components/editor/shared/TimeRangeSelector';
 import {
@@ -52,6 +53,7 @@ function toLocalIsoDate(date: Date): string {
 }
 
 export const PlayerStatistics = ({ range: controlledRange, onRangeChange }: PlayerStatisticsProps) => {
+    const { roomId } = useParams();
     const { t, locale } = useTranslation();
     const { hour12 } = useSettings();
     const { serverApi, isAuthenticated } = useDaiana();
@@ -284,6 +286,15 @@ export const PlayerStatistics = ({ range: controlledRange, onRangeChange }: Play
                         <span className='text-muted-foreground'>{t('dashboard.chart.newPlayers')}:</span>
                         <span className='font-semibold tabular-nums'>{summary.newPlayers}</span>
                     </div>
+                )}
+                {roomId && (
+                    <Link
+                        to={`/editor/${roomId}/statistics`}
+                        className='ml-auto inline-flex items-center gap-1 font-medium text-primary hover:underline'
+                    >
+                        <span>{t('statistics.viewFullStats')}</span>
+                        <ArrowUpRight className='size-3.5' />
+                    </Link>
                 )}
             </CardFooter>
         </Card>

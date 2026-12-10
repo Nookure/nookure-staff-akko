@@ -9,5 +9,8 @@ export default [
         route('editor/:roomId/players/:playerId', 'routes/editor/player-detail.tsx'),
         route('editor/:roomId/punishments', 'routes/editor/punishments.tsx'),
         route('editor/:roomId/punishments/:punishmentId', 'routes/editor/punishment-detail.tsx'),
+        route('editor/:roomId/statistics', 'routes/editor/statistics.tsx'),
+        route('editor/:roomId/statistics/players', 'routes/editor/statistics-players.tsx'),
+        route('editor/:roomId/statistics/moderation', 'routes/editor/statistics-moderation.tsx'),
     ]),
 ] satisfies RouteConfig;

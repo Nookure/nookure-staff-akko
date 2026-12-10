@@ -13,7 +13,7 @@ import PlayerAvatar from '@/components/user/PlayerAvatar';
 import { useTranslation } from '@/i18n/i18n';
 import { useGlobalModalsStore } from '@/store/player-inspect-store';
 import { useServerStore } from '@/store/server-store';
-import { Activity, Gavel, LayoutDashboard, Plus, Shield, Users } from 'lucide-react';
+import { Activity, BarChart3, Gavel, LayoutDashboard, Plus, Shield, ShieldCheck, Trophy, Users } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 
@@ -55,6 +55,9 @@ export const CommandPalette = ({ open: controlledOpen, onOpenChange }: CommandPa
     const playersUrl = roomId ? `/editor/${roomId}/players` : '/editor/players';
     const actionsUrl = roomId ? `/editor/${roomId}/actions` : '/editor/actions';
     const punishmentsUrl = roomId ? `/editor/${roomId}/punishments` : '/editor/punishments';
+    const statsActivityUrl = roomId ? `/editor/${roomId}/statistics` : '/editor/statistics';
+    const statsPlayersUrl = roomId ? `/editor/${roomId}/statistics/players` : '/editor/statistics/players';
+    const statsModerationUrl = roomId ? `/editor/${roomId}/statistics/moderation` : '/editor/statistics/moderation';
 
     const handleGo = (url: string) => {
         setOpen(false);
@@ -117,6 +120,32 @@ export const CommandPalette = ({ open: controlledOpen, onOpenChange }: CommandPa
                         >
                             <Gavel />
                             <span>{t('sidebar.punishments')}</span>
+                        </CommandItem>
+                    </CommandGroup>
+
+                    <CommandSeparator />
+
+                    <CommandGroup heading={t('sidebar.statisticsSection')}>
+                        <CommandItem
+                            value={`statistics stats estadisticas activity actividad heatmap ${t('sidebar.statsActivity')}`}
+                            onSelect={() => handleGo(statsActivityUrl)}
+                        >
+                            <BarChart3 />
+                            <span>{t('sidebar.statsActivity')}</span>
+                        </CommandItem>
+                        <CommandItem
+                            value={`statistics top players ranking jugadores activos sessions sesiones ${t('sidebar.statsActivePlayers')}`}
+                            onSelect={() => handleGo(statsPlayersUrl)}
+                        >
+                            <Trophy />
+                            <span>{t('sidebar.statsActivePlayers')}</span>
+                        </CommandItem>
+                        <CommandItem
+                            value={`statistics moderation moderacion staff ${t('sidebar.statsModeration')}`}
+                            onSelect={() => handleGo(statsModerationUrl)}
+                        >
+                            <ShieldCheck />
+                            <span>{t('sidebar.statsModeration')}</span>
                         </CommandItem>
                     </CommandGroup>
 

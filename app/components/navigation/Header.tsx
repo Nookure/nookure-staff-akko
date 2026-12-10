@@ -15,16 +15,25 @@ export const EditorHeader = ({ onOpenCommandPalette }: { onOpenCommandPalette?: 
     const location = useLocation();
     const { t } = useTranslation();
 
+    const isStatsPlayersPage = location.pathname.endsWith('/statistics/players');
+    const isStatsModerationPage = location.pathname.endsWith('/statistics/moderation');
+    const isStatsActivityPage = location.pathname.endsWith('/statistics');
     const isActionsPage = location.pathname.endsWith('/actions');
-    const isPlayersPage = location.pathname.includes('/players');
+    const isPlayersPage = !isStatsPlayersPage && location.pathname.includes('/players');
     const isPunishmentsPage = location.pathname.includes('/punishments');
-    const pageTitle = isActionsPage
-        ? t('header.actions')
-        : isPlayersPage
-          ? t('header.players')
-          : isPunishmentsPage
-            ? t('header.punishments')
-            : t('header.dashboard');
+    const pageTitle = isStatsPlayersPage
+        ? t('header.statsActivePlayers')
+        : isStatsModerationPage
+          ? t('header.statsModeration')
+          : isStatsActivityPage
+            ? t('header.statsActivity')
+            : isActionsPage
+              ? t('header.actions')
+              : isPlayersPage
+                ? t('header.players')
+                : isPunishmentsPage
+                  ? t('header.punishments')
+                  : t('header.dashboard');
 
     return (
         <header className='flex h-(--header-height) shrink-0 items-center gap-2 border-b transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-(--header-height)'>

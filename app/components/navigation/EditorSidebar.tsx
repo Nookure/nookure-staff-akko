@@ -1,11 +1,14 @@
 import { Link, useLocation, useParams } from 'react-router';
 import {
+    IconChartAreaLine,
     IconDashboard,
     IconGavel,
     IconHelp,
     IconHistory,
     IconSettings,
+    IconShieldCheck,
     IconShoppingCart,
+    IconTrophy,
     IconUsers,
 } from '@tabler/icons-react';
 
@@ -40,10 +43,17 @@ export const EditorSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>
     const playersUrl = roomId ? `/editor/${roomId}/players` : '/editor/players';
     const actionsUrl = roomId ? `/editor/${roomId}/actions` : '/editor/actions';
     const punishmentsUrl = roomId ? `/editor/${roomId}/punishments` : '/editor/punishments';
+    const statsActivityUrl = roomId ? `/editor/${roomId}/statistics` : '/editor/statistics';
+    const statsPlayersUrl = roomId ? `/editor/${roomId}/statistics/players` : '/editor/statistics/players';
+    const statsModerationUrl = roomId ? `/editor/${roomId}/statistics/moderation` : '/editor/statistics/moderation';
+
     const isDashboardActive = location.pathname === dashboardUrl;
     const isPlayersActive = location.pathname.startsWith(playersUrl);
     const isActionsActive = location.pathname === actionsUrl;
     const isPunishmentsActive = location.pathname.startsWith(punishmentsUrl);
+    const isStatsActivityActive = location.pathname === statsActivityUrl;
+    const isStatsPlayersActive = location.pathname === statsPlayersUrl;
+    const isStatsModerationActive = location.pathname === statsModerationUrl;
 
     const pendingEvidenceCount = useMemo(
         () => punishments.filter((p) => p.requiresEvidence && p.active && !p.pardonedAt && !p.pardonReason).length,
@@ -87,6 +97,27 @@ export const EditorSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>
             icon: IconGavel,
             isActive: isPunishmentsActive,
             badge: pendingEvidenceCount > 0 ? pendingEvidenceCount : undefined,
+        },
+    ];
+
+    const navStatisticsItems = [
+        {
+            title: t('sidebar.statsActivity'),
+            url: statsActivityUrl,
+            icon: IconChartAreaLine,
+            isActive: isStatsActivityActive,
+        },
+        {
+            title: t('sidebar.statsActivePlayers'),
+            url: statsPlayersUrl,
+            icon: IconTrophy,
+            isActive: isStatsPlayersActive,
+        },
+        {
+            title: t('sidebar.statsModeration'),
+            url: statsModerationUrl,
+            icon: IconShieldCheck,
+            isActive: isStatsModerationActive,
         },
     ];
 
@@ -136,6 +167,7 @@ export const EditorSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>
 
             <SidebarContent>
                 <MainNavigation items={navMainItems} label={t('sidebar.platform')} />
+                <MainNavigation items={navStatisticsItems} label={t('sidebar.statisticsSection')} />
                 <SecondaryNavigation items={navSecondaryItems} className='mt-auto' />
             </SidebarContent>
 

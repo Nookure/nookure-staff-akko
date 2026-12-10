@@ -1,6 +1,6 @@
 import { Badge } from '@/components/ui/badge';
 import { useTranslation } from '@/i18n/i18n';
-import { getPunishmentMeta } from '@/lib/punishment';
+import { getPunishmentMeta, isPunishmentEffectivelyActive } from '@/lib/punishment';
 import { cn } from '@/lib/utils';
 import { PunishmentType, type PunishmentEntry } from '@/protocol/punishment';
 import { AlertTriangle, Ban, Clock, Globe, HelpCircle, LogOut, ShieldAlert, VolumeOff, VolumeX } from 'lucide-react';
@@ -51,10 +51,11 @@ export const PunishmentStatusBadge = ({
 }) => {
     const { t } = useTranslation();
     const isPardoned = Boolean(punishment.pardonedAt || punishment.pardonReason);
+    const isActive = isPunishmentEffectivelyActive(punishment);
 
     return (
         <div className='flex flex-wrap items-center gap-1'>
-            {punishment.active ? (
+            {isActive ? (
                 <Badge
                     variant='outline'
                     className='h-5 border-rose-500/30 bg-rose-500/10 px-1.5 text-[10px] font-medium text-rose-600 dark:text-rose-400'

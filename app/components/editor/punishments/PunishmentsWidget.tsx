@@ -13,6 +13,7 @@ import type { DataTableFeatures } from '@/components/ui/data-table/data-table-fe
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useDaiana } from '@/hooks/daiana';
 import { useTranslation } from '@/i18n/i18n';
+import { isPunishmentEffectivelyActive } from '@/lib/punishment';
 import { normalizeTimestampMs } from '@/lib/utils';
 import { PunishmentQueryRequest, PunishmentQueryResponse, type PunishmentEntry } from '@/protocol/punishment';
 import { usePunishmentStore } from '@/store/punishment-store';
@@ -59,15 +60,19 @@ export const PunishmentsWidget = () => {
             });
     }, [isAuthenticated, punishments.length, serverApi, setPunishments]);
 
-    const activeCount = useMemo(() => punishments.filter((p) => p.active).length, [punishments]);
+    const activeCount = useMemo(
+        () => punishments.filter((p) => isPunishmentEffectivelyActive(p)).length,
+        [punishments]
+    );
     const pendingEvidenceCount = useMemo(
-        () => punishments.filter((p) => p.requiresEvidence && p.active).length,
+        () => punishments.filter((p) => p.requiresEvidence && isPunishmentEffectivelyActive(p)).length,
         [punishments]
     );
 
     const filteredPunishments = useMemo(() => {
-        if (filter === 'active') return punishments.filter((p) => p.active);
-        if (filter === 'pendingEvidence') return punishments.filter((p) => p.requiresEvidence && p.active);
+        if (filter === 'active') return punishments.filter((p) => isPunishmentEffectivelyActive(p));
+        if (filter === 'pendingEvidence')
+            return punishments.filter((p) => p.requiresEvidence && isPunishmentEffectivelyActive(p));
         return punishments;
     }, [filter, punishments]);
 

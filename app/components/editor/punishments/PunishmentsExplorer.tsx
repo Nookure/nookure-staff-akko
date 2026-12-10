@@ -33,6 +33,7 @@ import { canViewEscalations, formatEscalationDuration } from '@/lib/escalation';
 import {
     canUserPardonPunishment,
     formatTimeRemaining,
+    isPunishmentEffectivelyActive,
     PUNISHMENT_TYPE_META,
     SELECTABLE_PUNISHMENT_TYPES,
 } from '@/lib/punishment';
@@ -293,7 +294,10 @@ export const PunishmentsExplorer = () => {
         return punishments.filter((p) => !p.pardonedAt && !p.pardonReason);
     }, [appliedFilters.status, punishments]);
 
-    const activeCount = useMemo(() => punishments.filter((p) => p.active).length, [punishments]);
+    const activeCount = useMemo(
+        () => punishments.filter((p) => isPunishmentEffectivelyActive(p)).length,
+        [punishments]
+    );
     const bansAndMutesCount = useMemo(
         () =>
             punishments.filter(
@@ -308,7 +312,7 @@ export const PunishmentsExplorer = () => {
         [punishments]
     );
     const pendingEvidenceCount = useMemo(
-        () => punishments.filter((p) => p.requiresEvidence && p.active && !p.pardonedAt && !p.pardonReason).length,
+        () => punishments.filter((p) => p.requiresEvidence && isPunishmentEffectivelyActive(p)).length,
         [punishments]
     );
 
@@ -634,7 +638,7 @@ export const PunishmentsExplorer = () => {
                                                 target: p.target?.username || p.targetIp || '',
                                                 targetUuid: p.target?.uuid || '',
                                                 type: p.type,
-                                                active: p.active,
+                                                active: isPunishmentEffectivelyActive(p),
                                                 reason: p.reason,
                                                 category: p.category || '',
                                                 staff: p.punisher?.username || p.punisherName,

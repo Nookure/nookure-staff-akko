@@ -29,6 +29,7 @@ import SidebarUser from './SidebarUser';
 import { SettingsDialog } from '@/components/settings/SettingsDialog';
 import { usePunishmentStore } from '@/store/punishment-store';
 import { useServerStore } from '@/store/server-store';
+import { isPunishmentEffectivelyActive } from '@/lib/punishment';
 import { useEffect, useMemo, useState } from 'react';
 
 export const EditorSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>) => {
@@ -56,7 +57,7 @@ export const EditorSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>
     const isStatsModerationActive = location.pathname === statsModerationUrl;
 
     const pendingEvidenceCount = useMemo(
-        () => punishments.filter((p) => p.requiresEvidence && p.active && !p.pardonedAt && !p.pardonReason).length,
+        () => punishments.filter((p) => p.requiresEvidence && isPunishmentEffectivelyActive(p)).length,
         [punishments]
     );
 

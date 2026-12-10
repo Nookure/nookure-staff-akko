@@ -261,12 +261,25 @@ export const uploadFileDirectlyToS3 = (
     });
 };
 
+export const isPunishmentExpired = (punishment: Pick<PunishmentEntry, 'expiresAt'>): boolean => {
+    return formatTimeRemaining(punishment.expiresAt).isExpired;
+};
+
+export const isPunishmentEffectivelyActive = (
+    punishment: Pick<PunishmentEntry, 'active' | 'expiresAt' | 'pardonedAt' | 'pardonReason'>
+): boolean => {
+    if (!punishment.active) return false;
+    if (punishment.pardonedAt || punishment.pardonReason) return false;
+    if (isPunishmentExpired(punishment)) return false;
+    return true;
+};
+
 export function canUserPardonPunishment(
     punishment: PunishmentEntry,
     currentUserUuid: string | null | undefined,
     hasPermission: (perm: string) => boolean
 ): boolean {
-    if (!punishment.active) return false;
+    if (!isPunishmentEffectivelyActive(punishment)) return false;
     if (hasPermission('nookure.staff.admin')) return true;
 
     const isOwner = Boolean(

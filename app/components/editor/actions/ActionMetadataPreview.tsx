@@ -3,7 +3,7 @@ import { ActionType, type ActionEntry } from '@/protocol/action';
 import { useUserStore } from '@/store/user-store';
 import { ArrowRight, Eye, EyeOff, Globe, MessageSquare, Terminal } from 'lucide-react';
 
-const IP_METADATA_KEYS = new Set(['ip', 'ipaddress', 'ip_address', 'targetip', 'target_ip']);
+export const IP_METADATA_KEYS = new Set(['ip', 'ipaddress', 'ip_address', 'targetip', 'target_ip']);
 
 export function getActionMetadataMap(action: ActionEntry): Record<string, string> {
     if (action.metadata && Object.keys(action.metadata).length > 0) {

@@ -5,429 +5,425 @@
 // source: auth.proto
 
 /* eslint-disable */
-import { BinaryReader, BinaryWriter } from '@bufbuild/protobuf/wire';
+import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
 
-export const protobufPackage = 'com.nookure.staff.api.proto';
+export const protobufPackage = "com.nookure.staff.api.proto";
 
-export const protobufFileName = 'auth.proto';
+export const protobufFileName = "auth.proto";
 
 export enum DisconnectReason {
-    PLAYER_DISCONNECTED = 0,
-    SERVER_SHUTDOWN = 1,
-    AKKO_CLOSED = 2,
-    UNKNOWN = 3,
-    NO_PERMISSION = 4,
-    UNRECOGNIZED = -1,
+  PLAYER_DISCONNECTED = 0,
+  SERVER_SHUTDOWN = 1,
+  AKKO_CLOSED = 2,
+  UNKNOWN = 3,
+  NO_PERMISSION = 4,
+  UNRECOGNIZED = -1,
 }
 
 export function disconnectReasonFromJSON(object: any): DisconnectReason {
-    switch (object) {
-        case 0:
-        case 'PLAYER_DISCONNECTED':
-            return DisconnectReason.PLAYER_DISCONNECTED;
-        case 1:
-        case 'SERVER_SHUTDOWN':
-            return DisconnectReason.SERVER_SHUTDOWN;
-        case 2:
-        case 'AKKO_CLOSED':
-            return DisconnectReason.AKKO_CLOSED;
-        case 3:
-        case 'UNKNOWN':
-            return DisconnectReason.UNKNOWN;
-        case 4:
-        case 'NO_PERMISSION':
-            return DisconnectReason.NO_PERMISSION;
-        case -1:
-        case 'UNRECOGNIZED':
-        default:
-            return DisconnectReason.UNRECOGNIZED;
-    }
+  switch (object) {
+    case 0:
+    case "PLAYER_DISCONNECTED":
+      return DisconnectReason.PLAYER_DISCONNECTED;
+    case 1:
+    case "SERVER_SHUTDOWN":
+      return DisconnectReason.SERVER_SHUTDOWN;
+    case 2:
+    case "AKKO_CLOSED":
+      return DisconnectReason.AKKO_CLOSED;
+    case 3:
+    case "UNKNOWN":
+      return DisconnectReason.UNKNOWN;
+    case 4:
+    case "NO_PERMISSION":
+      return DisconnectReason.NO_PERMISSION;
+    case -1:
+    case "UNRECOGNIZED":
+    default:
+      return DisconnectReason.UNRECOGNIZED;
+  }
 }
 
 export function disconnectReasonToJSON(object: DisconnectReason): string {
-    switch (object) {
-        case DisconnectReason.PLAYER_DISCONNECTED:
-            return 'PLAYER_DISCONNECTED';
-        case DisconnectReason.SERVER_SHUTDOWN:
-            return 'SERVER_SHUTDOWN';
-        case DisconnectReason.AKKO_CLOSED:
-            return 'AKKO_CLOSED';
-        case DisconnectReason.UNKNOWN:
-            return 'UNKNOWN';
-        case DisconnectReason.NO_PERMISSION:
-            return 'NO_PERMISSION';
-        case DisconnectReason.UNRECOGNIZED:
-        default:
-            return 'UNRECOGNIZED';
-    }
+  switch (object) {
+    case DisconnectReason.PLAYER_DISCONNECTED:
+      return "PLAYER_DISCONNECTED";
+    case DisconnectReason.SERVER_SHUTDOWN:
+      return "SERVER_SHUTDOWN";
+    case DisconnectReason.AKKO_CLOSED:
+      return "AKKO_CLOSED";
+    case DisconnectReason.UNKNOWN:
+      return "UNKNOWN";
+    case DisconnectReason.NO_PERMISSION:
+      return "NO_PERMISSION";
+    case DisconnectReason.UNRECOGNIZED:
+    default:
+      return "UNRECOGNIZED";
+  }
 }
 
 /** 0x02 */
 export interface AuthKey {
-    key: string;
+  key: string;
 }
 
 /** 0x03 */
 export interface AuthComplete {
-    senderUsername: string;
-    senderUuid: string;
-    permissions: string[];
+  senderUsername: string;
+  senderUuid: string;
+  permissions: string[];
 }
 
 /** 0x11 */
 export interface PermissionsUpdate {
-    permissions: string[];
+  permissions: string[];
 }
 
 /** 0x09 */
 export interface Disconnect {
-    reason: DisconnectReason;
+  reason: DisconnectReason;
 }
 
 function createBaseAuthKey(): AuthKey {
-    return { key: '' };
+  return { key: "" };
 }
 
 export const AuthKey: MessageFns<AuthKey> = {
-    encode(message: AuthKey, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-        if (message.key !== '') {
-            writer.uint32(10).string(message.key);
-        }
-        return writer;
-    },
+  encode(message: AuthKey, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.key !== "") {
+      writer.uint32(10).string(message.key);
+    }
+    return writer;
+  },
 
-    decode(input: BinaryReader | Uint8Array, length?: number): AuthKey {
-        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-        if (previousRecursionDepth >= 100) {
-            throw new globalThis.Error('protobuf decode recursion limit exceeded');
-        }
-        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-        try {
-            const end = length === undefined ? reader.len : reader.pos + length;
-            const message = createBaseAuthKey();
-            while (reader.pos < end) {
-                const tag = reader.uint32();
-                switch (tag >>> 3) {
-                    case 1: {
-                        if (tag !== 10) {
-                            break;
-                        }
-
-                        message.key = reader.string();
-                        continue;
-                    }
-                }
-                if ((tag & 7) === 4 || tag === 0) {
-                    break;
-                }
-                reader.skip(tag & 7);
+  decode(input: BinaryReader | Uint8Array, length?: number): AuthKey {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseAuthKey();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
             }
-            return message;
-        } finally {
-            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+
+            message.key = reader.string();
+            continue;
+          }
         }
-    },
-
-    fromJSON(object: any): AuthKey {
-        return { key: isSet(object.key) ? globalThis.String(object.key) : '' };
-    },
-
-    toJSON(message: AuthKey): unknown {
-        const obj: any = {};
-        if (message.key !== '') {
-            obj.key = message.key;
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
         }
-        return obj;
-    },
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
 
-    create<I extends Exact<DeepPartial<AuthKey>, I>>(base?: I): AuthKey {
-        return AuthKey.fromPartial(base ?? ({} as any));
-    },
-    fromPartial<I extends Exact<DeepPartial<AuthKey>, I>>(object: I): AuthKey {
-        const message = createBaseAuthKey();
-        message.key = object.key ?? '';
-        return message;
-    },
+  fromJSON(object: any): AuthKey {
+    return { key: isSet(object.key) ? globalThis.String(object.key) : "" };
+  },
+
+  toJSON(message: AuthKey): unknown {
+    const obj: any = {};
+    if (message.key !== "") {
+      obj.key = message.key;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<AuthKey>, I>>(base?: I): AuthKey {
+    return AuthKey.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<AuthKey>, I>>(object: I): AuthKey {
+    const message = createBaseAuthKey();
+    message.key = object.key ?? "";
+    return message;
+  },
 };
 
 function createBaseAuthComplete(): AuthComplete {
-    return { senderUsername: '', senderUuid: '', permissions: [] };
+  return { senderUsername: "", senderUuid: "", permissions: [] };
 }
 
 export const AuthComplete: MessageFns<AuthComplete> = {
-    encode(message: AuthComplete, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-        if (message.senderUsername !== '') {
-            writer.uint32(10).string(message.senderUsername);
-        }
-        if (message.senderUuid !== '') {
-            writer.uint32(18).string(message.senderUuid);
-        }
-        for (const v of message.permissions) {
-            writer.uint32(26).string(v!);
-        }
-        return writer;
-    },
+  encode(message: AuthComplete, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.senderUsername !== "") {
+      writer.uint32(10).string(message.senderUsername);
+    }
+    if (message.senderUuid !== "") {
+      writer.uint32(18).string(message.senderUuid);
+    }
+    for (const v of message.permissions) {
+      writer.uint32(26).string(v!);
+    }
+    return writer;
+  },
 
-    decode(input: BinaryReader | Uint8Array, length?: number): AuthComplete {
-        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-        if (previousRecursionDepth >= 100) {
-            throw new globalThis.Error('protobuf decode recursion limit exceeded');
-        }
-        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-        try {
-            const end = length === undefined ? reader.len : reader.pos + length;
-            const message = createBaseAuthComplete();
-            while (reader.pos < end) {
-                const tag = reader.uint32();
-                switch (tag >>> 3) {
-                    case 1: {
-                        if (tag !== 10) {
-                            break;
-                        }
-
-                        message.senderUsername = reader.string();
-                        continue;
-                    }
-                    case 2: {
-                        if (tag !== 18) {
-                            break;
-                        }
-
-                        message.senderUuid = reader.string();
-                        continue;
-                    }
-                    case 3: {
-                        if (tag !== 26) {
-                            break;
-                        }
-
-                        message.permissions.push(reader.string());
-                        continue;
-                    }
-                }
-                if ((tag & 7) === 4 || tag === 0) {
-                    break;
-                }
-                reader.skip(tag & 7);
+  decode(input: BinaryReader | Uint8Array, length?: number): AuthComplete {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseAuthComplete();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
             }
-            return message;
-        } finally {
-            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-        }
-    },
 
-    fromJSON(object: any): AuthComplete {
-        return {
-            senderUsername: isSet(object.senderUsername)
-                ? globalThis.String(object.senderUsername)
-                : isSet(object.sender_username)
-                  ? globalThis.String(object.sender_username)
-                  : '',
-            senderUuid: isSet(object.senderUuid)
-                ? globalThis.String(object.senderUuid)
-                : isSet(object.sender_uuid)
-                  ? globalThis.String(object.sender_uuid)
-                  : '',
-            permissions: globalThis.Array.isArray(object?.permissions)
-                ? object.permissions.map((e: any) => globalThis.String(e))
-                : [],
-        };
-    },
+            message.senderUsername = reader.string();
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
 
-    toJSON(message: AuthComplete): unknown {
-        const obj: any = {};
-        if (message.senderUsername !== '') {
-            obj.senderUsername = message.senderUsername;
-        }
-        if (message.senderUuid !== '') {
-            obj.senderUuid = message.senderUuid;
-        }
-        if (message.permissions?.length) {
-            obj.permissions = message.permissions;
-        }
-        return obj;
-    },
+            message.senderUuid = reader.string();
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
 
-    create<I extends Exact<DeepPartial<AuthComplete>, I>>(base?: I): AuthComplete {
-        return AuthComplete.fromPartial(base ?? ({} as any));
-    },
-    fromPartial<I extends Exact<DeepPartial<AuthComplete>, I>>(object: I): AuthComplete {
-        const message = createBaseAuthComplete();
-        message.senderUsername = object.senderUsername ?? '';
-        message.senderUuid = object.senderUuid ?? '';
-        message.permissions = object.permissions?.map((e) => e) || [];
-        return message;
-    },
+            message.permissions.push(reader.string());
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): AuthComplete {
+    return {
+      senderUsername: isSet(object.senderUsername)
+        ? globalThis.String(object.senderUsername)
+        : isSet(object.sender_username)
+        ? globalThis.String(object.sender_username)
+        : "",
+      senderUuid: isSet(object.senderUuid)
+        ? globalThis.String(object.senderUuid)
+        : isSet(object.sender_uuid)
+        ? globalThis.String(object.sender_uuid)
+        : "",
+      permissions: globalThis.Array.isArray(object?.permissions)
+        ? object.permissions.map((e: any) => globalThis.String(e))
+        : [],
+    };
+  },
+
+  toJSON(message: AuthComplete): unknown {
+    const obj: any = {};
+    if (message.senderUsername !== "") {
+      obj.senderUsername = message.senderUsername;
+    }
+    if (message.senderUuid !== "") {
+      obj.senderUuid = message.senderUuid;
+    }
+    if (message.permissions?.length) {
+      obj.permissions = message.permissions;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<AuthComplete>, I>>(base?: I): AuthComplete {
+    return AuthComplete.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<AuthComplete>, I>>(object: I): AuthComplete {
+    const message = createBaseAuthComplete();
+    message.senderUsername = object.senderUsername ?? "";
+    message.senderUuid = object.senderUuid ?? "";
+    message.permissions = object.permissions?.map((e) => e) || [];
+    return message;
+  },
 };
 
 function createBasePermissionsUpdate(): PermissionsUpdate {
-    return { permissions: [] };
+  return { permissions: [] };
 }
 
 export const PermissionsUpdate: MessageFns<PermissionsUpdate> = {
-    encode(message: PermissionsUpdate, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-        for (const v of message.permissions) {
-            writer.uint32(10).string(v!);
-        }
-        return writer;
-    },
+  encode(message: PermissionsUpdate, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    for (const v of message.permissions) {
+      writer.uint32(10).string(v!);
+    }
+    return writer;
+  },
 
-    decode(input: BinaryReader | Uint8Array, length?: number): PermissionsUpdate {
-        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-        if (previousRecursionDepth >= 100) {
-            throw new globalThis.Error('protobuf decode recursion limit exceeded');
-        }
-        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-        try {
-            const end = length === undefined ? reader.len : reader.pos + length;
-            const message = createBasePermissionsUpdate();
-            while (reader.pos < end) {
-                const tag = reader.uint32();
-                switch (tag >>> 3) {
-                    case 1: {
-                        if (tag !== 10) {
-                            break;
-                        }
-
-                        message.permissions.push(reader.string());
-                        continue;
-                    }
-                }
-                if ((tag & 7) === 4 || tag === 0) {
-                    break;
-                }
-                reader.skip(tag & 7);
+  decode(input: BinaryReader | Uint8Array, length?: number): PermissionsUpdate {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBasePermissionsUpdate();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
             }
-            return message;
-        } finally {
-            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+
+            message.permissions.push(reader.string());
+            continue;
+          }
         }
-    },
-
-    fromJSON(object: any): PermissionsUpdate {
-        return {
-            permissions: globalThis.Array.isArray(object?.permissions)
-                ? object.permissions.map((e: any) => globalThis.String(e))
-                : [],
-        };
-    },
-
-    toJSON(message: PermissionsUpdate): unknown {
-        const obj: any = {};
-        if (message.permissions?.length) {
-            obj.permissions = message.permissions;
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
         }
-        return obj;
-    },
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
 
-    create<I extends Exact<DeepPartial<PermissionsUpdate>, I>>(base?: I): PermissionsUpdate {
-        return PermissionsUpdate.fromPartial(base ?? ({} as any));
-    },
-    fromPartial<I extends Exact<DeepPartial<PermissionsUpdate>, I>>(object: I): PermissionsUpdate {
-        const message = createBasePermissionsUpdate();
-        message.permissions = object.permissions?.map((e) => e) || [];
-        return message;
-    },
+  fromJSON(object: any): PermissionsUpdate {
+    return {
+      permissions: globalThis.Array.isArray(object?.permissions)
+        ? object.permissions.map((e: any) => globalThis.String(e))
+        : [],
+    };
+  },
+
+  toJSON(message: PermissionsUpdate): unknown {
+    const obj: any = {};
+    if (message.permissions?.length) {
+      obj.permissions = message.permissions;
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<PermissionsUpdate>, I>>(base?: I): PermissionsUpdate {
+    return PermissionsUpdate.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<PermissionsUpdate>, I>>(object: I): PermissionsUpdate {
+    const message = createBasePermissionsUpdate();
+    message.permissions = object.permissions?.map((e) => e) || [];
+    return message;
+  },
 };
 
 function createBaseDisconnect(): Disconnect {
-    return { reason: 0 };
+  return { reason: 0 };
 }
 
 export const Disconnect: MessageFns<Disconnect> = {
-    encode(message: Disconnect, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-        if (message.reason !== 0) {
-            writer.uint32(8).int32(message.reason);
-        }
-        return writer;
-    },
+  encode(message: Disconnect, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.reason !== 0) {
+      writer.uint32(8).int32(message.reason);
+    }
+    return writer;
+  },
 
-    decode(input: BinaryReader | Uint8Array, length?: number): Disconnect {
-        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-        if (previousRecursionDepth >= 100) {
-            throw new globalThis.Error('protobuf decode recursion limit exceeded');
-        }
-        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-        try {
-            const end = length === undefined ? reader.len : reader.pos + length;
-            const message = createBaseDisconnect();
-            while (reader.pos < end) {
-                const tag = reader.uint32();
-                switch (tag >>> 3) {
-                    case 1: {
-                        if (tag !== 8) {
-                            break;
-                        }
-
-                        message.reason = reader.int32() as any;
-                        continue;
-                    }
-                }
-                if ((tag & 7) === 4 || tag === 0) {
-                    break;
-                }
-                reader.skip(tag & 7);
+  decode(input: BinaryReader | Uint8Array, length?: number): Disconnect {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseDisconnect();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 8) {
+              break;
             }
-            return message;
-        } finally {
-            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+
+            message.reason = reader.int32() as any;
+            continue;
+          }
         }
-    },
-
-    fromJSON(object: any): Disconnect {
-        return { reason: isSet(object.reason) ? disconnectReasonFromJSON(object.reason) : 0 };
-    },
-
-    toJSON(message: Disconnect): unknown {
-        const obj: any = {};
-        if (message.reason !== 0) {
-            obj.reason = disconnectReasonToJSON(message.reason);
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
         }
-        return obj;
-    },
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
 
-    create<I extends Exact<DeepPartial<Disconnect>, I>>(base?: I): Disconnect {
-        return Disconnect.fromPartial(base ?? ({} as any));
-    },
-    fromPartial<I extends Exact<DeepPartial<Disconnect>, I>>(object: I): Disconnect {
-        const message = createBaseDisconnect();
-        message.reason = object.reason ?? 0;
-        return message;
-    },
+  fromJSON(object: any): Disconnect {
+    return { reason: isSet(object.reason) ? disconnectReasonFromJSON(object.reason) : 0 };
+  },
+
+  toJSON(message: Disconnect): unknown {
+    const obj: any = {};
+    if (message.reason !== 0) {
+      obj.reason = disconnectReasonToJSON(message.reason);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<Disconnect>, I>>(base?: I): Disconnect {
+    return Disconnect.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<Disconnect>, I>>(object: I): Disconnect {
+    const message = createBaseDisconnect();
+    message.reason = object.reason ?? 0;
+    return message;
+  },
 };
 
 type Builtin = Date | Function | Uint8Array | string | number | boolean | undefined;
 
-export type DeepPartial<T> = T extends Builtin
-    ? T
-    : T extends globalThis.Array<infer U>
-      ? globalThis.Array<DeepPartial<U>>
-      : T extends ReadonlyArray<infer U>
-        ? ReadonlyArray<DeepPartial<U>>
-        : T extends {}
-          ? { [K in keyof T]?: DeepPartial<T[K]> }
-          : Partial<T>;
+export type DeepPartial<T> = T extends Builtin ? T
+  : T extends globalThis.Array<infer U> ? globalThis.Array<DeepPartial<U>>
+  : T extends ReadonlyArray<infer U> ? ReadonlyArray<DeepPartial<U>>
+  : T extends {} ? { [K in keyof T]?: DeepPartial<T[K]> }
+  : Partial<T>;
 
 type KeysOfUnion<T> = T extends T ? keyof T : never;
-export type Exact<P, I> = P extends Builtin
-    ? P
-    : P & { [K in keyof P as Extract<K, keyof I>]: Exact<P[K], I[K & keyof I]> } & {
-          [K in Exclude<keyof I, KeysOfUnion<P>>]: never;
-      };
+export type Exact<P, I> = P extends Builtin ? P
+  :
+    & P
+    & { [K in keyof P as Extract<K, keyof I>]: Exact<P[K], I[K & keyof I]> }
+    & { [K in Exclude<keyof I, KeysOfUnion<P>>]: never };
 
 function isSet(value: any): boolean {
-    return value !== null && value !== undefined;
+  return value !== null && value !== undefined;
 }
 
 export interface MessageFns<T> {
-    encode(message: T, writer?: BinaryWriter): BinaryWriter;
-    decode(input: BinaryReader | Uint8Array, length?: number): T;
-    fromJSON(object: any): T;
-    toJSON(message: T): unknown;
-    create<I extends Exact<DeepPartial<T>, I>>(base?: I): T;
-    fromPartial<I extends Exact<DeepPartial<T>, I>>(object: I): T;
+  encode(message: T, writer?: BinaryWriter): BinaryWriter;
+  decode(input: BinaryReader | Uint8Array, length?: number): T;
+  fromJSON(object: any): T;
+  toJSON(message: T): unknown;
+  create<I extends Exact<DeepPartial<T>, I>>(base?: I): T;
+  fromPartial<I extends Exact<DeepPartial<T>, I>>(object: I): T;
 }

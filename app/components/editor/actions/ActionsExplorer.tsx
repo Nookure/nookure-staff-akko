@@ -45,7 +45,6 @@ import {
     ActionCategory,
     ActionQueryRequest,
     ActionQueryResponse,
-    ActionType,
     type ActionEntry,
     type Pagination,
 } from '@/protocol/action';
@@ -57,6 +56,8 @@ import { RelativeTime } from '../shared/RelativeTime';
 import { WidgetEmptyState } from '../shared/WidgetEmptyState';
 import { ActionBadge } from './ActionBadge';
 import ActionDetailDialog from './ActionDetailDialog';
+import { ActionMetadataCell } from './ActionMetadataCell';
+import { getActionMetadataMap } from './ActionMetadataPreview';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -129,65 +130,6 @@ const buildActionQueryRequest = (filters: ActionFilterState, page: number, pageS
     });
 };
 
-const HIGHLIGHTED_METADATA_KEYS = [
-    'message',
-    'msg',
-    'command',
-    'cmd',
-    'reason',
-    'note',
-    'content',
-    'text',
-    'duration',
-    'target_server',
-    'to_server',
-    'server',
-    'world',
-    'details',
-    'description',
-    'value',
-] as const;
-
-function getActionMetadataRecord(action: ActionEntry): Record<string, string> {
-    if (action.metadata && Object.keys(action.metadata).length > 0) {
-        return action.metadata;
-    }
-    if (action.metadataJson) {
-        try {
-            const parsed = JSON.parse(action.metadataJson);
-            if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-                return Object.fromEntries(Object.entries(parsed).map(([k, v]) => [k, v == null ? '' : String(v)]));
-            }
-        } catch {
-            // Ignore malformed metadataJson
-        }
-    }
-    return {};
-}
-
-function getHighlightedMetadata(action: ActionEntry): { key: string; value: string } | null {
-    const metadata = getActionMetadataRecord(action);
-    const entries = Object.entries(metadata).filter(([, value]) => value.trim().length > 0);
-    if (entries.length === 0) return null;
-
-    const byLowerKey = new Map(entries.map(([k, v]) => [k.toLowerCase(), { key: k, value: v }]));
-    const typeId = action.actionTypeId?.toLowerCase() ?? '';
-
-    let preferredKeys: readonly string[] = HIGHLIGHTED_METADATA_KEYS;
-    if (action.actionType === ActionType.PLAYER_CHAT || typeId.includes('chat')) {
-        preferredKeys = ['message', 'msg', 'content', 'text', ...HIGHLIGHTED_METADATA_KEYS];
-    } else if (action.actionType === ActionType.PLAYER_COMMAND || typeId.includes('command')) {
-        preferredKeys = ['command', 'cmd', 'message', ...HIGHLIGHTED_METADATA_KEYS];
-    }
-
-    for (const key of preferredKeys) {
-        const match = byLowerKey.get(key);
-        if (match) return match;
-    }
-
-    return { key: entries[0][0], value: entries[0][1] };
-}
-
 function matchesLiveFilters(action: ActionEntry, filters: ActionFilterState, quickSearch: string): boolean {
     if (filters.category !== 'all' && action.actionCategory !== filters.category) {
         return false;
@@ -230,7 +172,7 @@ function matchesLiveFilters(action: ActionEntry, filters: ActionFilterState, qui
 
     const q = quickSearch.trim().toLowerCase();
     if (q) {
-        const metadataValues = Object.values(getActionMetadataRecord(action));
+        const metadataValues = Object.values(getActionMetadataMap(action));
         const matchesQuick =
             action.actor?.username?.toLowerCase().includes(q) ||
             action.actor?.uuid?.toLowerCase().includes(q) ||
@@ -477,23 +419,7 @@ export const ActionsExplorer = () => {
                     id: 'metadata',
                     enableSorting: false,
                     header: t('actions.metadata'),
-                    cell: ({ row }) => {
-                        const highlighted = getHighlightedMetadata(row.original);
-                        if (!highlighted) {
-                            return <span className='text-xs text-muted-foreground'>—</span>;
-                        }
-                        return (
-                            <div
-                                className='flex max-w-60 items-center gap-1.5 text-xs'
-                                title={`${highlighted.key}: ${highlighted.value}`}
-                            >
-                                <span className='shrink-0 rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground'>
-                                    {highlighted.key}
-                                </span>
-                                <span className='truncate font-mono text-foreground'>{highlighted.value}</span>
-                            </div>
-                        );
-                    },
+                    cell: ({ row }) => <ActionMetadataCell action={row.original} />,
                     meta: { label: t('actions.metadata') },
                 }),
                 columnHelper.accessor('actionCategory', {
@@ -631,7 +557,7 @@ export const ActionsExplorer = () => {
                                                 category: getCategoryLabel(a.actionCategory),
                                                 server: a.serverName || '',
                                                 isEvidence: a.isEvidence,
-                                                metadata: JSON.stringify(getActionMetadataRecord(a)),
+                                                metadata: JSON.stringify(getActionMetadataMap(a)),
                                                 createdAt: new Date(normalizeTimestampMs(a.createdAt)).toISOString(),
                                             })),
                                             `actions-${new Date().toISOString().slice(0, 10)}.csv`

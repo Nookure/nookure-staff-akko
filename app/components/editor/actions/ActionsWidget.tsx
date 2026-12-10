@@ -6,7 +6,6 @@ import { DataTableColumnHeader } from '@/components/ui/data-table/data-table-col
 import type { DataTableFeatures } from '@/components/ui/data-table/data-table-features';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useTranslation } from '@/i18n/i18n';
-import { normalizeTimestampMs } from '@/lib/utils';
 import { ActionCategory, type ActionEntry } from '@/protocol/action';
 import { useActionStore } from '@/store/action-store';
 import { IconArrowUpRight, IconEye } from '@tabler/icons-react';
@@ -15,10 +14,10 @@ import { Activity, ShieldCheck } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { PlayerIdentity } from '../shared/PlayerIdentity';
-import { RelativeTime } from '../shared/RelativeTime';
 import { WidgetEmptyState } from '../shared/WidgetEmptyState';
 import { ActionBadge } from './ActionBadge';
 import ActionDetailDialog from './ActionDetailDialog';
+import { ActionMetadataCell } from './ActionMetadataCell';
 
 interface ActionsWidgetProps {
     onSelectAction?: (action: ActionEntry) => void;
@@ -113,12 +112,12 @@ export const ActionsWidget = ({ onSelectAction }: ActionsWidgetProps) => {
                     },
                     meta: { label: t('actions.action') },
                 }),
-                columnHelper.accessor('createdAt', {
-                    id: 'time',
+                columnHelper.display({
+                    id: 'metadata',
                     enableSorting: false,
-                    header: t('actions.time'),
-                    cell: ({ row }) => <RelativeTime timestamp={normalizeTimestampMs(row.original.createdAt)} />,
-                    meta: { label: t('actions.time') },
+                    header: t('actions.metadata'),
+                    cell: ({ row }) => <ActionMetadataCell action={row.original} />,
+                    meta: { label: t('actions.metadata') },
                 }),
                 columnHelper.display({
                     id: 'details',

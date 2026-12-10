@@ -4,7 +4,7 @@ import { ServerApiImpl } from '@/api/server';
 import { PacketDispatcher } from '@/api/dispatcher';
 import type { ServerApi } from '@/api/server';
 import type { PacketListenerApi } from '@/api/dispatcher';
-import type { DisconnectReason } from '@/protocol/auth';
+import { DisconnectReason } from '@/protocol/auth';
 import { DaianaClientContext } from './DaianaClientContext';
 
 interface DaianaProviderProps {
@@ -43,30 +43,46 @@ export const DaianaClientProvider: React.FC<DaianaProviderProps> = ({ children }
         };
 
         const handleConnect = () => setIsConnected(true);
-        const handleDisconnect = () => setIsConnected(false);
+        const handleDisconnect = () => {
+            setIsConnected(false);
+            setIsAuthenticated(false);
+            setDaianaClient(undefined);
+            setDisconnectReason((prev) => prev ?? DisconnectReason.UNKNOWN);
+        };
+        const handlePeerDisconnect = (clientId: string) => {
+            if (newServerApi.getServerId() === clientId) {
+                setDisconnectReason((prev) => prev ?? DisconnectReason.UNKNOWN);
+                daianaClient.disconnect();
+                setDaianaClient(undefined);
+                setIsConnected(false);
+                setIsAuthenticated(false);
+            }
+        };
 
         daianaClient.on('message', handleMessage);
         daianaClient.on('connected', handleConnect);
         daianaClient.on('disconnected', handleDisconnect);
+        daianaClient.on('peer_disconnected', handlePeerDisconnect);
 
         return () => {
             daianaClient.off('message', handleMessage);
             daianaClient.off('connected', handleConnect);
             daianaClient.off('disconnected', handleDisconnect);
+            daianaClient.off('peer_disconnected', handlePeerDisconnect);
         };
     }, [daianaClient]);
 
     const close = useCallback(
         (reason?: DisconnectReason) => {
+            if (reason !== undefined) {
+                setDisconnectReason(reason);
+            }
             if (daianaClient) {
                 daianaClient.disconnect();
                 setDaianaClient(undefined);
             }
             setIsConnected(false);
             setIsAuthenticated(false);
-            if (reason !== undefined) {
-                setDisconnectReason(reason);
-            }
         },
         [daianaClient]
     );

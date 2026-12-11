@@ -40,7 +40,7 @@ jobs:
         run: pnpm run build
 
       - name: Fix React Router 404
-        run: cp build/client/index.html build/client/404.html
+        run: cp build/client/__spa-fallback.html build/client/404.html
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

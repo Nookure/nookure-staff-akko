@@ -2,6 +2,7 @@ import { type RouteConfig, index, layout, route } from '@react-router/dev/routes
 
 export default [
     index('routes/home.tsx'),
+    route('builtbybit', 'routes/builtbybit.tsx'),
     layout('routes/layouts/EditorLayout.tsx', [
         route('editor/:roomId', 'routes/editor/dashboard.tsx'),
         route('editor/:roomId/actions', 'routes/editor/actions.tsx'),

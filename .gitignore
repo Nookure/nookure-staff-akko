@@ -9,3 +9,6 @@ build
 # typescript
 *.tsbuildinfo
 .idea/
+
+# BuiltByBit rendered exports
+builtbybit-export/

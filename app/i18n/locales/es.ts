@@ -647,7 +647,8 @@ export const es = {
         emptyDesc: 'No hay escalamientos de advertencias esperando revisión en este momento.',
         readyBadge: 'Listo para aprobar',
         waitingEvidenceBadge: 'Esperando evidencias',
-        waitingEvidenceAlert: 'La advertencia desencadenante aún requiere evidencias antes de poder aprobarse normalmente.',
+        waitingEvidenceAlert:
+            'La advertencia desencadenante aún requiere evidencias antes de poder aprobarse normalmente.',
         evidenceDeadline: 'Plazo de evidencias: {date}',
         proposedSanction: 'Sanción propuesta',
         permanent: 'Permanente',
@@ -664,13 +665,15 @@ export const es = {
         notePlaceholder: 'Añada un comentario interno sobre esta decisión...',
         approve: 'Aprobar sanción',
         forceApproveToggle: 'Forzar aprobación sin evidencias',
-        forceApproveHint: 'La sanción se aplicará inmediatamente aunque falten evidencias en la advertencia desencadenante.',
+        forceApproveHint:
+            'La sanción se aplicará inmediatamente aunque falten evidencias en la advertencia desencadenante.',
         forceApproveAction: 'Forzar aprobación',
         reject: 'Rechazar',
         approvedSuccess: 'Escalamiento #{id} aprobado y sanción aplicada.',
         rejectedSuccess: 'Escalamiento #{id} rechazado. La advertencia original sigue activa.',
         actionError: 'No se pudo procesar la decisión del escalamiento.',
-        noApprovePermission: 'Solo cuenta con permiso de visualización; no es posible aprobar ni rechazar escalamientos.',
+        noApprovePermission:
+            'Solo cuenta con permiso de visualización; no es posible aprobar ni rechazar escalamientos.',
         toast: {
             readyTitle: 'Escalamiento listo · {target}',
             readyDesc: '{sanction} ({category} · {warns} advertencias)',
@@ -724,7 +727,8 @@ export const es = {
             totalSessions: 'Total de sesiones',
             avgSessionMinutes: 'Duración promedio (min)',
             noDataTitle: 'Sin datos en este periodo',
-            noDataDesc: 'No se registraron instantáneas ni estadísticas diarias para el rango y servidor seleccionados.',
+            noDataDesc:
+                'No se registraron instantáneas ni estadísticas diarias para el rango y servidor seleccionados.',
             heatmapTitle: 'Mapa de calor — Horas pico',
             heatmapDesc: 'Promedio de jugadores en línea por día de la semana y hora ({tz}).',
             heatmapLow: 'Bajo',
@@ -755,7 +759,8 @@ export const es = {
         },
         topPlayers: {
             title: 'Jugadores con mayor actividad',
-            description: 'Clasificación por tiempo de juego, sesiones y explorador detallado del historial de sesiones.',
+            description:
+                'Clasificación por tiempo de juego, sesiones y explorador detallado del historial de sesiones.',
             tabRanking: 'Clasificación de jugadores',
             tabSessions: 'Historial de sesiones',
             searchPlaceholder: 'Buscar jugador por nombre o UUID...',
@@ -809,6 +814,251 @@ export const es = {
             noDataTitle: 'Sin datos de moderación',
             noDataDesc: 'No se encontraron sanciones ni acciones en el rango seleccionado.',
             noPermDesc: 'No cuenta con permisos suficientes para consultar sanciones ni acciones de moderación.',
+        },
+    },
+    landing: {
+        meta: {
+            title: 'NookureStaff+ | Plugin de Sanciones y Gestión de Staff para Minecraft',
+            description:
+                'Plugin todo-en-uno de gestión de staff y sanciones para Minecraft (Paper, Folia y Velocity). StaffMode, bans, mutes, freeze, rollback de inventarios y panel web.',
+        },
+        nav: {
+            chaptersTitle: 'En esta página',
+            overview: 'Inicio',
+            webEditor: 'Editor Web',
+            moderation: 'Moderación',
+            toolkit: 'Herramientas Staff',
+            comparison: 'Comparativa',
+            architecture: 'Arquitectura',
+            faq: 'FAQ',
+            docs: 'Docs',
+            buyNow: 'Comprar en BuiltByBit',
+            buyShort: 'Comprar',
+        },
+        hero: {
+            title: 'Gestión de Staff, Moderación y Control Web en Tiempo Real.',
+            titleHighlight: 'Diseñado para Networks Modernas.',
+            subtitle:
+                'El plugin todo-en-uno de gestión de staff y sanciones para Minecraft: StaffMode, bans, mutes, freeze, subida de imágenes y vídeos como evidencia, rollback instantáneo de inventarios y panel web en vivo listo en segundos.',
+            ctaBuy: 'Conseguir NookureStaff+ en BuiltByBit',
+            ctaDocs: 'Leer Documentación',
+            ctaDiscord: 'Unirse a Discord',
+            specJava: 'Java 25',
+            specPaper: 'Paper 1.21+',
+            specVelocity: 'Velocity 3.4+',
+            specFolia: 'Compatible con Folia',
+            specPerformance: 'Rendimiento Sin Lag',
+            specStorage: 'Servidor Único y Networks',
+        },
+        screenshots: {
+            placeholderTag: 'Placeholder de Captura',
+            replaceHint: 'Coloca la imagen en public/landing/{id}.png y configura src en screenshots.ts',
+            ingameBadge: 'VISTA IN-GAME',
+            editorDashboardLabel: 'Dashboard y Estado del Servidor en Vivo',
+            editorDashboardHint:
+                'Gráficas en tiempo real de TPS, MSPT, RAM, CPU y resumen de staff y jugadores activos.',
+            editorPunishmentsLabel: 'Sanciones, Evidencias y Aprobación de Escalados',
+            editorPunishmentsHint:
+                'Emite sanciones, revisa imágenes y vídeos subidos y aprueba escalados pendientes en vivo.',
+            editorPlayersLabel: 'Directorio de Jugadores e Inspección Profunda',
+            editorPlayersHint:
+                'Consulta jugadores online/offline, notas de staff, cuentas alternativas (/dupeip) e historial.',
+            editorActionsLabel: 'Explorador Completo del Historial de Acciones',
+            editorActionsHint:
+                'Registro filtrable de cada acción de staff y jugadores con todos los detalles buscables.',
+            editorStatisticsLabel: 'Analíticas de Moderación y Actividad',
+            editorStatisticsHint:
+                'Mapas de calor por horas pico, duración de sesiones y ranking de actividad del staff.',
+            ingameStaffModeLabel: 'Modo Staff y Barra Personalizada',
+            ingameStaffModeHint:
+                'Aislamiento completo del inventario, HUD en actionbar y herramientas configurables en items.yml.',
+            ingamePlayerActionsLabel: 'GUI de Acciones de Jugador y Notas',
+            ingamePlayerActionsHint:
+                'Shift + Clic derecho para abrir el menú rápido de moderación y el visor de /note.',
+            ingamePunishGuiLabel: 'GUI Interactiva /punish y Confirmación',
+            ingamePunishGuiHint: 'Plantillas visuales de sanción, menús de duración y diálogos de confirmación.',
+            ingameRollbackGuiLabel: 'Preview y Restauración de Inventarios (/rollback)',
+            ingameRollbackGuiHint:
+                'Inspecciona copias automáticas de inventario por categoría y restaura con 6 modos de precisión.',
+        },
+        editor: {
+            eyebrow: 'EDITOR WEB EN TIEMPO REAL AKKO',
+            title: 'Controla Toda tu Network Desde el Navegador',
+            subtitle:
+                'Ejecuta /staff editor dentro del juego para abrir tu panel web en vivo al instante — no hace falta hosting, no hace falta dominio ni abrir puertos. Supervisa el estado del servidor, gestiona sanciones, revisa evidencias y aprueba escalados desde tu navegador.',
+            pillLive: 'En Tiempo Real',
+            pillNoHosting: 'Sin Hosting',
+            pillNoDomain: 'Sin Dominio',
+            pillNoPorts: 'Sin Abrir Puertos',
+            tabs: {
+                dashboard: 'Dashboard en Vivo',
+                punishments: 'Sanciones',
+                players: 'Jugadores',
+                actions: 'Action Logger',
+                statistics: 'Estadísticas',
+            },
+            cards: {
+                dashboardTitle: 'Monitoreo en Vivo del Servidor',
+                dashboardDesc:
+                    'Consulta TPS, MSPT, uso de RAM, carga de CPU y staff/jugadores conectados en tiempo real sin afectar el rendimiento.',
+                punishmentsTitle: 'Sanciones Remotas y Cola de Escalados',
+                punishmentsDesc:
+                    'Emite o indulta sanciones, adjunta evidencias y aprueba escalados de advertencias pendientes con notificaciones instantáneas.',
+                playersTitle: 'Perfiles Unificados de Jugadores',
+                playersDesc:
+                    'Inspecciona historial, notas persistentes de staff, cuentas alternativas vinculadas (/dupeip) y sesiones activas en una sola vista.',
+                actionsTitle: 'Auditoría Completa de Staff y Jugadores',
+                actionsDesc:
+                    'Busca cada activación de modo staff, vanish, freeze, edición de inventario, rollback y comando con registros claros y detallados.',
+                statisticsTitle: 'Analíticas de Actividad y Moderación',
+                statisticsDesc:
+                    'Analiza mapas de calor de horas pico, duración de sesiones, tendencias de sanciones y rendimiento del equipo en cada servidor.',
+            },
+        },
+        moderation: {
+            eyebrow: 'MODERACIÓN, RECUPERACIÓN Y RENDIMIENTO',
+            title: 'Todo lo que tu Equipo Necesita para Moderar a Escala',
+            subtitle:
+                'Diseñado para servidores con alta actividad y networks multi-proxy. Garantiza moderación justa, exige pruebas verificables, recupera inventarios perdidos en segundos y mantén tus TPS siempre estables.',
+            features: {
+                punishmentsTitle: 'Suite de Sanciones y Castigos',
+                punishmentsDesc:
+                    'Bans permanentes y temporales, IP-Bans, Mutes, IP-Mutes, Warns y Kicks con modo silencioso (-s), bloqueo instantáneo en toda la network, GUIs /punish interactivas y permisos granulares de indulto.',
+                escalationsTitle: 'Advertencias, Auto-Escalado y Aprobaciones',
+                escalationsDesc:
+                    'Advertencias categorizadas con caducidad, escalado automático, reversión inteligente con /unwarn y colas de aprobación (/escalations y Akko) con control obligatorio de evidencia.',
+                evidenceTitle: 'Evidencia Obligatoria y Subida de Imágenes y Vídeos',
+                evidenceDesc:
+                    'Plazos por rango con indulto automático si falta prueba, gestión sencilla con /evidence y subida directa de imágenes y vídeos desde el navegador.',
+                altsTitle: 'Detección de Cuentas Alternativas (/dupeip)',
+                altsDesc:
+                    'Vinculación automática IP-cuenta con alertas al entrar que incluyen botones clicables [Approve] y [Ban] junto a historial de aprobaciones.',
+                rollbackTitle: 'Motor de Rollback de Inventarios (/rollback)',
+                rollbackDesc:
+                    'Copias automáticas de inventario ante muerte, entrada, salida, cambio de mundo, /clear y edición de staff — con GUI de vista previa, 6 modos de restauración y limpieza automática.',
+                auditingTitle: 'Pensado para el Rendimiento y Auditoría Total',
+                auditingDesc:
+                    'Optimizado para rendir al máximo incluso con cientos de jugadores conectados — auditoría ligera en segundo plano, enlace --actions en evidencias, soporte nativo para Folia y TPS siempre estables.',
+            },
+        },
+        toolkit: {
+            eyebrow: 'HERRAMIENTAS DE STAFF Y SINCRONIZACIÓN',
+            title: 'Utilidades In-Game Pulidas y Sincronizadas en toda la Network',
+            subtitle:
+                'Herramientas rápidas y fiables pensadas para jugar sin lag y mantener todo sincronizado al instante entre cada servidor Paper y proxy Velocity.',
+            features: {
+                staffModeTitle: 'Modo Staff y Barra Personalizada',
+                staffModeDesc:
+                    'Aislamiento completo que protege el inventario survival, bloquea drops/daño/spawners accidentales, inspección silenciosa de cofres, HUD en actionbar e ítems custom en items.yml.',
+                vanishTitle: 'Vanish, Glow e Integración con TAB',
+                vanishDesc:
+                    'Invisibilidad real (/vanish), anuncios falsos de entrada/salida, contornos de color, compatibilidad con SuperVanish/PremiumVanish e integración nativa con NEZNAMY TAB.',
+                freezeTitle: 'Freeze y Screenshare',
+                freezeDesc:
+                    'Congela sospechosos (/freeze), pausa temporizadores durante revisiones, comunica en privado con /freezechat y gestiona desconexiones con avisos clicables [✔] / [x].',
+                inspectionTitle: 'InvSee en Vivo, GUI de Acciones y Notas',
+                inspectionDesc:
+                    'Shift + Clic derecho sobre cualquier jugador para abrir el menú interactivo con edición en vivo de inventario y enderchest, teletransporte y notas persistentes /note.',
+                chatTitle: 'Staff Chat, HelpOp y PlaceholderAPI',
+                chatDesc:
+                    'Canales privados multi-servidor (/sc, /staff channel) y HelpOp con soporte completo de PlaceholderAPI en mensajes de staff y anuncios de sanciones.',
+                syncTitle: 'Sincronización Multi-Servidor y Multi-Proxy',
+                syncDesc:
+                    'Mantén modo staff, vanish, chat y sanciones sincronizados en toda tu network mediante Redis, mensajería segura de Velocity o MySQL.',
+            },
+        },
+        comparison: {
+            eyebrow: 'COMPARATIVA DE EDICIONES',
+            title: '¿Por qué elegir NookureStaff+?',
+            subtitle:
+                'NookureStaff (Open-Source gratuito) cubre las utilidades básicas de staff. NookureStaff+ desbloquea el Editor Web Akko, la suite completa de Sanciones con subida de imágenes y vídeos, Inventory Rollback, Action Logger, soporte Folia y soporte prioritario.',
+            colFeature: 'Funcionalidad / Módulo',
+            colFree: 'NookureStaff (Free OSS)',
+            colPlus: 'NookureStaff+ (De Pago)',
+            recommendedBadge: 'Suite Completa',
+            included: 'Incluido',
+            notIncluded: 'No incluido',
+            rows: {
+                staffMode: 'Modo Staff e Ítems de Hotbar Personalizados',
+                vanish: 'Vanish, Glow e Integración con TAB',
+                freeze: 'Freeze y Screenshare (/freeze, /freezechat)',
+                invsee: 'InvSee y Ender Chest en Vivo (/staff invsee)',
+                notes: 'Lista de Jugadores, GUI de Acciones y Notas (/note)',
+                staffChat: 'Staff Chat y HelpOp',
+                sync: 'Sincronización Multi-Servidor (Redis, Velocity, MySQL)',
+                akko: 'Editor Web y Dashboard en Tiempo Real Akko (Sin Hosting ni Puertos)',
+                punishments: 'Suite de Sanciones y Castigos (/punish, /ban, /mute, /warn)',
+                escalations: 'Escalado Automático y Aprobación de Warns (/escalations)',
+                alts: 'Detección y Aprobación de Cuentas Alternativas (/dupeip)',
+                evidence: 'Política de Evidencia Obligatoria y Subida de Imágenes y Vídeos (/evidence)',
+                rollback: 'Motor de Inventory Rollback y GUI de Vista Previa (/rollback)',
+                actions: 'Action Logger Completo y Enlace --actions en Evidencias',
+                folia: 'Soporte Nativo Multi-Hilo para Folia',
+                cache: 'Optimización de Alto Rendimiento para Grandes Networks',
+                papi: 'PlaceholderAPI en Staff Chat y Anuncios de Sanciones',
+                glitchtip: 'Reporte Automático Opcional de Errores',
+                support: 'Soporte Prioritario y Personalizado por Discord',
+            },
+        },
+        architecture: {
+            eyebrow: 'ARQUITECTURA Y REQUISITOS',
+            title: 'Diseñado para Fiabilidad, Velocidad y Control Total',
+            subtitle:
+                'Construido sobre Java 25 y las APIs asíncronas modernas de Paper y Velocity, sin código legado, con migraciones limpias e infraestructura web 100% self-hostable.',
+            reqTitle: 'Requisitos del Sistema',
+            reqJava: 'Requiere Java 25',
+            reqPaper: 'Paper 1.21+ o Folia (Spigot no está soportado)',
+            reqVelocity: 'Velocity 3.4.0+ para networks (BungeeCord no está soportado)',
+            reqDb: 'SQLite (standalone) o MySQL / MariaDB (networks)',
+            selfHostTitle: 'Self-Hosting de Akko y Daiana',
+            selfHostDesc:
+                '¿Prefieres alojar todo en tu propia infraestructura? Publicamos imágenes Docker multi-arquitectura (linux/amd64 y linux/arm64) oficiales para el editor Akko y el relay Daiana.',
+            selfHostBadge: 'ghcr.io/nookure/nookure-staff-akko:latest',
+            devTitle: 'API para Desarrolladores y Migración',
+            devDesc:
+                'Extiende NookureStaff+ con nuestra API en Maven, acciones personalizadas y bus de eventos. ¿Vienes de otro plugin? Incluye migración directa desde LiteBans.',
+            devBadge: 'Importador LiteBans · API Maven Pública',
+        },
+        faq: {
+            eyebrow: 'PREGUNTAS FRECUENTES',
+            title: 'Dudas Habituales Antes de Comprar',
+            items: {
+                q1: '¿Necesito una network multi-servidor para usar NookureStaff+?',
+                a1: 'No. NookureStaff+ funciona de inmediato en servidores Paper o Folia individuales sin configuración extra, y escala sin fricción a networks Velocity multi-servidor con MySQL/MariaDB y Redis.',
+                q2: '¿NookureStaff+ es compatible con Spigot o BungeeCord?',
+                a2: 'No. NookureStaff+ requiere Paper 1.21+, Folia y Velocity 3.4.0+ en Java 25 para aprovechar APIs asíncronas modernas, componentes Adventure y red de alto rendimiento.',
+                q3: '¿Puedo alojar el Editor Web Akko bajo mi propio dominio?',
+                a3: 'Sí. Puedes usar los servicios alojados de Nookure o desplegar Akko y el relay Daiana en tu propio servidor con Docker Compose detrás de Nginx, Caddy, Traefik o Cloudflare Tunnel.',
+                q4: '¿Puedo migrar mis sanciones actuales desde LiteBans?',
+                a4: 'Sí. NookureStaff+ incluye un flujo de migración documentado desde LiteBans para trasladar tu network sin perder el historial de bans, mutes o advertencias.',
+            },
+            ctaTitle: '¿Listo para Elevar la Moderación de tu Network?',
+            ctaSubtitle:
+                'Consigue NookureStaff+ en BuiltByBit con acceso inmediato a todos los módulos Plus, el Editor Web Akko y soporte prioritario en Discord.',
+            ctaBuy: 'Comprar NookureStaff+ en BuiltByBit',
+            ctaDocs: 'Explorar Documentación',
+            ctaDiscord: 'Unirse al Soporte en Discord',
+        },
+        footer: {
+            tagline: 'Gestión de staff moderna, moderación y control web en tiempo real para networks de Minecraft.',
+            linksTitle: 'Recursos',
+            linkBuiltByBit: 'Tienda en BuiltByBit',
+            linkDocs: 'Documentación',
+            linkSelfHost: 'Self-Hosting de Akko',
+            linkDiscord: 'Soporte en Discord',
+            linkGithub: 'Organización en GitHub',
+            copyright: '© {year} Nookure. Todos los derechos reservados.',
+        },
+        cover: {
+            eyebrow: 'SUITE TODO-EN-UNO DE STAFF PARA MINECRAFT',
+            title: 'Modo Staff, Moderación y',
+            titleHighlight: 'Control Web en Vivo.',
+            subtitle:
+                'Utilidades de StaffMode, freeze, vanish, sanciones completas, evidencias con imágenes y vídeos, rollback instantáneo de inventarios y un panel web en tiempo real — sin hosting ni abrir puertos.',
+            pillEditor: 'Panel Web en Tiempo Real',
+            pillStaffMode: 'StaffMode',
+            pillPunishments: 'Sanciones y Evidencias',
+            pillRollback: 'Inventory Rollback',
         },
     },
 };

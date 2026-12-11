@@ -813,4 +813,247 @@ export const en: Translations = {
             noPermDesc: 'You do not have permission to view punishment or action moderation statistics.',
         },
     },
+    landing: {
+        meta: {
+            title: 'NookureStaff+ | Minecraft Staff Management & Punishment Plugin',
+            description:
+                'All-in-one Minecraft staff management and punishment plugin for Paper, Folia & Velocity. StaffMode, bans, mutes, freeze, inventory rollback & live web panel.',
+        },
+        nav: {
+            chaptersTitle: 'On this page',
+            overview: 'Overview',
+            webEditor: 'Web Editor',
+            moderation: 'Moderation',
+            toolkit: 'Staff Toolkit',
+            comparison: 'Comparison',
+            architecture: 'Architecture',
+            faq: 'FAQ',
+            docs: 'Docs',
+            buyNow: 'Buy on BuiltByBit',
+            buyShort: 'Buy Plus',
+        },
+        hero: {
+            title: 'Staff Management, Moderation & Real-Time Web Control.',
+            titleHighlight: 'Built for Modern Networks.',
+            subtitle:
+                'The all-in-one Minecraft staff management & punishment plugin: StaffMode, bans, mutes, freeze, image & video evidence, instant inventory rollbacks, and a live web dashboard ready in seconds — with zero extra setup.',
+            ctaBuy: 'Get NookureStaff+ on BuiltByBit',
+            ctaDocs: 'Read Documentation',
+            ctaDiscord: 'Join Discord',
+            specJava: 'Java 25',
+            specPaper: 'Paper 1.21+',
+            specVelocity: 'Velocity 3.4+',
+            specFolia: 'Folia Ready',
+            specPerformance: 'Zero-Lag Performance',
+            specStorage: 'Single Server & Networks',
+        },
+        screenshots: {
+            placeholderTag: 'Screenshot Placeholder',
+            replaceHint: 'Drop image in public/landing/{id}.png and set src in screenshots.ts',
+            ingameBadge: 'IN-GAME PREVIEW',
+            editorDashboardLabel: 'Akko Live Dashboard & Server Health',
+            editorDashboardHint: 'Real-time TPS, MSPT, RAM, CPU graphs, and active staff & player overview.',
+            editorPunishmentsLabel: 'Punishments, Evidence & Escalation Approvals',
+            editorPunishmentsHint:
+                'Issue sanctions, review uploaded images & videos, and approve pending warn escalations live.',
+            editorPlayersLabel: 'Player Directory & Deep Profile Inspection',
+            editorPlayersHint:
+                'Browse online/offline players, staff notes, alt accounts (/dupeip), and session history.',
+            editorActionsLabel: 'Complete Action History Explorer',
+            editorActionsHint: 'Filterable audit trail of every staff and player action with full searchable details.',
+            editorStatisticsLabel: 'Moderation & Player Activity Analytics',
+            editorStatisticsHint:
+                'Peak hour heatmaps, session duration distributions, and staff moderation leaderboards.',
+            ingameStaffModeLabel: 'Staff Mode & Custom Hotbar',
+            ingameStaffModeHint:
+                'Isolated staff mode with inventory preservation, actionbar HUD, and custom items.yml tools.',
+            ingamePlayerActionsLabel: 'Player Actions GUI & Notes',
+            ingamePlayerActionsHint: 'Shift + Right-Click menu with quick moderation shortcuts and /note viewer.',
+            ingamePunishGuiLabel: 'Interactive /punish Selector & Confirmation GUI',
+            ingamePunishGuiHint:
+                'Visual sanction templates, duration menus, and confirmation dialogs to prevent mistakes.',
+            ingameRollbackGuiLabel: 'Inventory Rollback Preview & Restore GUI',
+            ingameRollbackGuiHint:
+                'Inspect automatic inventory backups by category and restore items with 6 precision modes.',
+        },
+        editor: {
+            eyebrow: 'AKKO REAL-TIME WEB EDITOR',
+            title: 'Control Your Entire Network From the Browser',
+            subtitle:
+                'Run /staff editor in-game to open your live web panel instantly — no hosting, no domain, and no open ports required. Monitor server health, manage punishments, review evidence, and approve escalations right from your browser.',
+            pillLive: 'Real-Time',
+            pillNoHosting: 'No Hosting Required',
+            pillNoDomain: 'No Domain Needed',
+            pillNoPorts: 'No Open Ports',
+            tabs: {
+                dashboard: 'Live Dashboard',
+                punishments: 'Punishments',
+                players: 'Players',
+                actions: 'Action Logger',
+                statistics: 'Statistics',
+            },
+            cards: {
+                dashboardTitle: 'Live Server Monitoring',
+                dashboardDesc:
+                    'Watch TPS, MSPT, RAM usage, CPU load, and online staff/players update live without affecting server performance.',
+                punishmentsTitle: 'Remote Sanctions & Escalation Queue',
+                punishmentsDesc:
+                    'Issue or pardon sanctions, attach evidence, and approve pending warn escalations with instant notifications.',
+                playersTitle: 'Unified Player Profiles',
+                playersDesc:
+                    'Inspect player history, persistent staff notes, linked alt accounts (/dupeip), and active sessions from one screen.',
+                actionsTitle: 'Complete Staff & Player Auditing',
+                actionsDesc:
+                    'Search every staff mode toggle, vanish, freeze, inventory edit, rollback, and player command with clear, detailed logs.',
+                statisticsTitle: 'Activity & Moderation Analytics',
+                statisticsDesc:
+                    'Track peak hours heatmaps, session lengths, punishment trends, and staff performance across every server.',
+            },
+        },
+        moderation: {
+            eyebrow: 'MODERATION, RECOVERY & PERFORMANCE',
+            title: 'Everything Your Staff Team Needs to Moderate at Scale',
+            subtitle:
+                'Built for busy servers and multi-proxy networks. Enforce fair moderation, require verifiable proof, recover lost inventories in seconds, and keep your TPS rock-solid.',
+            features: {
+                punishmentsTitle: 'Punishments & Sanctions Suite',
+                punishmentsDesc:
+                    'Permanent & temporary Bans, IP-Bans, Mutes, IP-Mutes, Warnings, and Kicks with silent (-s) flags, instant network-wide blocking, interactive /punish GUIs, and granular pardon permissions.',
+                escalationsTitle: 'Warnings, Auto-Escalation & Approvals',
+                escalationsDesc:
+                    'Categorized warnings with expiration timers, automatic escalation ladders, smart sanction rollback on /unwarn, and high-staff approval queues (/escalations & Akko) with mandatory evidence checks.',
+                evidenceTitle: 'Mandatory Evidence & Image/Video Uploads',
+                evidenceDesc:
+                    'Rank-based evidence deadlines with automatic pardon if proof is missing, easy /evidence management, and direct image & video uploads right from the browser.',
+                altsTitle: 'Alt Account Detection (/dupeip)',
+                altsDesc:
+                    'Automatic IP-to-account linking with instant join alerts featuring clickable [Approve] and [Ban] actions plus full staff approval tracking.',
+                rollbackTitle: 'Inventory Rollback Engine (/rollback)',
+                rollbackDesc:
+                    'Automatic inventory backups saved on death, join, quit, world change, /clear, and staff edits — with interactive preview GUIs, 6 restore modes, and automatic old-backup cleanup.',
+                auditingTitle: 'Built for Performance & Full Auditing',
+                auditingDesc:
+                    'Engineered to stay fast even with hundreds of players online — lightweight background auditing, full --actions evidence linking, native Folia support, and smooth TPS across every server.',
+            },
+        },
+        toolkit: {
+            eyebrow: 'STAFF TOOLKIT & MULTI-SERVER SYNC',
+            title: 'Polished In-Game Tools, Synchronized Across Your Network',
+            subtitle:
+                'Fast, reliable staff utilities engineered for zero-lag gameplay and seamless state synchronization across every Paper server and Velocity proxy.',
+            features: {
+                staffModeTitle: 'Staff Mode & Custom Hotbar',
+                staffModeDesc:
+                    'Complete isolation preserving survival inventories, blocking accidental drops/damage/spawners, silent container inspection, actionbar HUD, and custom command items in items.yml.',
+                vanishTitle: 'Vanish, Glow & TAB Integration',
+                vanishDesc:
+                    'True invisibility (/vanish), fake join/quit announcements, colored staff glow outlines, SuperVanish/PremiumVanish fallback, and native NEZNAMY TAB support.',
+                freezeTitle: 'Freeze & Screenshare',
+                freezeDesc:
+                    'Lock suspects (/freeze), pause timers during checks, talk privately via /freezechat, and handle logout evasion with clickable [✔] / [x] punishment prompts.',
+                inspectionTitle: 'Live InvSee, Actions GUI & Notes',
+                inspectionDesc:
+                    'Shift + Right-Click any player for an interactive menu with live inventory & ender chest editing, teleport, and persistent /note entries (showOnJoin & adminOnly).',
+                chatTitle: 'Staff Chat, HelpOp & PlaceholderAPI',
+                chatDesc:
+                    'Cross-server private staff channels (/sc, /staff channel) and HelpOp with full PlaceholderAPI support in staff chat messages and sanction broadcasts.',
+                syncTitle: 'Multi-Server & Multi-Proxy Sync',
+                syncDesc:
+                    'Keep staff mode, vanish, chat, and punishments in sync across your entire network with Redis, secure Velocity messaging, or MySQL.',
+            },
+        },
+        comparison: {
+            eyebrow: 'EDITIONS COMPARISON',
+            title: 'Why Upgrade to NookureStaff+?',
+            subtitle:
+                'NookureStaff (Free Open-Source) covers the basic staff toolkit. NookureStaff+ unlocks the Akko Web Editor, full Punishments & Image/Video Evidence, Inventory Rollback, Action Logger, Folia support, and priority support.',
+            colFeature: 'Feature / Module',
+            colFree: 'NookureStaff (Free OSS)',
+            colPlus: 'NookureStaff+ (Paid)',
+            recommendedBadge: 'Complete Suite',
+            included: 'Included',
+            notIncluded: 'Not included',
+            rows: {
+                staffMode: 'Staff Mode & Custom Hotbar Items',
+                vanish: 'Vanish, Glow & TAB Integration',
+                freeze: 'Freeze & Screenshare (/freeze, /freezechat)',
+                invsee: 'Live InvSee & Ender Chest (/staff invsee)',
+                notes: 'Player List, Actions GUI & Notes (/note)',
+                staffChat: 'Staff Chat & HelpOp',
+                sync: 'Multi-Server Sync (Redis, Velocity, MySQL)',
+                akko: 'Akko Real-Time Web Editor & Dashboard (No Hosting / Ports Needed)',
+                punishments: 'Punishments & Sanctions Suite (/punish, /ban, /mute, /warn)',
+                escalations: 'Warn Escalation Ladders & High-Staff Approvals (/escalations)',
+                alts: 'Alt Account Detection & Approvals (/dupeip)',
+                evidence: 'Mandatory Evidence Policy & Image / Video Uploads (/evidence)',
+                rollback: 'Inventory Rollback Engine & Preview GUI (/rollback)',
+                actions: 'Complete Action Logger & --actions Evidence Linking',
+                folia: 'Native Folia Multi-Threaded Support',
+                cache: 'High-Performance Optimization for Large Networks',
+                papi: 'PlaceholderAPI in Staff Chat & Sanction Broadcasts',
+                glitchtip: 'Optional Automatic Error Reporting',
+                support: 'Priority & Personal Discord Ticket Support',
+            },
+        },
+        architecture: {
+            eyebrow: 'ARCHITECTURE & REQUIREMENTS',
+            title: 'Engineered for Reliability, Speed & Full Ownership',
+            subtitle:
+                'Built on modern Java 25 and async Paper/Velocity APIs with zero legacy baggage, clean migrations, and optional 100% self-hosted web infrastructure.',
+            reqTitle: 'System Requirements',
+            reqJava: 'Java 25 runtime required',
+            reqPaper: 'Paper 1.21+ or Folia (Spigot is not supported)',
+            reqVelocity: 'Velocity 3.4.0+ for networks (BungeeCord is not supported)',
+            reqDb: 'SQLite (standalone) or MySQL / MariaDB (networks)',
+            selfHostTitle: 'Self-Host Akko & Daiana',
+            selfHostDesc:
+                'Prefer keeping everything on your own infrastructure? Official multi-arch Docker images (linux/amd64 & linux/arm64) are published for both the Akko web editor and Daiana WebSocket relay.',
+            selfHostBadge: 'ghcr.io/nookure/nookure-staff-akko:latest',
+            devTitle: 'Developer API & Easy Migration',
+            devDesc:
+                'Extend NookureStaff+ with our Maven API, custom actions, and event bus. Moving from another plugin? Built-in LiteBans migration lets you import your history cleanly.',
+            devBadge: 'LiteBans Importer · Public Maven API',
+        },
+        faq: {
+            eyebrow: 'FREQUENTLY ASKED QUESTIONS',
+            title: 'Common Questions Before You Buy',
+            items: {
+                q1: 'Do I need a multi-server network to use NookureStaff+?',
+                a1: 'No. NookureStaff+ works out of the box on standalone Paper or Folia servers with zero extra setup, and scales effortlessly to multi-server Velocity networks with MySQL/MariaDB and Redis.',
+                q2: 'Does NookureStaff+ support Spigot or BungeeCord?',
+                a2: 'No. NookureStaff+ targets Paper 1.21+, Folia, and Velocity 3.4.0+ on Java 25 to leverage modern async APIs, Adventure components, and high-performance networking.',
+                q3: 'Can I self-host the Akko Web Editor under my own domain?',
+                a3: 'Yes. You can use Nookure hosted services or deploy both Akko and the Daiana WebSocket relay on your own server via Docker Compose behind Nginx, Caddy, Traefik, or Cloudflare Tunnel.',
+                q4: 'Can I migrate existing punishments from LiteBans?',
+                a4: 'Yes. NookureStaff+ includes a documented migration flow from LiteBans so you can transition your network without losing historical bans, mutes, or warnings.',
+            },
+            ctaTitle: 'Ready to Upgrade Your Network Moderation?',
+            ctaSubtitle:
+                'Get NookureStaff+ on BuiltByBit with instant access to all Plus modules, the Akko Web Editor, and priority Discord support.',
+            ctaBuy: 'Buy NookureStaff+ on BuiltByBit',
+            ctaDocs: 'Explore Documentation',
+            ctaDiscord: 'Join Discord Support',
+        },
+        footer: {
+            tagline: 'Modern staff management, moderation & real-time web control for Minecraft networks.',
+            linksTitle: 'Resources',
+            linkBuiltByBit: 'BuiltByBit Store',
+            linkDocs: 'Documentation',
+            linkSelfHost: 'Self-Hosting Akko',
+            linkDiscord: 'Discord Support',
+            linkGithub: 'GitHub Organization',
+            copyright: '© {year} Nookure. All rights reserved.',
+        },
+        cover: {
+            eyebrow: 'ALL-IN-ONE MINECRAFT STAFF SUITE',
+            title: 'Staff Mode, Moderation &',
+            titleHighlight: 'Live Web Control.',
+            subtitle:
+                'StaffMode utilities, freeze, vanish, full punishments, image & video evidence, instant inventory rollbacks, and a real-time web panel — zero hosting or open ports needed.',
+            pillEditor: 'Real-Time Web Panel',
+            pillStaffMode: 'StaffMode',
+            pillPunishments: 'Punishments & Evidence',
+            pillRollback: 'Inventory Rollback',
+        },
+    },
 };

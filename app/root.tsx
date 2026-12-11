@@ -19,6 +19,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 />
                 <Meta />
                 <Links />
+                <script
+                    dangerouslySetInnerHTML={{
+                        __html: `(function(){try{if(window.location.hostname&&window.location.hostname!=='staff.nookure.com'){var r=document.querySelector('meta[name="robots"]');if(!r){r=document.createElement('meta');r.name='robots';document.head.appendChild(r);}r.content='noindex, nofollow';}}catch(e){}})();`,
+                    }}
+                />
             </head>
             <body>
                 {children}

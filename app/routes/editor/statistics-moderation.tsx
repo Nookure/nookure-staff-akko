@@ -12,10 +12,7 @@ import { useDaiana } from '@/hooks/daiana';
 import { useTranslation } from '@/i18n/i18n';
 import { downloadCsv, downloadJson } from '@/lib/export';
 import { canSeeStats } from '@/lib/player';
-import {
-    ModerationStatisticsQueryRequest,
-    ModerationStatisticsQueryResponse,
-} from '@/protocol/statistics';
+import { ModerationStatisticsQueryRequest, ModerationStatisticsQueryResponse } from '@/protocol/statistics';
 import { useUserStore } from '@/store/user-store';
 
 export default function StatisticsModerationPage() {

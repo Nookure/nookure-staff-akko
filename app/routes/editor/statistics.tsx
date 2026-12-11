@@ -231,17 +231,10 @@ export default function StatisticsActivityPage() {
 
                 <TabsContent value='heatmap' className='grid grid-cols-1 gap-4 xl:grid-cols-12'>
                     <div className='xl:col-span-7'>
-                        <ActivityHeatmap
-                            cells={insights?.heatmap ?? []}
-                            timezone={timezone}
-                            loading={loading}
-                        />
+                        <ActivityHeatmap cells={insights?.heatmap ?? []} timezone={timezone} loading={loading} />
                     </div>
                     <div className='xl:col-span-5'>
-                        <SessionDurationChart
-                            buckets={insights?.sessionDurationBuckets ?? []}
-                            loading={loading}
-                        />
+                        <SessionDurationChart buckets={insights?.sessionDurationBuckets ?? []} loading={loading} />
                     </div>
                 </TabsContent>
             </Tabs>

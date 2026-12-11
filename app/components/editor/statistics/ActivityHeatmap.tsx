@@ -90,8 +90,7 @@ export function ActivityHeatmap({ cells, timezone, loading = false }: ActivityHe
                                             </span>
                                             {HOURS.map((hour) => {
                                                 const cell = cellMap.get(`${dow}-${hour}`);
-                                                const ratio =
-                                                    cell && maxAvg > 0 ? cell.averageOnline / maxAvg : 0;
+                                                const ratio = cell && maxAvg > 0 ? cell.averageOnline / maxAvg : 0;
                                                 const title = cell
                                                     ? t('statistics.activity.heatmapTooltip', {
                                                           day: dayLabel(dow),

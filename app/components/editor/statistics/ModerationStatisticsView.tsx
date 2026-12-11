@@ -65,10 +65,7 @@ export function ModerationStatisticsView({ data, loading = false }: ModerationSt
         if (!data) return [];
         return data.topStaff
             .filter((staff) => staff.punishmentsIssued + staff.pardonsIssued > 0)
-            .sort(
-                (a, b) =>
-                    b.punishmentsIssued + b.pardonsIssued - (a.punishmentsIssued + a.pardonsIssued)
-            );
+            .sort((a, b) => b.punishmentsIssued + b.pardonsIssued - (a.punishmentsIssued + a.pardonsIssued));
     }, [data]);
 
     if (loading && !data) {

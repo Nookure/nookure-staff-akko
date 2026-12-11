@@ -205,7 +205,9 @@ export function StatisticsFilterBar({
                 {(onExportCsv || onExportJson) && (
                     <DropdownMenu>
                         <DropdownMenuTrigger
-                            render={<Button type='button' variant='outline' size='xs' className='h-8 gap-1.5 text-xs' />}
+                            render={
+                                <Button type='button' variant='outline' size='xs' className='h-8 gap-1.5 text-xs' />
+                            }
                         >
                             <Download className='size-3.5' />
                             <span className='hidden sm:inline'>{t('statistics.export')}</span>

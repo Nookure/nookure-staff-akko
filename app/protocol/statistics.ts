@@ -5,3597 +5,3614 @@
 // source: statistics.proto
 
 /* eslint-disable */
-import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
-import { ActionPlayer, Pagination } from "./action";
+import { BinaryReader, BinaryWriter } from '@bufbuild/protobuf/wire';
+import { ActionPlayer, Pagination } from './action';
 
-export const protobufPackage = "com.nookure.staff.api.proto";
+export const protobufPackage = 'com.nookure.staff.api.proto';
 
-export const protobufFileName = "statistics.proto";
+export const protobufFileName = 'statistics.proto';
 
 export enum TopPlayersSortBy {
-  TOP_PLAYERS_PLAYTIME_DESC = 0,
-  TOP_PLAYERS_SESSIONS_DESC = 1,
-  TOP_PLAYERS_AVG_SESSION_DESC = 2,
-  TOP_PLAYERS_LONGEST_SESSION_DESC = 3,
-  TOP_PLAYERS_LAST_SEEN_DESC = 4,
-  UNRECOGNIZED = -1,
+    TOP_PLAYERS_PLAYTIME_DESC = 0,
+    TOP_PLAYERS_SESSIONS_DESC = 1,
+    TOP_PLAYERS_AVG_SESSION_DESC = 2,
+    TOP_PLAYERS_LONGEST_SESSION_DESC = 3,
+    TOP_PLAYERS_LAST_SEEN_DESC = 4,
+    UNRECOGNIZED = -1,
 }
 
 export function topPlayersSortByFromJSON(object: any): TopPlayersSortBy {
-  switch (object) {
-    case 0:
-    case "TOP_PLAYERS_PLAYTIME_DESC":
-      return TopPlayersSortBy.TOP_PLAYERS_PLAYTIME_DESC;
-    case 1:
-    case "TOP_PLAYERS_SESSIONS_DESC":
-      return TopPlayersSortBy.TOP_PLAYERS_SESSIONS_DESC;
-    case 2:
-    case "TOP_PLAYERS_AVG_SESSION_DESC":
-      return TopPlayersSortBy.TOP_PLAYERS_AVG_SESSION_DESC;
-    case 3:
-    case "TOP_PLAYERS_LONGEST_SESSION_DESC":
-      return TopPlayersSortBy.TOP_PLAYERS_LONGEST_SESSION_DESC;
-    case 4:
-    case "TOP_PLAYERS_LAST_SEEN_DESC":
-      return TopPlayersSortBy.TOP_PLAYERS_LAST_SEEN_DESC;
-    case -1:
-    case "UNRECOGNIZED":
-    default:
-      return TopPlayersSortBy.UNRECOGNIZED;
-  }
+    switch (object) {
+        case 0:
+        case 'TOP_PLAYERS_PLAYTIME_DESC':
+            return TopPlayersSortBy.TOP_PLAYERS_PLAYTIME_DESC;
+        case 1:
+        case 'TOP_PLAYERS_SESSIONS_DESC':
+            return TopPlayersSortBy.TOP_PLAYERS_SESSIONS_DESC;
+        case 2:
+        case 'TOP_PLAYERS_AVG_SESSION_DESC':
+            return TopPlayersSortBy.TOP_PLAYERS_AVG_SESSION_DESC;
+        case 3:
+        case 'TOP_PLAYERS_LONGEST_SESSION_DESC':
+            return TopPlayersSortBy.TOP_PLAYERS_LONGEST_SESSION_DESC;
+        case 4:
+        case 'TOP_PLAYERS_LAST_SEEN_DESC':
+            return TopPlayersSortBy.TOP_PLAYERS_LAST_SEEN_DESC;
+        case -1:
+        case 'UNRECOGNIZED':
+        default:
+            return TopPlayersSortBy.UNRECOGNIZED;
+    }
 }
 
 export function topPlayersSortByToJSON(object: TopPlayersSortBy): string {
-  switch (object) {
-    case TopPlayersSortBy.TOP_PLAYERS_PLAYTIME_DESC:
-      return "TOP_PLAYERS_PLAYTIME_DESC";
-    case TopPlayersSortBy.TOP_PLAYERS_SESSIONS_DESC:
-      return "TOP_PLAYERS_SESSIONS_DESC";
-    case TopPlayersSortBy.TOP_PLAYERS_AVG_SESSION_DESC:
-      return "TOP_PLAYERS_AVG_SESSION_DESC";
-    case TopPlayersSortBy.TOP_PLAYERS_LONGEST_SESSION_DESC:
-      return "TOP_PLAYERS_LONGEST_SESSION_DESC";
-    case TopPlayersSortBy.TOP_PLAYERS_LAST_SEEN_DESC:
-      return "TOP_PLAYERS_LAST_SEEN_DESC";
-    case TopPlayersSortBy.UNRECOGNIZED:
-    default:
-      return "UNRECOGNIZED";
-  }
+    switch (object) {
+        case TopPlayersSortBy.TOP_PLAYERS_PLAYTIME_DESC:
+            return 'TOP_PLAYERS_PLAYTIME_DESC';
+        case TopPlayersSortBy.TOP_PLAYERS_SESSIONS_DESC:
+            return 'TOP_PLAYERS_SESSIONS_DESC';
+        case TopPlayersSortBy.TOP_PLAYERS_AVG_SESSION_DESC:
+            return 'TOP_PLAYERS_AVG_SESSION_DESC';
+        case TopPlayersSortBy.TOP_PLAYERS_LONGEST_SESSION_DESC:
+            return 'TOP_PLAYERS_LONGEST_SESSION_DESC';
+        case TopPlayersSortBy.TOP_PLAYERS_LAST_SEEN_DESC:
+            return 'TOP_PLAYERS_LAST_SEEN_DESC';
+        case TopPlayersSortBy.UNRECOGNIZED:
+        default:
+            return 'UNRECOGNIZED';
+    }
 }
 
 export interface PlayerSessionEntry {
-  id: number;
-  player: ActionPlayer | undefined;
-  startedAt: number;
-  endedAt: number;
-  durationSeconds: number;
+    id: number;
+    player: ActionPlayer | undefined;
+    startedAt: number;
+    endedAt: number;
+    durationSeconds: number;
 }
 
 export interface OnlineSnapshotEntry {
-  id: number;
-  /** If absent, refers to the proxy (Velocity) */
-  serverName?: string | undefined;
-  recordedAt: number;
-  onlineCount: number;
+    id: number;
+    /** If absent, refers to the proxy (Velocity) */
+    serverName?: string | undefined;
+    recordedAt: number;
+    onlineCount: number;
 }
 
 export interface DailyStatisticsEntry {
-  id: number;
-  /** ISO-8601 date (YYYY-MM-DD) */
-  dayDate: string;
-  /** If absent, refers to the proxy (Velocity) */
-  serverName?: string | undefined;
-  averagePlayers: number;
-  peakPlayers: number;
-  totalSessions: number;
-  uniquePlayers: number;
-  averageSessionDuration: number;
-  averageSessionsPerPlayer: number;
-  newPlayers: number;
-  updatedAt: number;
+    id: number;
+    /** ISO-8601 date (YYYY-MM-DD) */
+    dayDate: string;
+    /** If absent, refers to the proxy (Velocity) */
+    serverName?: string | undefined;
+    averagePlayers: number;
+    peakPlayers: number;
+    totalSessions: number;
+    uniquePlayers: number;
+    averageSessionDuration: number;
+    averageSessionsPerPlayer: number;
+    newPlayers: number;
+    updatedAt: number;
 }
 
 /** 0x1A (Serverbound) */
 export interface PlayerSessionQueryRequest {
-  playerUuid?: string | undefined;
-  playerName?: string | undefined;
-  fromTimestamp?: number | undefined;
-  toTimestamp?: number | undefined;
-  page: number;
-  pageSize: number;
+    playerUuid?: string | undefined;
+    playerName?: string | undefined;
+    fromTimestamp?: number | undefined;
+    toTimestamp?: number | undefined;
+    page: number;
+    pageSize: number;
 }
 
 /** 0x1A (Clientbound) */
 export interface PlayerSessionQueryResponse {
-  sessions: PlayerSessionEntry[];
-  pagination: Pagination | undefined;
-  totalPlaytimeSeconds: number;
-  averageDurationSeconds: number;
+    sessions: PlayerSessionEntry[];
+    pagination: Pagination | undefined;
+    totalPlaytimeSeconds: number;
+    averageDurationSeconds: number;
 }
 
 /** 0x1B (Serverbound) */
 export interface OnlineSnapshotQueryRequest {
-  /** If server_name is absent or empty, queries proxy snapshots (serverName == null) */
-  serverName?: string | undefined;
-  fromTimestamp?: number | undefined;
-  toTimestamp?: number | undefined;
-  limit: number;
+    /** If server_name is absent or empty, queries proxy snapshots (serverName == null) */
+    serverName?: string | undefined;
+    fromTimestamp?: number | undefined;
+    toTimestamp?: number | undefined;
+    limit: number;
 }
 
 /** 0x1B (Clientbound) */
 export interface OnlineSnapshotQueryResponse {
-  snapshots: OnlineSnapshotEntry[];
-  averageOnline: number;
-  peakOnline: number;
+    snapshots: OnlineSnapshotEntry[];
+    averageOnline: number;
+    peakOnline: number;
 }
 
 /** 0x1C (Serverbound) */
 export interface DailyStatisticsQueryRequest {
-  /** If server_name is absent or empty, queries proxy daily statistics (serverName == null) */
-  serverName?: string | undefined;
-  fromDate?: string | undefined;
-  toDate?: string | undefined;
-  page: number;
-  pageSize: number;
+    /** If server_name is absent or empty, queries proxy daily statistics (serverName == null) */
+    serverName?: string | undefined;
+    fromDate?: string | undefined;
+    toDate?: string | undefined;
+    page: number;
+    pageSize: number;
 }
 
 /** 0x1C (Clientbound) */
 export interface DailyStatisticsQueryResponse {
-  entries: DailyStatisticsEntry[];
-  pagination: Pagination | undefined;
+    entries: DailyStatisticsEntry[];
+    pagination: Pagination | undefined;
 }
 
 export interface TopPlayerEntry {
-  player: ActionPlayer | undefined;
-  totalPlaytimeSeconds: number;
-  sessionCount: number;
-  averageSessionSeconds: number;
-  longestSessionSeconds: number;
-  lastSeen: number;
-  online: boolean;
+    player: ActionPlayer | undefined;
+    totalPlaytimeSeconds: number;
+    sessionCount: number;
+    averageSessionSeconds: number;
+    longestSessionSeconds: number;
+    lastSeen: number;
+    online: boolean;
 }
 
 export interface PeriodKpiSummary {
-  peakOnline: number;
-  averageOnline: number;
-  uniquePlayers: number;
-  newPlayers: number;
-  totalSessions: number;
-  totalPlaytimeSeconds: number;
-  averageSessionDurationSeconds: number;
-  averageSessionsPerPlayer: number;
+    peakOnline: number;
+    averageOnline: number;
+    uniquePlayers: number;
+    newPlayers: number;
+    totalSessions: number;
+    totalPlaytimeSeconds: number;
+    averageSessionDurationSeconds: number;
+    averageSessionsPerPlayer: number;
 }
 
 export interface HeatmapCell {
-  /** ISO-8601 day of week: 1 = Monday .. 7 = Sunday */
-  dayOfWeek: number;
-  /** 0 .. 23 in requested timezone */
-  hour: number;
-  averageOnline: number;
-  peakOnline: number;
-  sampleCount: number;
+    /** ISO-8601 day of week: 1 = Monday .. 7 = Sunday */
+    dayOfWeek: number;
+    /** 0 .. 23 in requested timezone */
+    hour: number;
+    averageOnline: number;
+    peakOnline: number;
+    sampleCount: number;
 }
 
 export interface DurationBucket {
-  /** lt_5m, 5m_15m, 15m_30m, 30m_60m, 1h_2h, gt_2h */
-  key: string;
-  count: number;
+    /** lt_5m, 5m_15m, 15m_30m, 30m_60m, 1h_2h, gt_2h */
+    key: string;
+    count: number;
 }
 
 export interface PunishmentTypeCount {
-  punishmentType: string;
-  count: number;
+    punishmentType: string;
+    count: number;
 }
 
 export interface DailyModerationPoint {
-  /** ISO-8601 date (YYYY-MM-DD) */
-  dayDate: string;
-  punishmentsCount: number;
-  actionsCount: number;
+    /** ISO-8601 date (YYYY-MM-DD) */
+    dayDate: string;
+    punishmentsCount: number;
+    actionsCount: number;
 }
 
 export interface StaffActivityEntry {
-  staff?: ActionPlayer | undefined;
-  staffName: string;
-  punishmentsIssued: number;
-  pardonsIssued: number;
-  actionsLogged: number;
+    staff?: ActionPlayer | undefined;
+    staffName: string;
+    punishmentsIssued: number;
+    pardonsIssued: number;
+    actionsLogged: number;
 }
 
 /** 0x2A (Serverbound) */
 export interface TopPlayersQueryRequest {
-  fromTimestamp?: number | undefined;
-  toTimestamp?: number | undefined;
-  searchQuery?: string | undefined;
-  sortBy: TopPlayersSortBy;
-  page: number;
-  pageSize: number;
+    fromTimestamp?: number | undefined;
+    toTimestamp?: number | undefined;
+    searchQuery?: string | undefined;
+    sortBy: TopPlayersSortBy;
+    page: number;
+    pageSize: number;
 }
 
 /** 0x2A (Clientbound) */
 export interface TopPlayersQueryResponse {
-  players: TopPlayerEntry[];
-  pagination: Pagination | undefined;
-  totalPlaytimeSeconds: number;
-  totalSessions: number;
+    players: TopPlayerEntry[];
+    pagination: Pagination | undefined;
+    totalPlaytimeSeconds: number;
+    totalSessions: number;
 }
 
 /** 0x2B (Serverbound) */
 export interface ActivityInsightsQueryRequest {
-  /** If absent or empty, queries proxy/global metrics (serverName == null) */
-  serverName?: string | undefined;
-  fromTimestamp?: number | undefined;
-  toTimestamp?:
-    | number
-    | undefined;
-  /** Optional IANA timezone (e.g. "Europe/Madrid"), defaults to UTC */
-  timezone?: string | undefined;
+    /** If absent or empty, queries proxy/global metrics (serverName == null) */
+    serverName?: string | undefined;
+    fromTimestamp?: number | undefined;
+    toTimestamp?: number | undefined;
+    /** Optional IANA timezone (e.g. "Europe/Madrid"), defaults to UTC */
+    timezone?: string | undefined;
 }
 
 /** 0x2B (Clientbound) */
 export interface ActivityInsightsQueryResponse {
-  availableServers: string[];
-  currentPeriod: PeriodKpiSummary | undefined;
-  previousPeriod?: PeriodKpiSummary | undefined;
-  heatmap: HeatmapCell[];
-  sessionDurationBuckets: DurationBucket[];
+    availableServers: string[];
+    currentPeriod: PeriodKpiSummary | undefined;
+    previousPeriod?: PeriodKpiSummary | undefined;
+    heatmap: HeatmapCell[];
+    sessionDurationBuckets: DurationBucket[];
 }
 
 /** 0x2C (Serverbound) */
 export interface ModerationStatisticsQueryRequest {
-  fromTimestamp?: number | undefined;
-  toTimestamp?: number | undefined;
-  topStaffLimit: number;
+    fromTimestamp?: number | undefined;
+    toTimestamp?: number | undefined;
+    topStaffLimit: number;
 }
 
 /** 0x2C (Clientbound) */
 export interface ModerationStatisticsQueryResponse {
-  includePunishments: boolean;
-  includeActions: boolean;
-  totalPunishments: number;
-  activePunishments: number;
-  pardonedPunishments: number;
-  totalActions: number;
-  byType: PunishmentTypeCount[];
-  dailyTrend: DailyModerationPoint[];
-  topStaff: StaffActivityEntry[];
+    includePunishments: boolean;
+    includeActions: boolean;
+    totalPunishments: number;
+    activePunishments: number;
+    pardonedPunishments: number;
+    totalActions: number;
+    byType: PunishmentTypeCount[];
+    dailyTrend: DailyModerationPoint[];
+    topStaff: StaffActivityEntry[];
 }
 
 function createBasePlayerSessionEntry(): PlayerSessionEntry {
-  return { id: 0, player: undefined, startedAt: 0, endedAt: 0, durationSeconds: 0 };
+    return { id: 0, player: undefined, startedAt: 0, endedAt: 0, durationSeconds: 0 };
 }
 
 export const PlayerSessionEntry: MessageFns<PlayerSessionEntry> = {
-  encode(message: PlayerSessionEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.id !== 0) {
-      writer.uint32(8).int64(message.id);
-    }
-    if (message.player !== undefined) {
-      ActionPlayer.encode(message.player, writer.uint32(18).fork()).join();
-    }
-    if (message.startedAt !== 0) {
-      writer.uint32(24).int64(message.startedAt);
-    }
-    if (message.endedAt !== 0) {
-      writer.uint32(32).int64(message.endedAt);
-    }
-    if (message.durationSeconds !== 0) {
-      writer.uint32(40).int64(message.durationSeconds);
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): PlayerSessionEntry {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-    if (previousRecursionDepth >= 100) {
-      throw new globalThis.Error("protobuf decode recursion limit exceeded");
-    }
-    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-    try {
-      const end = length === undefined ? reader.len : reader.pos + length;
-      const message = createBasePlayerSessionEntry();
-      while (reader.pos < end) {
-        const tag = reader.uint32();
-        switch (tag >>> 3) {
-          case 1: {
-            if (tag !== 8) {
-              break;
-            }
-
-            message.id = longToNumber(reader.int64());
-            continue;
-          }
-          case 2: {
-            if (tag !== 18) {
-              break;
-            }
-
-            message.player = ActionPlayer.decode(reader, reader.uint32());
-            continue;
-          }
-          case 3: {
-            if (tag !== 24) {
-              break;
-            }
-
-            message.startedAt = longToNumber(reader.int64());
-            continue;
-          }
-          case 4: {
-            if (tag !== 32) {
-              break;
-            }
-
-            message.endedAt = longToNumber(reader.int64());
-            continue;
-          }
-          case 5: {
-            if (tag !== 40) {
-              break;
-            }
-
-            message.durationSeconds = longToNumber(reader.int64());
-            continue;
-          }
+    encode(message: PlayerSessionEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+        if (message.id !== 0) {
+            writer.uint32(8).int64(message.id);
         }
-        if ((tag & 7) === 4 || tag === 0) {
-          break;
+        if (message.player !== undefined) {
+            ActionPlayer.encode(message.player, writer.uint32(18).fork()).join();
         }
-        reader.skip(tag & 7);
-      }
-      return message;
-    } finally {
-      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-    }
-  },
+        if (message.startedAt !== 0) {
+            writer.uint32(24).int64(message.startedAt);
+        }
+        if (message.endedAt !== 0) {
+            writer.uint32(32).int64(message.endedAt);
+        }
+        if (message.durationSeconds !== 0) {
+            writer.uint32(40).int64(message.durationSeconds);
+        }
+        return writer;
+    },
 
-  fromJSON(object: any): PlayerSessionEntry {
-    return {
-      id: isSet(object.id) ? globalThis.Number(object.id) : 0,
-      player: isSet(object.player) ? ActionPlayer.fromJSON(object.player) : undefined,
-      startedAt: isSet(object.startedAt)
-        ? globalThis.Number(object.startedAt)
-        : isSet(object.started_at)
-        ? globalThis.Number(object.started_at)
-        : 0,
-      endedAt: isSet(object.endedAt)
-        ? globalThis.Number(object.endedAt)
-        : isSet(object.ended_at)
-        ? globalThis.Number(object.ended_at)
-        : 0,
-      durationSeconds: isSet(object.durationSeconds)
-        ? globalThis.Number(object.durationSeconds)
-        : isSet(object.duration_seconds)
-        ? globalThis.Number(object.duration_seconds)
-        : 0,
-    };
-  },
+    decode(input: BinaryReader | Uint8Array, length?: number): PlayerSessionEntry {
+        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+        if (previousRecursionDepth >= 100) {
+            throw new globalThis.Error('protobuf decode recursion limit exceeded');
+        }
+        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+        try {
+            const end = length === undefined ? reader.len : reader.pos + length;
+            const message = createBasePlayerSessionEntry();
+            while (reader.pos < end) {
+                const tag = reader.uint32();
+                switch (tag >>> 3) {
+                    case 1: {
+                        if (tag !== 8) {
+                            break;
+                        }
 
-  toJSON(message: PlayerSessionEntry): unknown {
-    const obj: any = {};
-    if (message.id !== 0) {
-      obj.id = Math.round(message.id);
-    }
-    if (message.player !== undefined) {
-      obj.player = ActionPlayer.toJSON(message.player);
-    }
-    if (message.startedAt !== 0) {
-      obj.startedAt = Math.round(message.startedAt);
-    }
-    if (message.endedAt !== 0) {
-      obj.endedAt = Math.round(message.endedAt);
-    }
-    if (message.durationSeconds !== 0) {
-      obj.durationSeconds = Math.round(message.durationSeconds);
-    }
-    return obj;
-  },
+                        message.id = longToNumber(reader.int64());
+                        continue;
+                    }
+                    case 2: {
+                        if (tag !== 18) {
+                            break;
+                        }
 
-  create<I extends Exact<DeepPartial<PlayerSessionEntry>, I>>(base?: I): PlayerSessionEntry {
-    return PlayerSessionEntry.fromPartial(base ?? ({} as any));
-  },
-  fromPartial<I extends Exact<DeepPartial<PlayerSessionEntry>, I>>(object: I): PlayerSessionEntry {
-    const message = createBasePlayerSessionEntry();
-    message.id = object.id ?? 0;
-    message.player = (object.player !== undefined && object.player !== null)
-      ? ActionPlayer.fromPartial(object.player)
-      : undefined;
-    message.startedAt = object.startedAt ?? 0;
-    message.endedAt = object.endedAt ?? 0;
-    message.durationSeconds = object.durationSeconds ?? 0;
-    return message;
-  },
+                        message.player = ActionPlayer.decode(reader, reader.uint32());
+                        continue;
+                    }
+                    case 3: {
+                        if (tag !== 24) {
+                            break;
+                        }
+
+                        message.startedAt = longToNumber(reader.int64());
+                        continue;
+                    }
+                    case 4: {
+                        if (tag !== 32) {
+                            break;
+                        }
+
+                        message.endedAt = longToNumber(reader.int64());
+                        continue;
+                    }
+                    case 5: {
+                        if (tag !== 40) {
+                            break;
+                        }
+
+                        message.durationSeconds = longToNumber(reader.int64());
+                        continue;
+                    }
+                }
+                if ((tag & 7) === 4 || tag === 0) {
+                    break;
+                }
+                reader.skip(tag & 7);
+            }
+            return message;
+        } finally {
+            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+        }
+    },
+
+    fromJSON(object: any): PlayerSessionEntry {
+        return {
+            id: isSet(object.id) ? globalThis.Number(object.id) : 0,
+            player: isSet(object.player) ? ActionPlayer.fromJSON(object.player) : undefined,
+            startedAt: isSet(object.startedAt)
+                ? globalThis.Number(object.startedAt)
+                : isSet(object.started_at)
+                  ? globalThis.Number(object.started_at)
+                  : 0,
+            endedAt: isSet(object.endedAt)
+                ? globalThis.Number(object.endedAt)
+                : isSet(object.ended_at)
+                  ? globalThis.Number(object.ended_at)
+                  : 0,
+            durationSeconds: isSet(object.durationSeconds)
+                ? globalThis.Number(object.durationSeconds)
+                : isSet(object.duration_seconds)
+                  ? globalThis.Number(object.duration_seconds)
+                  : 0,
+        };
+    },
+
+    toJSON(message: PlayerSessionEntry): unknown {
+        const obj: any = {};
+        if (message.id !== 0) {
+            obj.id = Math.round(message.id);
+        }
+        if (message.player !== undefined) {
+            obj.player = ActionPlayer.toJSON(message.player);
+        }
+        if (message.startedAt !== 0) {
+            obj.startedAt = Math.round(message.startedAt);
+        }
+        if (message.endedAt !== 0) {
+            obj.endedAt = Math.round(message.endedAt);
+        }
+        if (message.durationSeconds !== 0) {
+            obj.durationSeconds = Math.round(message.durationSeconds);
+        }
+        return obj;
+    },
+
+    create<I extends Exact<DeepPartial<PlayerSessionEntry>, I>>(base?: I): PlayerSessionEntry {
+        return PlayerSessionEntry.fromPartial(base ?? ({} as any));
+    },
+    fromPartial<I extends Exact<DeepPartial<PlayerSessionEntry>, I>>(object: I): PlayerSessionEntry {
+        const message = createBasePlayerSessionEntry();
+        message.id = object.id ?? 0;
+        message.player =
+            object.player !== undefined && object.player !== null ? ActionPlayer.fromPartial(object.player) : undefined;
+        message.startedAt = object.startedAt ?? 0;
+        message.endedAt = object.endedAt ?? 0;
+        message.durationSeconds = object.durationSeconds ?? 0;
+        return message;
+    },
 };
 
 function createBaseOnlineSnapshotEntry(): OnlineSnapshotEntry {
-  return { id: 0, serverName: undefined, recordedAt: 0, onlineCount: 0 };
+    return { id: 0, serverName: undefined, recordedAt: 0, onlineCount: 0 };
 }
 
 export const OnlineSnapshotEntry: MessageFns<OnlineSnapshotEntry> = {
-  encode(message: OnlineSnapshotEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.id !== 0) {
-      writer.uint32(8).int64(message.id);
-    }
-    if (message.serverName !== undefined) {
-      writer.uint32(18).string(message.serverName);
-    }
-    if (message.recordedAt !== 0) {
-      writer.uint32(24).int64(message.recordedAt);
-    }
-    if (message.onlineCount !== 0) {
-      writer.uint32(32).int32(message.onlineCount);
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): OnlineSnapshotEntry {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-    if (previousRecursionDepth >= 100) {
-      throw new globalThis.Error("protobuf decode recursion limit exceeded");
-    }
-    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-    try {
-      const end = length === undefined ? reader.len : reader.pos + length;
-      const message = createBaseOnlineSnapshotEntry();
-      while (reader.pos < end) {
-        const tag = reader.uint32();
-        switch (tag >>> 3) {
-          case 1: {
-            if (tag !== 8) {
-              break;
-            }
-
-            message.id = longToNumber(reader.int64());
-            continue;
-          }
-          case 2: {
-            if (tag !== 18) {
-              break;
-            }
-
-            message.serverName = reader.string();
-            continue;
-          }
-          case 3: {
-            if (tag !== 24) {
-              break;
-            }
-
-            message.recordedAt = longToNumber(reader.int64());
-            continue;
-          }
-          case 4: {
-            if (tag !== 32) {
-              break;
-            }
-
-            message.onlineCount = reader.int32();
-            continue;
-          }
+    encode(message: OnlineSnapshotEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+        if (message.id !== 0) {
+            writer.uint32(8).int64(message.id);
         }
-        if ((tag & 7) === 4 || tag === 0) {
-          break;
+        if (message.serverName !== undefined) {
+            writer.uint32(18).string(message.serverName);
         }
-        reader.skip(tag & 7);
-      }
-      return message;
-    } finally {
-      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-    }
-  },
+        if (message.recordedAt !== 0) {
+            writer.uint32(24).int64(message.recordedAt);
+        }
+        if (message.onlineCount !== 0) {
+            writer.uint32(32).int32(message.onlineCount);
+        }
+        return writer;
+    },
 
-  fromJSON(object: any): OnlineSnapshotEntry {
-    return {
-      id: isSet(object.id) ? globalThis.Number(object.id) : 0,
-      serverName: isSet(object.serverName)
-        ? globalThis.String(object.serverName)
-        : isSet(object.server_name)
-        ? globalThis.String(object.server_name)
-        : undefined,
-      recordedAt: isSet(object.recordedAt)
-        ? globalThis.Number(object.recordedAt)
-        : isSet(object.recorded_at)
-        ? globalThis.Number(object.recorded_at)
-        : 0,
-      onlineCount: isSet(object.onlineCount)
-        ? globalThis.Number(object.onlineCount)
-        : isSet(object.online_count)
-        ? globalThis.Number(object.online_count)
-        : 0,
-    };
-  },
+    decode(input: BinaryReader | Uint8Array, length?: number): OnlineSnapshotEntry {
+        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+        if (previousRecursionDepth >= 100) {
+            throw new globalThis.Error('protobuf decode recursion limit exceeded');
+        }
+        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+        try {
+            const end = length === undefined ? reader.len : reader.pos + length;
+            const message = createBaseOnlineSnapshotEntry();
+            while (reader.pos < end) {
+                const tag = reader.uint32();
+                switch (tag >>> 3) {
+                    case 1: {
+                        if (tag !== 8) {
+                            break;
+                        }
 
-  toJSON(message: OnlineSnapshotEntry): unknown {
-    const obj: any = {};
-    if (message.id !== 0) {
-      obj.id = Math.round(message.id);
-    }
-    if (message.serverName !== undefined) {
-      obj.serverName = message.serverName;
-    }
-    if (message.recordedAt !== 0) {
-      obj.recordedAt = Math.round(message.recordedAt);
-    }
-    if (message.onlineCount !== 0) {
-      obj.onlineCount = Math.round(message.onlineCount);
-    }
-    return obj;
-  },
+                        message.id = longToNumber(reader.int64());
+                        continue;
+                    }
+                    case 2: {
+                        if (tag !== 18) {
+                            break;
+                        }
 
-  create<I extends Exact<DeepPartial<OnlineSnapshotEntry>, I>>(base?: I): OnlineSnapshotEntry {
-    return OnlineSnapshotEntry.fromPartial(base ?? ({} as any));
-  },
-  fromPartial<I extends Exact<DeepPartial<OnlineSnapshotEntry>, I>>(object: I): OnlineSnapshotEntry {
-    const message = createBaseOnlineSnapshotEntry();
-    message.id = object.id ?? 0;
-    message.serverName = object.serverName ?? undefined;
-    message.recordedAt = object.recordedAt ?? 0;
-    message.onlineCount = object.onlineCount ?? 0;
-    return message;
-  },
+                        message.serverName = reader.string();
+                        continue;
+                    }
+                    case 3: {
+                        if (tag !== 24) {
+                            break;
+                        }
+
+                        message.recordedAt = longToNumber(reader.int64());
+                        continue;
+                    }
+                    case 4: {
+                        if (tag !== 32) {
+                            break;
+                        }
+
+                        message.onlineCount = reader.int32();
+                        continue;
+                    }
+                }
+                if ((tag & 7) === 4 || tag === 0) {
+                    break;
+                }
+                reader.skip(tag & 7);
+            }
+            return message;
+        } finally {
+            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+        }
+    },
+
+    fromJSON(object: any): OnlineSnapshotEntry {
+        return {
+            id: isSet(object.id) ? globalThis.Number(object.id) : 0,
+            serverName: isSet(object.serverName)
+                ? globalThis.String(object.serverName)
+                : isSet(object.server_name)
+                  ? globalThis.String(object.server_name)
+                  : undefined,
+            recordedAt: isSet(object.recordedAt)
+                ? globalThis.Number(object.recordedAt)
+                : isSet(object.recorded_at)
+                  ? globalThis.Number(object.recorded_at)
+                  : 0,
+            onlineCount: isSet(object.onlineCount)
+                ? globalThis.Number(object.onlineCount)
+                : isSet(object.online_count)
+                  ? globalThis.Number(object.online_count)
+                  : 0,
+        };
+    },
+
+    toJSON(message: OnlineSnapshotEntry): unknown {
+        const obj: any = {};
+        if (message.id !== 0) {
+            obj.id = Math.round(message.id);
+        }
+        if (message.serverName !== undefined) {
+            obj.serverName = message.serverName;
+        }
+        if (message.recordedAt !== 0) {
+            obj.recordedAt = Math.round(message.recordedAt);
+        }
+        if (message.onlineCount !== 0) {
+            obj.onlineCount = Math.round(message.onlineCount);
+        }
+        return obj;
+    },
+
+    create<I extends Exact<DeepPartial<OnlineSnapshotEntry>, I>>(base?: I): OnlineSnapshotEntry {
+        return OnlineSnapshotEntry.fromPartial(base ?? ({} as any));
+    },
+    fromPartial<I extends Exact<DeepPartial<OnlineSnapshotEntry>, I>>(object: I): OnlineSnapshotEntry {
+        const message = createBaseOnlineSnapshotEntry();
+        message.id = object.id ?? 0;
+        message.serverName = object.serverName ?? undefined;
+        message.recordedAt = object.recordedAt ?? 0;
+        message.onlineCount = object.onlineCount ?? 0;
+        return message;
+    },
 };
 
 function createBaseDailyStatisticsEntry(): DailyStatisticsEntry {
-  return {
-    id: 0,
-    dayDate: "",
-    serverName: undefined,
-    averagePlayers: 0,
-    peakPlayers: 0,
-    totalSessions: 0,
-    uniquePlayers: 0,
-    averageSessionDuration: 0,
-    averageSessionsPerPlayer: 0,
-    newPlayers: 0,
-    updatedAt: 0,
-  };
+    return {
+        id: 0,
+        dayDate: '',
+        serverName: undefined,
+        averagePlayers: 0,
+        peakPlayers: 0,
+        totalSessions: 0,
+        uniquePlayers: 0,
+        averageSessionDuration: 0,
+        averageSessionsPerPlayer: 0,
+        newPlayers: 0,
+        updatedAt: 0,
+    };
 }
 
 export const DailyStatisticsEntry: MessageFns<DailyStatisticsEntry> = {
-  encode(message: DailyStatisticsEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.id !== 0) {
-      writer.uint32(8).int64(message.id);
-    }
-    if (message.dayDate !== "") {
-      writer.uint32(18).string(message.dayDate);
-    }
-    if (message.serverName !== undefined) {
-      writer.uint32(26).string(message.serverName);
-    }
-    if (message.averagePlayers !== 0) {
-      writer.uint32(33).double(message.averagePlayers);
-    }
-    if (message.peakPlayers !== 0) {
-      writer.uint32(40).int32(message.peakPlayers);
-    }
-    if (message.totalSessions !== 0) {
-      writer.uint32(48).int32(message.totalSessions);
-    }
-    if (message.uniquePlayers !== 0) {
-      writer.uint32(56).int32(message.uniquePlayers);
-    }
-    if (message.averageSessionDuration !== 0) {
-      writer.uint32(65).double(message.averageSessionDuration);
-    }
-    if (message.averageSessionsPerPlayer !== 0) {
-      writer.uint32(73).double(message.averageSessionsPerPlayer);
-    }
-    if (message.newPlayers !== 0) {
-      writer.uint32(80).int32(message.newPlayers);
-    }
-    if (message.updatedAt !== 0) {
-      writer.uint32(88).int64(message.updatedAt);
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): DailyStatisticsEntry {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-    if (previousRecursionDepth >= 100) {
-      throw new globalThis.Error("protobuf decode recursion limit exceeded");
-    }
-    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-    try {
-      const end = length === undefined ? reader.len : reader.pos + length;
-      const message = createBaseDailyStatisticsEntry();
-      while (reader.pos < end) {
-        const tag = reader.uint32();
-        switch (tag >>> 3) {
-          case 1: {
-            if (tag !== 8) {
-              break;
-            }
-
-            message.id = longToNumber(reader.int64());
-            continue;
-          }
-          case 2: {
-            if (tag !== 18) {
-              break;
-            }
-
-            message.dayDate = reader.string();
-            continue;
-          }
-          case 3: {
-            if (tag !== 26) {
-              break;
-            }
-
-            message.serverName = reader.string();
-            continue;
-          }
-          case 4: {
-            if (tag !== 33) {
-              break;
-            }
-
-            message.averagePlayers = reader.double();
-            continue;
-          }
-          case 5: {
-            if (tag !== 40) {
-              break;
-            }
-
-            message.peakPlayers = reader.int32();
-            continue;
-          }
-          case 6: {
-            if (tag !== 48) {
-              break;
-            }
-
-            message.totalSessions = reader.int32();
-            continue;
-          }
-          case 7: {
-            if (tag !== 56) {
-              break;
-            }
-
-            message.uniquePlayers = reader.int32();
-            continue;
-          }
-          case 8: {
-            if (tag !== 65) {
-              break;
-            }
-
-            message.averageSessionDuration = reader.double();
-            continue;
-          }
-          case 9: {
-            if (tag !== 73) {
-              break;
-            }
-
-            message.averageSessionsPerPlayer = reader.double();
-            continue;
-          }
-          case 10: {
-            if (tag !== 80) {
-              break;
-            }
-
-            message.newPlayers = reader.int32();
-            continue;
-          }
-          case 11: {
-            if (tag !== 88) {
-              break;
-            }
-
-            message.updatedAt = longToNumber(reader.int64());
-            continue;
-          }
+    encode(message: DailyStatisticsEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+        if (message.id !== 0) {
+            writer.uint32(8).int64(message.id);
         }
-        if ((tag & 7) === 4 || tag === 0) {
-          break;
+        if (message.dayDate !== '') {
+            writer.uint32(18).string(message.dayDate);
         }
-        reader.skip(tag & 7);
-      }
-      return message;
-    } finally {
-      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-    }
-  },
+        if (message.serverName !== undefined) {
+            writer.uint32(26).string(message.serverName);
+        }
+        if (message.averagePlayers !== 0) {
+            writer.uint32(33).double(message.averagePlayers);
+        }
+        if (message.peakPlayers !== 0) {
+            writer.uint32(40).int32(message.peakPlayers);
+        }
+        if (message.totalSessions !== 0) {
+            writer.uint32(48).int32(message.totalSessions);
+        }
+        if (message.uniquePlayers !== 0) {
+            writer.uint32(56).int32(message.uniquePlayers);
+        }
+        if (message.averageSessionDuration !== 0) {
+            writer.uint32(65).double(message.averageSessionDuration);
+        }
+        if (message.averageSessionsPerPlayer !== 0) {
+            writer.uint32(73).double(message.averageSessionsPerPlayer);
+        }
+        if (message.newPlayers !== 0) {
+            writer.uint32(80).int32(message.newPlayers);
+        }
+        if (message.updatedAt !== 0) {
+            writer.uint32(88).int64(message.updatedAt);
+        }
+        return writer;
+    },
 
-  fromJSON(object: any): DailyStatisticsEntry {
-    return {
-      id: isSet(object.id) ? globalThis.Number(object.id) : 0,
-      dayDate: isSet(object.dayDate)
-        ? globalThis.String(object.dayDate)
-        : isSet(object.day_date)
-        ? globalThis.String(object.day_date)
-        : "",
-      serverName: isSet(object.serverName)
-        ? globalThis.String(object.serverName)
-        : isSet(object.server_name)
-        ? globalThis.String(object.server_name)
-        : undefined,
-      averagePlayers: isSet(object.averagePlayers)
-        ? globalThis.Number(object.averagePlayers)
-        : isSet(object.average_players)
-        ? globalThis.Number(object.average_players)
-        : 0,
-      peakPlayers: isSet(object.peakPlayers)
-        ? globalThis.Number(object.peakPlayers)
-        : isSet(object.peak_players)
-        ? globalThis.Number(object.peak_players)
-        : 0,
-      totalSessions: isSet(object.totalSessions)
-        ? globalThis.Number(object.totalSessions)
-        : isSet(object.total_sessions)
-        ? globalThis.Number(object.total_sessions)
-        : 0,
-      uniquePlayers: isSet(object.uniquePlayers)
-        ? globalThis.Number(object.uniquePlayers)
-        : isSet(object.unique_players)
-        ? globalThis.Number(object.unique_players)
-        : 0,
-      averageSessionDuration: isSet(object.averageSessionDuration)
-        ? globalThis.Number(object.averageSessionDuration)
-        : isSet(object.average_session_duration)
-        ? globalThis.Number(object.average_session_duration)
-        : 0,
-      averageSessionsPerPlayer: isSet(object.averageSessionsPerPlayer)
-        ? globalThis.Number(object.averageSessionsPerPlayer)
-        : isSet(object.average_sessions_per_player)
-        ? globalThis.Number(object.average_sessions_per_player)
-        : 0,
-      newPlayers: isSet(object.newPlayers)
-        ? globalThis.Number(object.newPlayers)
-        : isSet(object.new_players)
-        ? globalThis.Number(object.new_players)
-        : 0,
-      updatedAt: isSet(object.updatedAt)
-        ? globalThis.Number(object.updatedAt)
-        : isSet(object.updated_at)
-        ? globalThis.Number(object.updated_at)
-        : 0,
-    };
-  },
+    decode(input: BinaryReader | Uint8Array, length?: number): DailyStatisticsEntry {
+        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+        if (previousRecursionDepth >= 100) {
+            throw new globalThis.Error('protobuf decode recursion limit exceeded');
+        }
+        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+        try {
+            const end = length === undefined ? reader.len : reader.pos + length;
+            const message = createBaseDailyStatisticsEntry();
+            while (reader.pos < end) {
+                const tag = reader.uint32();
+                switch (tag >>> 3) {
+                    case 1: {
+                        if (tag !== 8) {
+                            break;
+                        }
 
-  toJSON(message: DailyStatisticsEntry): unknown {
-    const obj: any = {};
-    if (message.id !== 0) {
-      obj.id = Math.round(message.id);
-    }
-    if (message.dayDate !== "") {
-      obj.dayDate = message.dayDate;
-    }
-    if (message.serverName !== undefined) {
-      obj.serverName = message.serverName;
-    }
-    if (message.averagePlayers !== 0) {
-      obj.averagePlayers = floatToJson(message.averagePlayers);
-    }
-    if (message.peakPlayers !== 0) {
-      obj.peakPlayers = Math.round(message.peakPlayers);
-    }
-    if (message.totalSessions !== 0) {
-      obj.totalSessions = Math.round(message.totalSessions);
-    }
-    if (message.uniquePlayers !== 0) {
-      obj.uniquePlayers = Math.round(message.uniquePlayers);
-    }
-    if (message.averageSessionDuration !== 0) {
-      obj.averageSessionDuration = floatToJson(message.averageSessionDuration);
-    }
-    if (message.averageSessionsPerPlayer !== 0) {
-      obj.averageSessionsPerPlayer = floatToJson(message.averageSessionsPerPlayer);
-    }
-    if (message.newPlayers !== 0) {
-      obj.newPlayers = Math.round(message.newPlayers);
-    }
-    if (message.updatedAt !== 0) {
-      obj.updatedAt = Math.round(message.updatedAt);
-    }
-    return obj;
-  },
+                        message.id = longToNumber(reader.int64());
+                        continue;
+                    }
+                    case 2: {
+                        if (tag !== 18) {
+                            break;
+                        }
 
-  create<I extends Exact<DeepPartial<DailyStatisticsEntry>, I>>(base?: I): DailyStatisticsEntry {
-    return DailyStatisticsEntry.fromPartial(base ?? ({} as any));
-  },
-  fromPartial<I extends Exact<DeepPartial<DailyStatisticsEntry>, I>>(object: I): DailyStatisticsEntry {
-    const message = createBaseDailyStatisticsEntry();
-    message.id = object.id ?? 0;
-    message.dayDate = object.dayDate ?? "";
-    message.serverName = object.serverName ?? undefined;
-    message.averagePlayers = object.averagePlayers ?? 0;
-    message.peakPlayers = object.peakPlayers ?? 0;
-    message.totalSessions = object.totalSessions ?? 0;
-    message.uniquePlayers = object.uniquePlayers ?? 0;
-    message.averageSessionDuration = object.averageSessionDuration ?? 0;
-    message.averageSessionsPerPlayer = object.averageSessionsPerPlayer ?? 0;
-    message.newPlayers = object.newPlayers ?? 0;
-    message.updatedAt = object.updatedAt ?? 0;
-    return message;
-  },
+                        message.dayDate = reader.string();
+                        continue;
+                    }
+                    case 3: {
+                        if (tag !== 26) {
+                            break;
+                        }
+
+                        message.serverName = reader.string();
+                        continue;
+                    }
+                    case 4: {
+                        if (tag !== 33) {
+                            break;
+                        }
+
+                        message.averagePlayers = reader.double();
+                        continue;
+                    }
+                    case 5: {
+                        if (tag !== 40) {
+                            break;
+                        }
+
+                        message.peakPlayers = reader.int32();
+                        continue;
+                    }
+                    case 6: {
+                        if (tag !== 48) {
+                            break;
+                        }
+
+                        message.totalSessions = reader.int32();
+                        continue;
+                    }
+                    case 7: {
+                        if (tag !== 56) {
+                            break;
+                        }
+
+                        message.uniquePlayers = reader.int32();
+                        continue;
+                    }
+                    case 8: {
+                        if (tag !== 65) {
+                            break;
+                        }
+
+                        message.averageSessionDuration = reader.double();
+                        continue;
+                    }
+                    case 9: {
+                        if (tag !== 73) {
+                            break;
+                        }
+
+                        message.averageSessionsPerPlayer = reader.double();
+                        continue;
+                    }
+                    case 10: {
+                        if (tag !== 80) {
+                            break;
+                        }
+
+                        message.newPlayers = reader.int32();
+                        continue;
+                    }
+                    case 11: {
+                        if (tag !== 88) {
+                            break;
+                        }
+
+                        message.updatedAt = longToNumber(reader.int64());
+                        continue;
+                    }
+                }
+                if ((tag & 7) === 4 || tag === 0) {
+                    break;
+                }
+                reader.skip(tag & 7);
+            }
+            return message;
+        } finally {
+            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+        }
+    },
+
+    fromJSON(object: any): DailyStatisticsEntry {
+        return {
+            id: isSet(object.id) ? globalThis.Number(object.id) : 0,
+            dayDate: isSet(object.dayDate)
+                ? globalThis.String(object.dayDate)
+                : isSet(object.day_date)
+                  ? globalThis.String(object.day_date)
+                  : '',
+            serverName: isSet(object.serverName)
+                ? globalThis.String(object.serverName)
+                : isSet(object.server_name)
+                  ? globalThis.String(object.server_name)
+                  : undefined,
+            averagePlayers: isSet(object.averagePlayers)
+                ? globalThis.Number(object.averagePlayers)
+                : isSet(object.average_players)
+                  ? globalThis.Number(object.average_players)
+                  : 0,
+            peakPlayers: isSet(object.peakPlayers)
+                ? globalThis.Number(object.peakPlayers)
+                : isSet(object.peak_players)
+                  ? globalThis.Number(object.peak_players)
+                  : 0,
+            totalSessions: isSet(object.totalSessions)
+                ? globalThis.Number(object.totalSessions)
+                : isSet(object.total_sessions)
+                  ? globalThis.Number(object.total_sessions)
+                  : 0,
+            uniquePlayers: isSet(object.uniquePlayers)
+                ? globalThis.Number(object.uniquePlayers)
+                : isSet(object.unique_players)
+                  ? globalThis.Number(object.unique_players)
+                  : 0,
+            averageSessionDuration: isSet(object.averageSessionDuration)
+                ? globalThis.Number(object.averageSessionDuration)
+                : isSet(object.average_session_duration)
+                  ? globalThis.Number(object.average_session_duration)
+                  : 0,
+            averageSessionsPerPlayer: isSet(object.averageSessionsPerPlayer)
+                ? globalThis.Number(object.averageSessionsPerPlayer)
+                : isSet(object.average_sessions_per_player)
+                  ? globalThis.Number(object.average_sessions_per_player)
+                  : 0,
+            newPlayers: isSet(object.newPlayers)
+                ? globalThis.Number(object.newPlayers)
+                : isSet(object.new_players)
+                  ? globalThis.Number(object.new_players)
+                  : 0,
+            updatedAt: isSet(object.updatedAt)
+                ? globalThis.Number(object.updatedAt)
+                : isSet(object.updated_at)
+                  ? globalThis.Number(object.updated_at)
+                  : 0,
+        };
+    },
+
+    toJSON(message: DailyStatisticsEntry): unknown {
+        const obj: any = {};
+        if (message.id !== 0) {
+            obj.id = Math.round(message.id);
+        }
+        if (message.dayDate !== '') {
+            obj.dayDate = message.dayDate;
+        }
+        if (message.serverName !== undefined) {
+            obj.serverName = message.serverName;
+        }
+        if (message.averagePlayers !== 0) {
+            obj.averagePlayers = floatToJson(message.averagePlayers);
+        }
+        if (message.peakPlayers !== 0) {
+            obj.peakPlayers = Math.round(message.peakPlayers);
+        }
+        if (message.totalSessions !== 0) {
+            obj.totalSessions = Math.round(message.totalSessions);
+        }
+        if (message.uniquePlayers !== 0) {
+            obj.uniquePlayers = Math.round(message.uniquePlayers);
+        }
+        if (message.averageSessionDuration !== 0) {
+            obj.averageSessionDuration = floatToJson(message.averageSessionDuration);
+        }
+        if (message.averageSessionsPerPlayer !== 0) {
+            obj.averageSessionsPerPlayer = floatToJson(message.averageSessionsPerPlayer);
+        }
+        if (message.newPlayers !== 0) {
+            obj.newPlayers = Math.round(message.newPlayers);
+        }
+        if (message.updatedAt !== 0) {
+            obj.updatedAt = Math.round(message.updatedAt);
+        }
+        return obj;
+    },
+
+    create<I extends Exact<DeepPartial<DailyStatisticsEntry>, I>>(base?: I): DailyStatisticsEntry {
+        return DailyStatisticsEntry.fromPartial(base ?? ({} as any));
+    },
+    fromPartial<I extends Exact<DeepPartial<DailyStatisticsEntry>, I>>(object: I): DailyStatisticsEntry {
+        const message = createBaseDailyStatisticsEntry();
+        message.id = object.id ?? 0;
+        message.dayDate = object.dayDate ?? '';
+        message.serverName = object.serverName ?? undefined;
+        message.averagePlayers = object.averagePlayers ?? 0;
+        message.peakPlayers = object.peakPlayers ?? 0;
+        message.totalSessions = object.totalSessions ?? 0;
+        message.uniquePlayers = object.uniquePlayers ?? 0;
+        message.averageSessionDuration = object.averageSessionDuration ?? 0;
+        message.averageSessionsPerPlayer = object.averageSessionsPerPlayer ?? 0;
+        message.newPlayers = object.newPlayers ?? 0;
+        message.updatedAt = object.updatedAt ?? 0;
+        return message;
+    },
 };
 
 function createBasePlayerSessionQueryRequest(): PlayerSessionQueryRequest {
-  return {
-    playerUuid: undefined,
-    playerName: undefined,
-    fromTimestamp: undefined,
-    toTimestamp: undefined,
-    page: 0,
-    pageSize: 0,
-  };
+    return {
+        playerUuid: undefined,
+        playerName: undefined,
+        fromTimestamp: undefined,
+        toTimestamp: undefined,
+        page: 0,
+        pageSize: 0,
+    };
 }
 
 export const PlayerSessionQueryRequest: MessageFns<PlayerSessionQueryRequest> = {
-  encode(message: PlayerSessionQueryRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.playerUuid !== undefined) {
-      writer.uint32(10).string(message.playerUuid);
-    }
-    if (message.playerName !== undefined) {
-      writer.uint32(18).string(message.playerName);
-    }
-    if (message.fromTimestamp !== undefined) {
-      writer.uint32(24).int64(message.fromTimestamp);
-    }
-    if (message.toTimestamp !== undefined) {
-      writer.uint32(32).int64(message.toTimestamp);
-    }
-    if (message.page !== 0) {
-      writer.uint32(40).int32(message.page);
-    }
-    if (message.pageSize !== 0) {
-      writer.uint32(48).int32(message.pageSize);
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): PlayerSessionQueryRequest {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-    if (previousRecursionDepth >= 100) {
-      throw new globalThis.Error("protobuf decode recursion limit exceeded");
-    }
-    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-    try {
-      const end = length === undefined ? reader.len : reader.pos + length;
-      const message = createBasePlayerSessionQueryRequest();
-      while (reader.pos < end) {
-        const tag = reader.uint32();
-        switch (tag >>> 3) {
-          case 1: {
-            if (tag !== 10) {
-              break;
-            }
-
-            message.playerUuid = reader.string();
-            continue;
-          }
-          case 2: {
-            if (tag !== 18) {
-              break;
-            }
-
-            message.playerName = reader.string();
-            continue;
-          }
-          case 3: {
-            if (tag !== 24) {
-              break;
-            }
-
-            message.fromTimestamp = longToNumber(reader.int64());
-            continue;
-          }
-          case 4: {
-            if (tag !== 32) {
-              break;
-            }
-
-            message.toTimestamp = longToNumber(reader.int64());
-            continue;
-          }
-          case 5: {
-            if (tag !== 40) {
-              break;
-            }
-
-            message.page = reader.int32();
-            continue;
-          }
-          case 6: {
-            if (tag !== 48) {
-              break;
-            }
-
-            message.pageSize = reader.int32();
-            continue;
-          }
+    encode(message: PlayerSessionQueryRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+        if (message.playerUuid !== undefined) {
+            writer.uint32(10).string(message.playerUuid);
         }
-        if ((tag & 7) === 4 || tag === 0) {
-          break;
+        if (message.playerName !== undefined) {
+            writer.uint32(18).string(message.playerName);
         }
-        reader.skip(tag & 7);
-      }
-      return message;
-    } finally {
-      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-    }
-  },
+        if (message.fromTimestamp !== undefined) {
+            writer.uint32(24).int64(message.fromTimestamp);
+        }
+        if (message.toTimestamp !== undefined) {
+            writer.uint32(32).int64(message.toTimestamp);
+        }
+        if (message.page !== 0) {
+            writer.uint32(40).int32(message.page);
+        }
+        if (message.pageSize !== 0) {
+            writer.uint32(48).int32(message.pageSize);
+        }
+        return writer;
+    },
 
-  fromJSON(object: any): PlayerSessionQueryRequest {
-    return {
-      playerUuid: isSet(object.playerUuid)
-        ? globalThis.String(object.playerUuid)
-        : isSet(object.player_uuid)
-        ? globalThis.String(object.player_uuid)
-        : undefined,
-      playerName: isSet(object.playerName)
-        ? globalThis.String(object.playerName)
-        : isSet(object.player_name)
-        ? globalThis.String(object.player_name)
-        : undefined,
-      fromTimestamp: isSet(object.fromTimestamp)
-        ? globalThis.Number(object.fromTimestamp)
-        : isSet(object.from_timestamp)
-        ? globalThis.Number(object.from_timestamp)
-        : undefined,
-      toTimestamp: isSet(object.toTimestamp)
-        ? globalThis.Number(object.toTimestamp)
-        : isSet(object.to_timestamp)
-        ? globalThis.Number(object.to_timestamp)
-        : undefined,
-      page: isSet(object.page) ? globalThis.Number(object.page) : 0,
-      pageSize: isSet(object.pageSize)
-        ? globalThis.Number(object.pageSize)
-        : isSet(object.page_size)
-        ? globalThis.Number(object.page_size)
-        : 0,
-    };
-  },
+    decode(input: BinaryReader | Uint8Array, length?: number): PlayerSessionQueryRequest {
+        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+        if (previousRecursionDepth >= 100) {
+            throw new globalThis.Error('protobuf decode recursion limit exceeded');
+        }
+        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+        try {
+            const end = length === undefined ? reader.len : reader.pos + length;
+            const message = createBasePlayerSessionQueryRequest();
+            while (reader.pos < end) {
+                const tag = reader.uint32();
+                switch (tag >>> 3) {
+                    case 1: {
+                        if (tag !== 10) {
+                            break;
+                        }
 
-  toJSON(message: PlayerSessionQueryRequest): unknown {
-    const obj: any = {};
-    if (message.playerUuid !== undefined) {
-      obj.playerUuid = message.playerUuid;
-    }
-    if (message.playerName !== undefined) {
-      obj.playerName = message.playerName;
-    }
-    if (message.fromTimestamp !== undefined) {
-      obj.fromTimestamp = Math.round(message.fromTimestamp);
-    }
-    if (message.toTimestamp !== undefined) {
-      obj.toTimestamp = Math.round(message.toTimestamp);
-    }
-    if (message.page !== 0) {
-      obj.page = Math.round(message.page);
-    }
-    if (message.pageSize !== 0) {
-      obj.pageSize = Math.round(message.pageSize);
-    }
-    return obj;
-  },
+                        message.playerUuid = reader.string();
+                        continue;
+                    }
+                    case 2: {
+                        if (tag !== 18) {
+                            break;
+                        }
 
-  create<I extends Exact<DeepPartial<PlayerSessionQueryRequest>, I>>(base?: I): PlayerSessionQueryRequest {
-    return PlayerSessionQueryRequest.fromPartial(base ?? ({} as any));
-  },
-  fromPartial<I extends Exact<DeepPartial<PlayerSessionQueryRequest>, I>>(object: I): PlayerSessionQueryRequest {
-    const message = createBasePlayerSessionQueryRequest();
-    message.playerUuid = object.playerUuid ?? undefined;
-    message.playerName = object.playerName ?? undefined;
-    message.fromTimestamp = object.fromTimestamp ?? undefined;
-    message.toTimestamp = object.toTimestamp ?? undefined;
-    message.page = object.page ?? 0;
-    message.pageSize = object.pageSize ?? 0;
-    return message;
-  },
+                        message.playerName = reader.string();
+                        continue;
+                    }
+                    case 3: {
+                        if (tag !== 24) {
+                            break;
+                        }
+
+                        message.fromTimestamp = longToNumber(reader.int64());
+                        continue;
+                    }
+                    case 4: {
+                        if (tag !== 32) {
+                            break;
+                        }
+
+                        message.toTimestamp = longToNumber(reader.int64());
+                        continue;
+                    }
+                    case 5: {
+                        if (tag !== 40) {
+                            break;
+                        }
+
+                        message.page = reader.int32();
+                        continue;
+                    }
+                    case 6: {
+                        if (tag !== 48) {
+                            break;
+                        }
+
+                        message.pageSize = reader.int32();
+                        continue;
+                    }
+                }
+                if ((tag & 7) === 4 || tag === 0) {
+                    break;
+                }
+                reader.skip(tag & 7);
+            }
+            return message;
+        } finally {
+            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+        }
+    },
+
+    fromJSON(object: any): PlayerSessionQueryRequest {
+        return {
+            playerUuid: isSet(object.playerUuid)
+                ? globalThis.String(object.playerUuid)
+                : isSet(object.player_uuid)
+                  ? globalThis.String(object.player_uuid)
+                  : undefined,
+            playerName: isSet(object.playerName)
+                ? globalThis.String(object.playerName)
+                : isSet(object.player_name)
+                  ? globalThis.String(object.player_name)
+                  : undefined,
+            fromTimestamp: isSet(object.fromTimestamp)
+                ? globalThis.Number(object.fromTimestamp)
+                : isSet(object.from_timestamp)
+                  ? globalThis.Number(object.from_timestamp)
+                  : undefined,
+            toTimestamp: isSet(object.toTimestamp)
+                ? globalThis.Number(object.toTimestamp)
+                : isSet(object.to_timestamp)
+                  ? globalThis.Number(object.to_timestamp)
+                  : undefined,
+            page: isSet(object.page) ? globalThis.Number(object.page) : 0,
+            pageSize: isSet(object.pageSize)
+                ? globalThis.Number(object.pageSize)
+                : isSet(object.page_size)
+                  ? globalThis.Number(object.page_size)
+                  : 0,
+        };
+    },
+
+    toJSON(message: PlayerSessionQueryRequest): unknown {
+        const obj: any = {};
+        if (message.playerUuid !== undefined) {
+            obj.playerUuid = message.playerUuid;
+        }
+        if (message.playerName !== undefined) {
+            obj.playerName = message.playerName;
+        }
+        if (message.fromTimestamp !== undefined) {
+            obj.fromTimestamp = Math.round(message.fromTimestamp);
+        }
+        if (message.toTimestamp !== undefined) {
+            obj.toTimestamp = Math.round(message.toTimestamp);
+        }
+        if (message.page !== 0) {
+            obj.page = Math.round(message.page);
+        }
+        if (message.pageSize !== 0) {
+            obj.pageSize = Math.round(message.pageSize);
+        }
+        return obj;
+    },
+
+    create<I extends Exact<DeepPartial<PlayerSessionQueryRequest>, I>>(base?: I): PlayerSessionQueryRequest {
+        return PlayerSessionQueryRequest.fromPartial(base ?? ({} as any));
+    },
+    fromPartial<I extends Exact<DeepPartial<PlayerSessionQueryRequest>, I>>(object: I): PlayerSessionQueryRequest {
+        const message = createBasePlayerSessionQueryRequest();
+        message.playerUuid = object.playerUuid ?? undefined;
+        message.playerName = object.playerName ?? undefined;
+        message.fromTimestamp = object.fromTimestamp ?? undefined;
+        message.toTimestamp = object.toTimestamp ?? undefined;
+        message.page = object.page ?? 0;
+        message.pageSize = object.pageSize ?? 0;
+        return message;
+    },
 };
 
 function createBasePlayerSessionQueryResponse(): PlayerSessionQueryResponse {
-  return { sessions: [], pagination: undefined, totalPlaytimeSeconds: 0, averageDurationSeconds: 0 };
+    return { sessions: [], pagination: undefined, totalPlaytimeSeconds: 0, averageDurationSeconds: 0 };
 }
 
 export const PlayerSessionQueryResponse: MessageFns<PlayerSessionQueryResponse> = {
-  encode(message: PlayerSessionQueryResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    for (const v of message.sessions) {
-      PlayerSessionEntry.encode(v!, writer.uint32(10).fork()).join();
-    }
-    if (message.pagination !== undefined) {
-      Pagination.encode(message.pagination, writer.uint32(18).fork()).join();
-    }
-    if (message.totalPlaytimeSeconds !== 0) {
-      writer.uint32(24).int64(message.totalPlaytimeSeconds);
-    }
-    if (message.averageDurationSeconds !== 0) {
-      writer.uint32(33).double(message.averageDurationSeconds);
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): PlayerSessionQueryResponse {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-    if (previousRecursionDepth >= 100) {
-      throw new globalThis.Error("protobuf decode recursion limit exceeded");
-    }
-    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-    try {
-      const end = length === undefined ? reader.len : reader.pos + length;
-      const message = createBasePlayerSessionQueryResponse();
-      while (reader.pos < end) {
-        const tag = reader.uint32();
-        switch (tag >>> 3) {
-          case 1: {
-            if (tag !== 10) {
-              break;
-            }
-
-            message.sessions.push(PlayerSessionEntry.decode(reader, reader.uint32()));
-            continue;
-          }
-          case 2: {
-            if (tag !== 18) {
-              break;
-            }
-
-            message.pagination = Pagination.decode(reader, reader.uint32());
-            continue;
-          }
-          case 3: {
-            if (tag !== 24) {
-              break;
-            }
-
-            message.totalPlaytimeSeconds = longToNumber(reader.int64());
-            continue;
-          }
-          case 4: {
-            if (tag !== 33) {
-              break;
-            }
-
-            message.averageDurationSeconds = reader.double();
-            continue;
-          }
+    encode(message: PlayerSessionQueryResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+        for (const v of message.sessions) {
+            PlayerSessionEntry.encode(v!, writer.uint32(10).fork()).join();
         }
-        if ((tag & 7) === 4 || tag === 0) {
-          break;
+        if (message.pagination !== undefined) {
+            Pagination.encode(message.pagination, writer.uint32(18).fork()).join();
         }
-        reader.skip(tag & 7);
-      }
-      return message;
-    } finally {
-      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-    }
-  },
+        if (message.totalPlaytimeSeconds !== 0) {
+            writer.uint32(24).int64(message.totalPlaytimeSeconds);
+        }
+        if (message.averageDurationSeconds !== 0) {
+            writer.uint32(33).double(message.averageDurationSeconds);
+        }
+        return writer;
+    },
 
-  fromJSON(object: any): PlayerSessionQueryResponse {
-    return {
-      sessions: globalThis.Array.isArray(object?.sessions)
-        ? object.sessions.map((e: any) => PlayerSessionEntry.fromJSON(e))
-        : [],
-      pagination: isSet(object.pagination) ? Pagination.fromJSON(object.pagination) : undefined,
-      totalPlaytimeSeconds: isSet(object.totalPlaytimeSeconds)
-        ? globalThis.Number(object.totalPlaytimeSeconds)
-        : isSet(object.total_playtime_seconds)
-        ? globalThis.Number(object.total_playtime_seconds)
-        : 0,
-      averageDurationSeconds: isSet(object.averageDurationSeconds)
-        ? globalThis.Number(object.averageDurationSeconds)
-        : isSet(object.average_duration_seconds)
-        ? globalThis.Number(object.average_duration_seconds)
-        : 0,
-    };
-  },
+    decode(input: BinaryReader | Uint8Array, length?: number): PlayerSessionQueryResponse {
+        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+        if (previousRecursionDepth >= 100) {
+            throw new globalThis.Error('protobuf decode recursion limit exceeded');
+        }
+        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+        try {
+            const end = length === undefined ? reader.len : reader.pos + length;
+            const message = createBasePlayerSessionQueryResponse();
+            while (reader.pos < end) {
+                const tag = reader.uint32();
+                switch (tag >>> 3) {
+                    case 1: {
+                        if (tag !== 10) {
+                            break;
+                        }
 
-  toJSON(message: PlayerSessionQueryResponse): unknown {
-    const obj: any = {};
-    if (message.sessions?.length) {
-      obj.sessions = message.sessions.map((e) => PlayerSessionEntry.toJSON(e));
-    }
-    if (message.pagination !== undefined) {
-      obj.pagination = Pagination.toJSON(message.pagination);
-    }
-    if (message.totalPlaytimeSeconds !== 0) {
-      obj.totalPlaytimeSeconds = Math.round(message.totalPlaytimeSeconds);
-    }
-    if (message.averageDurationSeconds !== 0) {
-      obj.averageDurationSeconds = floatToJson(message.averageDurationSeconds);
-    }
-    return obj;
-  },
+                        message.sessions.push(PlayerSessionEntry.decode(reader, reader.uint32()));
+                        continue;
+                    }
+                    case 2: {
+                        if (tag !== 18) {
+                            break;
+                        }
 
-  create<I extends Exact<DeepPartial<PlayerSessionQueryResponse>, I>>(base?: I): PlayerSessionQueryResponse {
-    return PlayerSessionQueryResponse.fromPartial(base ?? ({} as any));
-  },
-  fromPartial<I extends Exact<DeepPartial<PlayerSessionQueryResponse>, I>>(object: I): PlayerSessionQueryResponse {
-    const message = createBasePlayerSessionQueryResponse();
-    message.sessions = object.sessions?.map((e) => PlayerSessionEntry.fromPartial(e)) || [];
-    message.pagination = (object.pagination !== undefined && object.pagination !== null)
-      ? Pagination.fromPartial(object.pagination)
-      : undefined;
-    message.totalPlaytimeSeconds = object.totalPlaytimeSeconds ?? 0;
-    message.averageDurationSeconds = object.averageDurationSeconds ?? 0;
-    return message;
-  },
+                        message.pagination = Pagination.decode(reader, reader.uint32());
+                        continue;
+                    }
+                    case 3: {
+                        if (tag !== 24) {
+                            break;
+                        }
+
+                        message.totalPlaytimeSeconds = longToNumber(reader.int64());
+                        continue;
+                    }
+                    case 4: {
+                        if (tag !== 33) {
+                            break;
+                        }
+
+                        message.averageDurationSeconds = reader.double();
+                        continue;
+                    }
+                }
+                if ((tag & 7) === 4 || tag === 0) {
+                    break;
+                }
+                reader.skip(tag & 7);
+            }
+            return message;
+        } finally {
+            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+        }
+    },
+
+    fromJSON(object: any): PlayerSessionQueryResponse {
+        return {
+            sessions: globalThis.Array.isArray(object?.sessions)
+                ? object.sessions.map((e: any) => PlayerSessionEntry.fromJSON(e))
+                : [],
+            pagination: isSet(object.pagination) ? Pagination.fromJSON(object.pagination) : undefined,
+            totalPlaytimeSeconds: isSet(object.totalPlaytimeSeconds)
+                ? globalThis.Number(object.totalPlaytimeSeconds)
+                : isSet(object.total_playtime_seconds)
+                  ? globalThis.Number(object.total_playtime_seconds)
+                  : 0,
+            averageDurationSeconds: isSet(object.averageDurationSeconds)
+                ? globalThis.Number(object.averageDurationSeconds)
+                : isSet(object.average_duration_seconds)
+                  ? globalThis.Number(object.average_duration_seconds)
+                  : 0,
+        };
+    },
+
+    toJSON(message: PlayerSessionQueryResponse): unknown {
+        const obj: any = {};
+        if (message.sessions?.length) {
+            obj.sessions = message.sessions.map((e) => PlayerSessionEntry.toJSON(e));
+        }
+        if (message.pagination !== undefined) {
+            obj.pagination = Pagination.toJSON(message.pagination);
+        }
+        if (message.totalPlaytimeSeconds !== 0) {
+            obj.totalPlaytimeSeconds = Math.round(message.totalPlaytimeSeconds);
+        }
+        if (message.averageDurationSeconds !== 0) {
+            obj.averageDurationSeconds = floatToJson(message.averageDurationSeconds);
+        }
+        return obj;
+    },
+
+    create<I extends Exact<DeepPartial<PlayerSessionQueryResponse>, I>>(base?: I): PlayerSessionQueryResponse {
+        return PlayerSessionQueryResponse.fromPartial(base ?? ({} as any));
+    },
+    fromPartial<I extends Exact<DeepPartial<PlayerSessionQueryResponse>, I>>(object: I): PlayerSessionQueryResponse {
+        const message = createBasePlayerSessionQueryResponse();
+        message.sessions = object.sessions?.map((e) => PlayerSessionEntry.fromPartial(e)) || [];
+        message.pagination =
+            object.pagination !== undefined && object.pagination !== null
+                ? Pagination.fromPartial(object.pagination)
+                : undefined;
+        message.totalPlaytimeSeconds = object.totalPlaytimeSeconds ?? 0;
+        message.averageDurationSeconds = object.averageDurationSeconds ?? 0;
+        return message;
+    },
 };
 
 function createBaseOnlineSnapshotQueryRequest(): OnlineSnapshotQueryRequest {
-  return { serverName: undefined, fromTimestamp: undefined, toTimestamp: undefined, limit: 0 };
+    return { serverName: undefined, fromTimestamp: undefined, toTimestamp: undefined, limit: 0 };
 }
 
 export const OnlineSnapshotQueryRequest: MessageFns<OnlineSnapshotQueryRequest> = {
-  encode(message: OnlineSnapshotQueryRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.serverName !== undefined) {
-      writer.uint32(10).string(message.serverName);
-    }
-    if (message.fromTimestamp !== undefined) {
-      writer.uint32(16).int64(message.fromTimestamp);
-    }
-    if (message.toTimestamp !== undefined) {
-      writer.uint32(24).int64(message.toTimestamp);
-    }
-    if (message.limit !== 0) {
-      writer.uint32(32).int32(message.limit);
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): OnlineSnapshotQueryRequest {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-    if (previousRecursionDepth >= 100) {
-      throw new globalThis.Error("protobuf decode recursion limit exceeded");
-    }
-    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-    try {
-      const end = length === undefined ? reader.len : reader.pos + length;
-      const message = createBaseOnlineSnapshotQueryRequest();
-      while (reader.pos < end) {
-        const tag = reader.uint32();
-        switch (tag >>> 3) {
-          case 1: {
-            if (tag !== 10) {
-              break;
-            }
-
-            message.serverName = reader.string();
-            continue;
-          }
-          case 2: {
-            if (tag !== 16) {
-              break;
-            }
-
-            message.fromTimestamp = longToNumber(reader.int64());
-            continue;
-          }
-          case 3: {
-            if (tag !== 24) {
-              break;
-            }
-
-            message.toTimestamp = longToNumber(reader.int64());
-            continue;
-          }
-          case 4: {
-            if (tag !== 32) {
-              break;
-            }
-
-            message.limit = reader.int32();
-            continue;
-          }
+    encode(message: OnlineSnapshotQueryRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+        if (message.serverName !== undefined) {
+            writer.uint32(10).string(message.serverName);
         }
-        if ((tag & 7) === 4 || tag === 0) {
-          break;
+        if (message.fromTimestamp !== undefined) {
+            writer.uint32(16).int64(message.fromTimestamp);
         }
-        reader.skip(tag & 7);
-      }
-      return message;
-    } finally {
-      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-    }
-  },
+        if (message.toTimestamp !== undefined) {
+            writer.uint32(24).int64(message.toTimestamp);
+        }
+        if (message.limit !== 0) {
+            writer.uint32(32).int32(message.limit);
+        }
+        return writer;
+    },
 
-  fromJSON(object: any): OnlineSnapshotQueryRequest {
-    return {
-      serverName: isSet(object.serverName)
-        ? globalThis.String(object.serverName)
-        : isSet(object.server_name)
-        ? globalThis.String(object.server_name)
-        : undefined,
-      fromTimestamp: isSet(object.fromTimestamp)
-        ? globalThis.Number(object.fromTimestamp)
-        : isSet(object.from_timestamp)
-        ? globalThis.Number(object.from_timestamp)
-        : undefined,
-      toTimestamp: isSet(object.toTimestamp)
-        ? globalThis.Number(object.toTimestamp)
-        : isSet(object.to_timestamp)
-        ? globalThis.Number(object.to_timestamp)
-        : undefined,
-      limit: isSet(object.limit) ? globalThis.Number(object.limit) : 0,
-    };
-  },
+    decode(input: BinaryReader | Uint8Array, length?: number): OnlineSnapshotQueryRequest {
+        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+        if (previousRecursionDepth >= 100) {
+            throw new globalThis.Error('protobuf decode recursion limit exceeded');
+        }
+        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+        try {
+            const end = length === undefined ? reader.len : reader.pos + length;
+            const message = createBaseOnlineSnapshotQueryRequest();
+            while (reader.pos < end) {
+                const tag = reader.uint32();
+                switch (tag >>> 3) {
+                    case 1: {
+                        if (tag !== 10) {
+                            break;
+                        }
 
-  toJSON(message: OnlineSnapshotQueryRequest): unknown {
-    const obj: any = {};
-    if (message.serverName !== undefined) {
-      obj.serverName = message.serverName;
-    }
-    if (message.fromTimestamp !== undefined) {
-      obj.fromTimestamp = Math.round(message.fromTimestamp);
-    }
-    if (message.toTimestamp !== undefined) {
-      obj.toTimestamp = Math.round(message.toTimestamp);
-    }
-    if (message.limit !== 0) {
-      obj.limit = Math.round(message.limit);
-    }
-    return obj;
-  },
+                        message.serverName = reader.string();
+                        continue;
+                    }
+                    case 2: {
+                        if (tag !== 16) {
+                            break;
+                        }
 
-  create<I extends Exact<DeepPartial<OnlineSnapshotQueryRequest>, I>>(base?: I): OnlineSnapshotQueryRequest {
-    return OnlineSnapshotQueryRequest.fromPartial(base ?? ({} as any));
-  },
-  fromPartial<I extends Exact<DeepPartial<OnlineSnapshotQueryRequest>, I>>(object: I): OnlineSnapshotQueryRequest {
-    const message = createBaseOnlineSnapshotQueryRequest();
-    message.serverName = object.serverName ?? undefined;
-    message.fromTimestamp = object.fromTimestamp ?? undefined;
-    message.toTimestamp = object.toTimestamp ?? undefined;
-    message.limit = object.limit ?? 0;
-    return message;
-  },
+                        message.fromTimestamp = longToNumber(reader.int64());
+                        continue;
+                    }
+                    case 3: {
+                        if (tag !== 24) {
+                            break;
+                        }
+
+                        message.toTimestamp = longToNumber(reader.int64());
+                        continue;
+                    }
+                    case 4: {
+                        if (tag !== 32) {
+                            break;
+                        }
+
+                        message.limit = reader.int32();
+                        continue;
+                    }
+                }
+                if ((tag & 7) === 4 || tag === 0) {
+                    break;
+                }
+                reader.skip(tag & 7);
+            }
+            return message;
+        } finally {
+            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+        }
+    },
+
+    fromJSON(object: any): OnlineSnapshotQueryRequest {
+        return {
+            serverName: isSet(object.serverName)
+                ? globalThis.String(object.serverName)
+                : isSet(object.server_name)
+                  ? globalThis.String(object.server_name)
+                  : undefined,
+            fromTimestamp: isSet(object.fromTimestamp)
+                ? globalThis.Number(object.fromTimestamp)
+                : isSet(object.from_timestamp)
+                  ? globalThis.Number(object.from_timestamp)
+                  : undefined,
+            toTimestamp: isSet(object.toTimestamp)
+                ? globalThis.Number(object.toTimestamp)
+                : isSet(object.to_timestamp)
+                  ? globalThis.Number(object.to_timestamp)
+                  : undefined,
+            limit: isSet(object.limit) ? globalThis.Number(object.limit) : 0,
+        };
+    },
+
+    toJSON(message: OnlineSnapshotQueryRequest): unknown {
+        const obj: any = {};
+        if (message.serverName !== undefined) {
+            obj.serverName = message.serverName;
+        }
+        if (message.fromTimestamp !== undefined) {
+            obj.fromTimestamp = Math.round(message.fromTimestamp);
+        }
+        if (message.toTimestamp !== undefined) {
+            obj.toTimestamp = Math.round(message.toTimestamp);
+        }
+        if (message.limit !== 0) {
+            obj.limit = Math.round(message.limit);
+        }
+        return obj;
+    },
+
+    create<I extends Exact<DeepPartial<OnlineSnapshotQueryRequest>, I>>(base?: I): OnlineSnapshotQueryRequest {
+        return OnlineSnapshotQueryRequest.fromPartial(base ?? ({} as any));
+    },
+    fromPartial<I extends Exact<DeepPartial<OnlineSnapshotQueryRequest>, I>>(object: I): OnlineSnapshotQueryRequest {
+        const message = createBaseOnlineSnapshotQueryRequest();
+        message.serverName = object.serverName ?? undefined;
+        message.fromTimestamp = object.fromTimestamp ?? undefined;
+        message.toTimestamp = object.toTimestamp ?? undefined;
+        message.limit = object.limit ?? 0;
+        return message;
+    },
 };
 
 function createBaseOnlineSnapshotQueryResponse(): OnlineSnapshotQueryResponse {
-  return { snapshots: [], averageOnline: 0, peakOnline: 0 };
+    return { snapshots: [], averageOnline: 0, peakOnline: 0 };
 }
 
 export const OnlineSnapshotQueryResponse: MessageFns<OnlineSnapshotQueryResponse> = {
-  encode(message: OnlineSnapshotQueryResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    for (const v of message.snapshots) {
-      OnlineSnapshotEntry.encode(v!, writer.uint32(10).fork()).join();
-    }
-    if (message.averageOnline !== 0) {
-      writer.uint32(17).double(message.averageOnline);
-    }
-    if (message.peakOnline !== 0) {
-      writer.uint32(24).int32(message.peakOnline);
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): OnlineSnapshotQueryResponse {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-    if (previousRecursionDepth >= 100) {
-      throw new globalThis.Error("protobuf decode recursion limit exceeded");
-    }
-    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-    try {
-      const end = length === undefined ? reader.len : reader.pos + length;
-      const message = createBaseOnlineSnapshotQueryResponse();
-      while (reader.pos < end) {
-        const tag = reader.uint32();
-        switch (tag >>> 3) {
-          case 1: {
-            if (tag !== 10) {
-              break;
-            }
-
-            message.snapshots.push(OnlineSnapshotEntry.decode(reader, reader.uint32()));
-            continue;
-          }
-          case 2: {
-            if (tag !== 17) {
-              break;
-            }
-
-            message.averageOnline = reader.double();
-            continue;
-          }
-          case 3: {
-            if (tag !== 24) {
-              break;
-            }
-
-            message.peakOnline = reader.int32();
-            continue;
-          }
+    encode(message: OnlineSnapshotQueryResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+        for (const v of message.snapshots) {
+            OnlineSnapshotEntry.encode(v!, writer.uint32(10).fork()).join();
         }
-        if ((tag & 7) === 4 || tag === 0) {
-          break;
+        if (message.averageOnline !== 0) {
+            writer.uint32(17).double(message.averageOnline);
         }
-        reader.skip(tag & 7);
-      }
-      return message;
-    } finally {
-      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-    }
-  },
+        if (message.peakOnline !== 0) {
+            writer.uint32(24).int32(message.peakOnline);
+        }
+        return writer;
+    },
 
-  fromJSON(object: any): OnlineSnapshotQueryResponse {
-    return {
-      snapshots: globalThis.Array.isArray(object?.snapshots)
-        ? object.snapshots.map((e: any) => OnlineSnapshotEntry.fromJSON(e))
-        : [],
-      averageOnline: isSet(object.averageOnline)
-        ? globalThis.Number(object.averageOnline)
-        : isSet(object.average_online)
-        ? globalThis.Number(object.average_online)
-        : 0,
-      peakOnline: isSet(object.peakOnline)
-        ? globalThis.Number(object.peakOnline)
-        : isSet(object.peak_online)
-        ? globalThis.Number(object.peak_online)
-        : 0,
-    };
-  },
+    decode(input: BinaryReader | Uint8Array, length?: number): OnlineSnapshotQueryResponse {
+        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+        if (previousRecursionDepth >= 100) {
+            throw new globalThis.Error('protobuf decode recursion limit exceeded');
+        }
+        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+        try {
+            const end = length === undefined ? reader.len : reader.pos + length;
+            const message = createBaseOnlineSnapshotQueryResponse();
+            while (reader.pos < end) {
+                const tag = reader.uint32();
+                switch (tag >>> 3) {
+                    case 1: {
+                        if (tag !== 10) {
+                            break;
+                        }
 
-  toJSON(message: OnlineSnapshotQueryResponse): unknown {
-    const obj: any = {};
-    if (message.snapshots?.length) {
-      obj.snapshots = message.snapshots.map((e) => OnlineSnapshotEntry.toJSON(e));
-    }
-    if (message.averageOnline !== 0) {
-      obj.averageOnline = floatToJson(message.averageOnline);
-    }
-    if (message.peakOnline !== 0) {
-      obj.peakOnline = Math.round(message.peakOnline);
-    }
-    return obj;
-  },
+                        message.snapshots.push(OnlineSnapshotEntry.decode(reader, reader.uint32()));
+                        continue;
+                    }
+                    case 2: {
+                        if (tag !== 17) {
+                            break;
+                        }
 
-  create<I extends Exact<DeepPartial<OnlineSnapshotQueryResponse>, I>>(base?: I): OnlineSnapshotQueryResponse {
-    return OnlineSnapshotQueryResponse.fromPartial(base ?? ({} as any));
-  },
-  fromPartial<I extends Exact<DeepPartial<OnlineSnapshotQueryResponse>, I>>(object: I): OnlineSnapshotQueryResponse {
-    const message = createBaseOnlineSnapshotQueryResponse();
-    message.snapshots = object.snapshots?.map((e) => OnlineSnapshotEntry.fromPartial(e)) || [];
-    message.averageOnline = object.averageOnline ?? 0;
-    message.peakOnline = object.peakOnline ?? 0;
-    return message;
-  },
+                        message.averageOnline = reader.double();
+                        continue;
+                    }
+                    case 3: {
+                        if (tag !== 24) {
+                            break;
+                        }
+
+                        message.peakOnline = reader.int32();
+                        continue;
+                    }
+                }
+                if ((tag & 7) === 4 || tag === 0) {
+                    break;
+                }
+                reader.skip(tag & 7);
+            }
+            return message;
+        } finally {
+            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+        }
+    },
+
+    fromJSON(object: any): OnlineSnapshotQueryResponse {
+        return {
+            snapshots: globalThis.Array.isArray(object?.snapshots)
+                ? object.snapshots.map((e: any) => OnlineSnapshotEntry.fromJSON(e))
+                : [],
+            averageOnline: isSet(object.averageOnline)
+                ? globalThis.Number(object.averageOnline)
+                : isSet(object.average_online)
+                  ? globalThis.Number(object.average_online)
+                  : 0,
+            peakOnline: isSet(object.peakOnline)
+                ? globalThis.Number(object.peakOnline)
+                : isSet(object.peak_online)
+                  ? globalThis.Number(object.peak_online)
+                  : 0,
+        };
+    },
+
+    toJSON(message: OnlineSnapshotQueryResponse): unknown {
+        const obj: any = {};
+        if (message.snapshots?.length) {
+            obj.snapshots = message.snapshots.map((e) => OnlineSnapshotEntry.toJSON(e));
+        }
+        if (message.averageOnline !== 0) {
+            obj.averageOnline = floatToJson(message.averageOnline);
+        }
+        if (message.peakOnline !== 0) {
+            obj.peakOnline = Math.round(message.peakOnline);
+        }
+        return obj;
+    },
+
+    create<I extends Exact<DeepPartial<OnlineSnapshotQueryResponse>, I>>(base?: I): OnlineSnapshotQueryResponse {
+        return OnlineSnapshotQueryResponse.fromPartial(base ?? ({} as any));
+    },
+    fromPartial<I extends Exact<DeepPartial<OnlineSnapshotQueryResponse>, I>>(object: I): OnlineSnapshotQueryResponse {
+        const message = createBaseOnlineSnapshotQueryResponse();
+        message.snapshots = object.snapshots?.map((e) => OnlineSnapshotEntry.fromPartial(e)) || [];
+        message.averageOnline = object.averageOnline ?? 0;
+        message.peakOnline = object.peakOnline ?? 0;
+        return message;
+    },
 };
 
 function createBaseDailyStatisticsQueryRequest(): DailyStatisticsQueryRequest {
-  return { serverName: undefined, fromDate: undefined, toDate: undefined, page: 0, pageSize: 0 };
+    return { serverName: undefined, fromDate: undefined, toDate: undefined, page: 0, pageSize: 0 };
 }
 
 export const DailyStatisticsQueryRequest: MessageFns<DailyStatisticsQueryRequest> = {
-  encode(message: DailyStatisticsQueryRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.serverName !== undefined) {
-      writer.uint32(10).string(message.serverName);
-    }
-    if (message.fromDate !== undefined) {
-      writer.uint32(18).string(message.fromDate);
-    }
-    if (message.toDate !== undefined) {
-      writer.uint32(26).string(message.toDate);
-    }
-    if (message.page !== 0) {
-      writer.uint32(32).int32(message.page);
-    }
-    if (message.pageSize !== 0) {
-      writer.uint32(40).int32(message.pageSize);
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): DailyStatisticsQueryRequest {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-    if (previousRecursionDepth >= 100) {
-      throw new globalThis.Error("protobuf decode recursion limit exceeded");
-    }
-    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-    try {
-      const end = length === undefined ? reader.len : reader.pos + length;
-      const message = createBaseDailyStatisticsQueryRequest();
-      while (reader.pos < end) {
-        const tag = reader.uint32();
-        switch (tag >>> 3) {
-          case 1: {
-            if (tag !== 10) {
-              break;
-            }
-
-            message.serverName = reader.string();
-            continue;
-          }
-          case 2: {
-            if (tag !== 18) {
-              break;
-            }
-
-            message.fromDate = reader.string();
-            continue;
-          }
-          case 3: {
-            if (tag !== 26) {
-              break;
-            }
-
-            message.toDate = reader.string();
-            continue;
-          }
-          case 4: {
-            if (tag !== 32) {
-              break;
-            }
-
-            message.page = reader.int32();
-            continue;
-          }
-          case 5: {
-            if (tag !== 40) {
-              break;
-            }
-
-            message.pageSize = reader.int32();
-            continue;
-          }
+    encode(message: DailyStatisticsQueryRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+        if (message.serverName !== undefined) {
+            writer.uint32(10).string(message.serverName);
         }
-        if ((tag & 7) === 4 || tag === 0) {
-          break;
+        if (message.fromDate !== undefined) {
+            writer.uint32(18).string(message.fromDate);
         }
-        reader.skip(tag & 7);
-      }
-      return message;
-    } finally {
-      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-    }
-  },
+        if (message.toDate !== undefined) {
+            writer.uint32(26).string(message.toDate);
+        }
+        if (message.page !== 0) {
+            writer.uint32(32).int32(message.page);
+        }
+        if (message.pageSize !== 0) {
+            writer.uint32(40).int32(message.pageSize);
+        }
+        return writer;
+    },
 
-  fromJSON(object: any): DailyStatisticsQueryRequest {
-    return {
-      serverName: isSet(object.serverName)
-        ? globalThis.String(object.serverName)
-        : isSet(object.server_name)
-        ? globalThis.String(object.server_name)
-        : undefined,
-      fromDate: isSet(object.fromDate)
-        ? globalThis.String(object.fromDate)
-        : isSet(object.from_date)
-        ? globalThis.String(object.from_date)
-        : undefined,
-      toDate: isSet(object.toDate)
-        ? globalThis.String(object.toDate)
-        : isSet(object.to_date)
-        ? globalThis.String(object.to_date)
-        : undefined,
-      page: isSet(object.page) ? globalThis.Number(object.page) : 0,
-      pageSize: isSet(object.pageSize)
-        ? globalThis.Number(object.pageSize)
-        : isSet(object.page_size)
-        ? globalThis.Number(object.page_size)
-        : 0,
-    };
-  },
+    decode(input: BinaryReader | Uint8Array, length?: number): DailyStatisticsQueryRequest {
+        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+        if (previousRecursionDepth >= 100) {
+            throw new globalThis.Error('protobuf decode recursion limit exceeded');
+        }
+        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+        try {
+            const end = length === undefined ? reader.len : reader.pos + length;
+            const message = createBaseDailyStatisticsQueryRequest();
+            while (reader.pos < end) {
+                const tag = reader.uint32();
+                switch (tag >>> 3) {
+                    case 1: {
+                        if (tag !== 10) {
+                            break;
+                        }
 
-  toJSON(message: DailyStatisticsQueryRequest): unknown {
-    const obj: any = {};
-    if (message.serverName !== undefined) {
-      obj.serverName = message.serverName;
-    }
-    if (message.fromDate !== undefined) {
-      obj.fromDate = message.fromDate;
-    }
-    if (message.toDate !== undefined) {
-      obj.toDate = message.toDate;
-    }
-    if (message.page !== 0) {
-      obj.page = Math.round(message.page);
-    }
-    if (message.pageSize !== 0) {
-      obj.pageSize = Math.round(message.pageSize);
-    }
-    return obj;
-  },
+                        message.serverName = reader.string();
+                        continue;
+                    }
+                    case 2: {
+                        if (tag !== 18) {
+                            break;
+                        }
 
-  create<I extends Exact<DeepPartial<DailyStatisticsQueryRequest>, I>>(base?: I): DailyStatisticsQueryRequest {
-    return DailyStatisticsQueryRequest.fromPartial(base ?? ({} as any));
-  },
-  fromPartial<I extends Exact<DeepPartial<DailyStatisticsQueryRequest>, I>>(object: I): DailyStatisticsQueryRequest {
-    const message = createBaseDailyStatisticsQueryRequest();
-    message.serverName = object.serverName ?? undefined;
-    message.fromDate = object.fromDate ?? undefined;
-    message.toDate = object.toDate ?? undefined;
-    message.page = object.page ?? 0;
-    message.pageSize = object.pageSize ?? 0;
-    return message;
-  },
+                        message.fromDate = reader.string();
+                        continue;
+                    }
+                    case 3: {
+                        if (tag !== 26) {
+                            break;
+                        }
+
+                        message.toDate = reader.string();
+                        continue;
+                    }
+                    case 4: {
+                        if (tag !== 32) {
+                            break;
+                        }
+
+                        message.page = reader.int32();
+                        continue;
+                    }
+                    case 5: {
+                        if (tag !== 40) {
+                            break;
+                        }
+
+                        message.pageSize = reader.int32();
+                        continue;
+                    }
+                }
+                if ((tag & 7) === 4 || tag === 0) {
+                    break;
+                }
+                reader.skip(tag & 7);
+            }
+            return message;
+        } finally {
+            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+        }
+    },
+
+    fromJSON(object: any): DailyStatisticsQueryRequest {
+        return {
+            serverName: isSet(object.serverName)
+                ? globalThis.String(object.serverName)
+                : isSet(object.server_name)
+                  ? globalThis.String(object.server_name)
+                  : undefined,
+            fromDate: isSet(object.fromDate)
+                ? globalThis.String(object.fromDate)
+                : isSet(object.from_date)
+                  ? globalThis.String(object.from_date)
+                  : undefined,
+            toDate: isSet(object.toDate)
+                ? globalThis.String(object.toDate)
+                : isSet(object.to_date)
+                  ? globalThis.String(object.to_date)
+                  : undefined,
+            page: isSet(object.page) ? globalThis.Number(object.page) : 0,
+            pageSize: isSet(object.pageSize)
+                ? globalThis.Number(object.pageSize)
+                : isSet(object.page_size)
+                  ? globalThis.Number(object.page_size)
+                  : 0,
+        };
+    },
+
+    toJSON(message: DailyStatisticsQueryRequest): unknown {
+        const obj: any = {};
+        if (message.serverName !== undefined) {
+            obj.serverName = message.serverName;
+        }
+        if (message.fromDate !== undefined) {
+            obj.fromDate = message.fromDate;
+        }
+        if (message.toDate !== undefined) {
+            obj.toDate = message.toDate;
+        }
+        if (message.page !== 0) {
+            obj.page = Math.round(message.page);
+        }
+        if (message.pageSize !== 0) {
+            obj.pageSize = Math.round(message.pageSize);
+        }
+        return obj;
+    },
+
+    create<I extends Exact<DeepPartial<DailyStatisticsQueryRequest>, I>>(base?: I): DailyStatisticsQueryRequest {
+        return DailyStatisticsQueryRequest.fromPartial(base ?? ({} as any));
+    },
+    fromPartial<I extends Exact<DeepPartial<DailyStatisticsQueryRequest>, I>>(object: I): DailyStatisticsQueryRequest {
+        const message = createBaseDailyStatisticsQueryRequest();
+        message.serverName = object.serverName ?? undefined;
+        message.fromDate = object.fromDate ?? undefined;
+        message.toDate = object.toDate ?? undefined;
+        message.page = object.page ?? 0;
+        message.pageSize = object.pageSize ?? 0;
+        return message;
+    },
 };
 
 function createBaseDailyStatisticsQueryResponse(): DailyStatisticsQueryResponse {
-  return { entries: [], pagination: undefined };
+    return { entries: [], pagination: undefined };
 }
 
 export const DailyStatisticsQueryResponse: MessageFns<DailyStatisticsQueryResponse> = {
-  encode(message: DailyStatisticsQueryResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    for (const v of message.entries) {
-      DailyStatisticsEntry.encode(v!, writer.uint32(10).fork()).join();
-    }
-    if (message.pagination !== undefined) {
-      Pagination.encode(message.pagination, writer.uint32(18).fork()).join();
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): DailyStatisticsQueryResponse {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-    if (previousRecursionDepth >= 100) {
-      throw new globalThis.Error("protobuf decode recursion limit exceeded");
-    }
-    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-    try {
-      const end = length === undefined ? reader.len : reader.pos + length;
-      const message = createBaseDailyStatisticsQueryResponse();
-      while (reader.pos < end) {
-        const tag = reader.uint32();
-        switch (tag >>> 3) {
-          case 1: {
-            if (tag !== 10) {
-              break;
-            }
-
-            message.entries.push(DailyStatisticsEntry.decode(reader, reader.uint32()));
-            continue;
-          }
-          case 2: {
-            if (tag !== 18) {
-              break;
-            }
-
-            message.pagination = Pagination.decode(reader, reader.uint32());
-            continue;
-          }
+    encode(message: DailyStatisticsQueryResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+        for (const v of message.entries) {
+            DailyStatisticsEntry.encode(v!, writer.uint32(10).fork()).join();
         }
-        if ((tag & 7) === 4 || tag === 0) {
-          break;
+        if (message.pagination !== undefined) {
+            Pagination.encode(message.pagination, writer.uint32(18).fork()).join();
         }
-        reader.skip(tag & 7);
-      }
-      return message;
-    } finally {
-      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-    }
-  },
+        return writer;
+    },
 
-  fromJSON(object: any): DailyStatisticsQueryResponse {
-    return {
-      entries: globalThis.Array.isArray(object?.entries)
-        ? object.entries.map((e: any) => DailyStatisticsEntry.fromJSON(e))
-        : [],
-      pagination: isSet(object.pagination) ? Pagination.fromJSON(object.pagination) : undefined,
-    };
-  },
+    decode(input: BinaryReader | Uint8Array, length?: number): DailyStatisticsQueryResponse {
+        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+        if (previousRecursionDepth >= 100) {
+            throw new globalThis.Error('protobuf decode recursion limit exceeded');
+        }
+        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+        try {
+            const end = length === undefined ? reader.len : reader.pos + length;
+            const message = createBaseDailyStatisticsQueryResponse();
+            while (reader.pos < end) {
+                const tag = reader.uint32();
+                switch (tag >>> 3) {
+                    case 1: {
+                        if (tag !== 10) {
+                            break;
+                        }
 
-  toJSON(message: DailyStatisticsQueryResponse): unknown {
-    const obj: any = {};
-    if (message.entries?.length) {
-      obj.entries = message.entries.map((e) => DailyStatisticsEntry.toJSON(e));
-    }
-    if (message.pagination !== undefined) {
-      obj.pagination = Pagination.toJSON(message.pagination);
-    }
-    return obj;
-  },
+                        message.entries.push(DailyStatisticsEntry.decode(reader, reader.uint32()));
+                        continue;
+                    }
+                    case 2: {
+                        if (tag !== 18) {
+                            break;
+                        }
 
-  create<I extends Exact<DeepPartial<DailyStatisticsQueryResponse>, I>>(base?: I): DailyStatisticsQueryResponse {
-    return DailyStatisticsQueryResponse.fromPartial(base ?? ({} as any));
-  },
-  fromPartial<I extends Exact<DeepPartial<DailyStatisticsQueryResponse>, I>>(object: I): DailyStatisticsQueryResponse {
-    const message = createBaseDailyStatisticsQueryResponse();
-    message.entries = object.entries?.map((e) => DailyStatisticsEntry.fromPartial(e)) || [];
-    message.pagination = (object.pagination !== undefined && object.pagination !== null)
-      ? Pagination.fromPartial(object.pagination)
-      : undefined;
-    return message;
-  },
+                        message.pagination = Pagination.decode(reader, reader.uint32());
+                        continue;
+                    }
+                }
+                if ((tag & 7) === 4 || tag === 0) {
+                    break;
+                }
+                reader.skip(tag & 7);
+            }
+            return message;
+        } finally {
+            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+        }
+    },
+
+    fromJSON(object: any): DailyStatisticsQueryResponse {
+        return {
+            entries: globalThis.Array.isArray(object?.entries)
+                ? object.entries.map((e: any) => DailyStatisticsEntry.fromJSON(e))
+                : [],
+            pagination: isSet(object.pagination) ? Pagination.fromJSON(object.pagination) : undefined,
+        };
+    },
+
+    toJSON(message: DailyStatisticsQueryResponse): unknown {
+        const obj: any = {};
+        if (message.entries?.length) {
+            obj.entries = message.entries.map((e) => DailyStatisticsEntry.toJSON(e));
+        }
+        if (message.pagination !== undefined) {
+            obj.pagination = Pagination.toJSON(message.pagination);
+        }
+        return obj;
+    },
+
+    create<I extends Exact<DeepPartial<DailyStatisticsQueryResponse>, I>>(base?: I): DailyStatisticsQueryResponse {
+        return DailyStatisticsQueryResponse.fromPartial(base ?? ({} as any));
+    },
+    fromPartial<I extends Exact<DeepPartial<DailyStatisticsQueryResponse>, I>>(
+        object: I
+    ): DailyStatisticsQueryResponse {
+        const message = createBaseDailyStatisticsQueryResponse();
+        message.entries = object.entries?.map((e) => DailyStatisticsEntry.fromPartial(e)) || [];
+        message.pagination =
+            object.pagination !== undefined && object.pagination !== null
+                ? Pagination.fromPartial(object.pagination)
+                : undefined;
+        return message;
+    },
 };
 
 function createBaseTopPlayerEntry(): TopPlayerEntry {
-  return {
-    player: undefined,
-    totalPlaytimeSeconds: 0,
-    sessionCount: 0,
-    averageSessionSeconds: 0,
-    longestSessionSeconds: 0,
-    lastSeen: 0,
-    online: false,
-  };
+    return {
+        player: undefined,
+        totalPlaytimeSeconds: 0,
+        sessionCount: 0,
+        averageSessionSeconds: 0,
+        longestSessionSeconds: 0,
+        lastSeen: 0,
+        online: false,
+    };
 }
 
 export const TopPlayerEntry: MessageFns<TopPlayerEntry> = {
-  encode(message: TopPlayerEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.player !== undefined) {
-      ActionPlayer.encode(message.player, writer.uint32(10).fork()).join();
-    }
-    if (message.totalPlaytimeSeconds !== 0) {
-      writer.uint32(16).int64(message.totalPlaytimeSeconds);
-    }
-    if (message.sessionCount !== 0) {
-      writer.uint32(24).int32(message.sessionCount);
-    }
-    if (message.averageSessionSeconds !== 0) {
-      writer.uint32(33).double(message.averageSessionSeconds);
-    }
-    if (message.longestSessionSeconds !== 0) {
-      writer.uint32(40).int64(message.longestSessionSeconds);
-    }
-    if (message.lastSeen !== 0) {
-      writer.uint32(48).int64(message.lastSeen);
-    }
-    if (message.online !== false) {
-      writer.uint32(56).bool(message.online);
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): TopPlayerEntry {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-    if (previousRecursionDepth >= 100) {
-      throw new globalThis.Error("protobuf decode recursion limit exceeded");
-    }
-    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-    try {
-      const end = length === undefined ? reader.len : reader.pos + length;
-      const message = createBaseTopPlayerEntry();
-      while (reader.pos < end) {
-        const tag = reader.uint32();
-        switch (tag >>> 3) {
-          case 1: {
-            if (tag !== 10) {
-              break;
-            }
-
-            message.player = ActionPlayer.decode(reader, reader.uint32());
-            continue;
-          }
-          case 2: {
-            if (tag !== 16) {
-              break;
-            }
-
-            message.totalPlaytimeSeconds = longToNumber(reader.int64());
-            continue;
-          }
-          case 3: {
-            if (tag !== 24) {
-              break;
-            }
-
-            message.sessionCount = reader.int32();
-            continue;
-          }
-          case 4: {
-            if (tag !== 33) {
-              break;
-            }
-
-            message.averageSessionSeconds = reader.double();
-            continue;
-          }
-          case 5: {
-            if (tag !== 40) {
-              break;
-            }
-
-            message.longestSessionSeconds = longToNumber(reader.int64());
-            continue;
-          }
-          case 6: {
-            if (tag !== 48) {
-              break;
-            }
-
-            message.lastSeen = longToNumber(reader.int64());
-            continue;
-          }
-          case 7: {
-            if (tag !== 56) {
-              break;
-            }
-
-            message.online = reader.bool();
-            continue;
-          }
+    encode(message: TopPlayerEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+        if (message.player !== undefined) {
+            ActionPlayer.encode(message.player, writer.uint32(10).fork()).join();
         }
-        if ((tag & 7) === 4 || tag === 0) {
-          break;
+        if (message.totalPlaytimeSeconds !== 0) {
+            writer.uint32(16).int64(message.totalPlaytimeSeconds);
         }
-        reader.skip(tag & 7);
-      }
-      return message;
-    } finally {
-      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-    }
-  },
+        if (message.sessionCount !== 0) {
+            writer.uint32(24).int32(message.sessionCount);
+        }
+        if (message.averageSessionSeconds !== 0) {
+            writer.uint32(33).double(message.averageSessionSeconds);
+        }
+        if (message.longestSessionSeconds !== 0) {
+            writer.uint32(40).int64(message.longestSessionSeconds);
+        }
+        if (message.lastSeen !== 0) {
+            writer.uint32(48).int64(message.lastSeen);
+        }
+        if (message.online !== false) {
+            writer.uint32(56).bool(message.online);
+        }
+        return writer;
+    },
 
-  fromJSON(object: any): TopPlayerEntry {
-    return {
-      player: isSet(object.player) ? ActionPlayer.fromJSON(object.player) : undefined,
-      totalPlaytimeSeconds: isSet(object.totalPlaytimeSeconds)
-        ? globalThis.Number(object.totalPlaytimeSeconds)
-        : isSet(object.total_playtime_seconds)
-        ? globalThis.Number(object.total_playtime_seconds)
-        : 0,
-      sessionCount: isSet(object.sessionCount)
-        ? globalThis.Number(object.sessionCount)
-        : isSet(object.session_count)
-        ? globalThis.Number(object.session_count)
-        : 0,
-      averageSessionSeconds: isSet(object.averageSessionSeconds)
-        ? globalThis.Number(object.averageSessionSeconds)
-        : isSet(object.average_session_seconds)
-        ? globalThis.Number(object.average_session_seconds)
-        : 0,
-      longestSessionSeconds: isSet(object.longestSessionSeconds)
-        ? globalThis.Number(object.longestSessionSeconds)
-        : isSet(object.longest_session_seconds)
-        ? globalThis.Number(object.longest_session_seconds)
-        : 0,
-      lastSeen: isSet(object.lastSeen)
-        ? globalThis.Number(object.lastSeen)
-        : isSet(object.last_seen)
-        ? globalThis.Number(object.last_seen)
-        : 0,
-      online: isSet(object.online) ? globalThis.Boolean(object.online) : false,
-    };
-  },
+    decode(input: BinaryReader | Uint8Array, length?: number): TopPlayerEntry {
+        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+        if (previousRecursionDepth >= 100) {
+            throw new globalThis.Error('protobuf decode recursion limit exceeded');
+        }
+        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+        try {
+            const end = length === undefined ? reader.len : reader.pos + length;
+            const message = createBaseTopPlayerEntry();
+            while (reader.pos < end) {
+                const tag = reader.uint32();
+                switch (tag >>> 3) {
+                    case 1: {
+                        if (tag !== 10) {
+                            break;
+                        }
 
-  toJSON(message: TopPlayerEntry): unknown {
-    const obj: any = {};
-    if (message.player !== undefined) {
-      obj.player = ActionPlayer.toJSON(message.player);
-    }
-    if (message.totalPlaytimeSeconds !== 0) {
-      obj.totalPlaytimeSeconds = Math.round(message.totalPlaytimeSeconds);
-    }
-    if (message.sessionCount !== 0) {
-      obj.sessionCount = Math.round(message.sessionCount);
-    }
-    if (message.averageSessionSeconds !== 0) {
-      obj.averageSessionSeconds = floatToJson(message.averageSessionSeconds);
-    }
-    if (message.longestSessionSeconds !== 0) {
-      obj.longestSessionSeconds = Math.round(message.longestSessionSeconds);
-    }
-    if (message.lastSeen !== 0) {
-      obj.lastSeen = Math.round(message.lastSeen);
-    }
-    if (message.online !== false) {
-      obj.online = message.online;
-    }
-    return obj;
-  },
+                        message.player = ActionPlayer.decode(reader, reader.uint32());
+                        continue;
+                    }
+                    case 2: {
+                        if (tag !== 16) {
+                            break;
+                        }
 
-  create<I extends Exact<DeepPartial<TopPlayerEntry>, I>>(base?: I): TopPlayerEntry {
-    return TopPlayerEntry.fromPartial(base ?? ({} as any));
-  },
-  fromPartial<I extends Exact<DeepPartial<TopPlayerEntry>, I>>(object: I): TopPlayerEntry {
-    const message = createBaseTopPlayerEntry();
-    message.player = (object.player !== undefined && object.player !== null)
-      ? ActionPlayer.fromPartial(object.player)
-      : undefined;
-    message.totalPlaytimeSeconds = object.totalPlaytimeSeconds ?? 0;
-    message.sessionCount = object.sessionCount ?? 0;
-    message.averageSessionSeconds = object.averageSessionSeconds ?? 0;
-    message.longestSessionSeconds = object.longestSessionSeconds ?? 0;
-    message.lastSeen = object.lastSeen ?? 0;
-    message.online = object.online ?? false;
-    return message;
-  },
+                        message.totalPlaytimeSeconds = longToNumber(reader.int64());
+                        continue;
+                    }
+                    case 3: {
+                        if (tag !== 24) {
+                            break;
+                        }
+
+                        message.sessionCount = reader.int32();
+                        continue;
+                    }
+                    case 4: {
+                        if (tag !== 33) {
+                            break;
+                        }
+
+                        message.averageSessionSeconds = reader.double();
+                        continue;
+                    }
+                    case 5: {
+                        if (tag !== 40) {
+                            break;
+                        }
+
+                        message.longestSessionSeconds = longToNumber(reader.int64());
+                        continue;
+                    }
+                    case 6: {
+                        if (tag !== 48) {
+                            break;
+                        }
+
+                        message.lastSeen = longToNumber(reader.int64());
+                        continue;
+                    }
+                    case 7: {
+                        if (tag !== 56) {
+                            break;
+                        }
+
+                        message.online = reader.bool();
+                        continue;
+                    }
+                }
+                if ((tag & 7) === 4 || tag === 0) {
+                    break;
+                }
+                reader.skip(tag & 7);
+            }
+            return message;
+        } finally {
+            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+        }
+    },
+
+    fromJSON(object: any): TopPlayerEntry {
+        return {
+            player: isSet(object.player) ? ActionPlayer.fromJSON(object.player) : undefined,
+            totalPlaytimeSeconds: isSet(object.totalPlaytimeSeconds)
+                ? globalThis.Number(object.totalPlaytimeSeconds)
+                : isSet(object.total_playtime_seconds)
+                  ? globalThis.Number(object.total_playtime_seconds)
+                  : 0,
+            sessionCount: isSet(object.sessionCount)
+                ? globalThis.Number(object.sessionCount)
+                : isSet(object.session_count)
+                  ? globalThis.Number(object.session_count)
+                  : 0,
+            averageSessionSeconds: isSet(object.averageSessionSeconds)
+                ? globalThis.Number(object.averageSessionSeconds)
+                : isSet(object.average_session_seconds)
+                  ? globalThis.Number(object.average_session_seconds)
+                  : 0,
+            longestSessionSeconds: isSet(object.longestSessionSeconds)
+                ? globalThis.Number(object.longestSessionSeconds)
+                : isSet(object.longest_session_seconds)
+                  ? globalThis.Number(object.longest_session_seconds)
+                  : 0,
+            lastSeen: isSet(object.lastSeen)
+                ? globalThis.Number(object.lastSeen)
+                : isSet(object.last_seen)
+                  ? globalThis.Number(object.last_seen)
+                  : 0,
+            online: isSet(object.online) ? globalThis.Boolean(object.online) : false,
+        };
+    },
+
+    toJSON(message: TopPlayerEntry): unknown {
+        const obj: any = {};
+        if (message.player !== undefined) {
+            obj.player = ActionPlayer.toJSON(message.player);
+        }
+        if (message.totalPlaytimeSeconds !== 0) {
+            obj.totalPlaytimeSeconds = Math.round(message.totalPlaytimeSeconds);
+        }
+        if (message.sessionCount !== 0) {
+            obj.sessionCount = Math.round(message.sessionCount);
+        }
+        if (message.averageSessionSeconds !== 0) {
+            obj.averageSessionSeconds = floatToJson(message.averageSessionSeconds);
+        }
+        if (message.longestSessionSeconds !== 0) {
+            obj.longestSessionSeconds = Math.round(message.longestSessionSeconds);
+        }
+        if (message.lastSeen !== 0) {
+            obj.lastSeen = Math.round(message.lastSeen);
+        }
+        if (message.online !== false) {
+            obj.online = message.online;
+        }
+        return obj;
+    },
+
+    create<I extends Exact<DeepPartial<TopPlayerEntry>, I>>(base?: I): TopPlayerEntry {
+        return TopPlayerEntry.fromPartial(base ?? ({} as any));
+    },
+    fromPartial<I extends Exact<DeepPartial<TopPlayerEntry>, I>>(object: I): TopPlayerEntry {
+        const message = createBaseTopPlayerEntry();
+        message.player =
+            object.player !== undefined && object.player !== null ? ActionPlayer.fromPartial(object.player) : undefined;
+        message.totalPlaytimeSeconds = object.totalPlaytimeSeconds ?? 0;
+        message.sessionCount = object.sessionCount ?? 0;
+        message.averageSessionSeconds = object.averageSessionSeconds ?? 0;
+        message.longestSessionSeconds = object.longestSessionSeconds ?? 0;
+        message.lastSeen = object.lastSeen ?? 0;
+        message.online = object.online ?? false;
+        return message;
+    },
 };
 
 function createBasePeriodKpiSummary(): PeriodKpiSummary {
-  return {
-    peakOnline: 0,
-    averageOnline: 0,
-    uniquePlayers: 0,
-    newPlayers: 0,
-    totalSessions: 0,
-    totalPlaytimeSeconds: 0,
-    averageSessionDurationSeconds: 0,
-    averageSessionsPerPlayer: 0,
-  };
+    return {
+        peakOnline: 0,
+        averageOnline: 0,
+        uniquePlayers: 0,
+        newPlayers: 0,
+        totalSessions: 0,
+        totalPlaytimeSeconds: 0,
+        averageSessionDurationSeconds: 0,
+        averageSessionsPerPlayer: 0,
+    };
 }
 
 export const PeriodKpiSummary: MessageFns<PeriodKpiSummary> = {
-  encode(message: PeriodKpiSummary, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.peakOnline !== 0) {
-      writer.uint32(8).int32(message.peakOnline);
-    }
-    if (message.averageOnline !== 0) {
-      writer.uint32(17).double(message.averageOnline);
-    }
-    if (message.uniquePlayers !== 0) {
-      writer.uint32(24).int32(message.uniquePlayers);
-    }
-    if (message.newPlayers !== 0) {
-      writer.uint32(32).int32(message.newPlayers);
-    }
-    if (message.totalSessions !== 0) {
-      writer.uint32(40).int32(message.totalSessions);
-    }
-    if (message.totalPlaytimeSeconds !== 0) {
-      writer.uint32(48).int64(message.totalPlaytimeSeconds);
-    }
-    if (message.averageSessionDurationSeconds !== 0) {
-      writer.uint32(57).double(message.averageSessionDurationSeconds);
-    }
-    if (message.averageSessionsPerPlayer !== 0) {
-      writer.uint32(65).double(message.averageSessionsPerPlayer);
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): PeriodKpiSummary {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-    if (previousRecursionDepth >= 100) {
-      throw new globalThis.Error("protobuf decode recursion limit exceeded");
-    }
-    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-    try {
-      const end = length === undefined ? reader.len : reader.pos + length;
-      const message = createBasePeriodKpiSummary();
-      while (reader.pos < end) {
-        const tag = reader.uint32();
-        switch (tag >>> 3) {
-          case 1: {
-            if (tag !== 8) {
-              break;
-            }
-
-            message.peakOnline = reader.int32();
-            continue;
-          }
-          case 2: {
-            if (tag !== 17) {
-              break;
-            }
-
-            message.averageOnline = reader.double();
-            continue;
-          }
-          case 3: {
-            if (tag !== 24) {
-              break;
-            }
-
-            message.uniquePlayers = reader.int32();
-            continue;
-          }
-          case 4: {
-            if (tag !== 32) {
-              break;
-            }
-
-            message.newPlayers = reader.int32();
-            continue;
-          }
-          case 5: {
-            if (tag !== 40) {
-              break;
-            }
-
-            message.totalSessions = reader.int32();
-            continue;
-          }
-          case 6: {
-            if (tag !== 48) {
-              break;
-            }
-
-            message.totalPlaytimeSeconds = longToNumber(reader.int64());
-            continue;
-          }
-          case 7: {
-            if (tag !== 57) {
-              break;
-            }
-
-            message.averageSessionDurationSeconds = reader.double();
-            continue;
-          }
-          case 8: {
-            if (tag !== 65) {
-              break;
-            }
-
-            message.averageSessionsPerPlayer = reader.double();
-            continue;
-          }
+    encode(message: PeriodKpiSummary, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+        if (message.peakOnline !== 0) {
+            writer.uint32(8).int32(message.peakOnline);
         }
-        if ((tag & 7) === 4 || tag === 0) {
-          break;
+        if (message.averageOnline !== 0) {
+            writer.uint32(17).double(message.averageOnline);
         }
-        reader.skip(tag & 7);
-      }
-      return message;
-    } finally {
-      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-    }
-  },
+        if (message.uniquePlayers !== 0) {
+            writer.uint32(24).int32(message.uniquePlayers);
+        }
+        if (message.newPlayers !== 0) {
+            writer.uint32(32).int32(message.newPlayers);
+        }
+        if (message.totalSessions !== 0) {
+            writer.uint32(40).int32(message.totalSessions);
+        }
+        if (message.totalPlaytimeSeconds !== 0) {
+            writer.uint32(48).int64(message.totalPlaytimeSeconds);
+        }
+        if (message.averageSessionDurationSeconds !== 0) {
+            writer.uint32(57).double(message.averageSessionDurationSeconds);
+        }
+        if (message.averageSessionsPerPlayer !== 0) {
+            writer.uint32(65).double(message.averageSessionsPerPlayer);
+        }
+        return writer;
+    },
 
-  fromJSON(object: any): PeriodKpiSummary {
-    return {
-      peakOnline: isSet(object.peakOnline)
-        ? globalThis.Number(object.peakOnline)
-        : isSet(object.peak_online)
-        ? globalThis.Number(object.peak_online)
-        : 0,
-      averageOnline: isSet(object.averageOnline)
-        ? globalThis.Number(object.averageOnline)
-        : isSet(object.average_online)
-        ? globalThis.Number(object.average_online)
-        : 0,
-      uniquePlayers: isSet(object.uniquePlayers)
-        ? globalThis.Number(object.uniquePlayers)
-        : isSet(object.unique_players)
-        ? globalThis.Number(object.unique_players)
-        : 0,
-      newPlayers: isSet(object.newPlayers)
-        ? globalThis.Number(object.newPlayers)
-        : isSet(object.new_players)
-        ? globalThis.Number(object.new_players)
-        : 0,
-      totalSessions: isSet(object.totalSessions)
-        ? globalThis.Number(object.totalSessions)
-        : isSet(object.total_sessions)
-        ? globalThis.Number(object.total_sessions)
-        : 0,
-      totalPlaytimeSeconds: isSet(object.totalPlaytimeSeconds)
-        ? globalThis.Number(object.totalPlaytimeSeconds)
-        : isSet(object.total_playtime_seconds)
-        ? globalThis.Number(object.total_playtime_seconds)
-        : 0,
-      averageSessionDurationSeconds: isSet(object.averageSessionDurationSeconds)
-        ? globalThis.Number(object.averageSessionDurationSeconds)
-        : isSet(object.average_session_duration_seconds)
-        ? globalThis.Number(object.average_session_duration_seconds)
-        : 0,
-      averageSessionsPerPlayer: isSet(object.averageSessionsPerPlayer)
-        ? globalThis.Number(object.averageSessionsPerPlayer)
-        : isSet(object.average_sessions_per_player)
-        ? globalThis.Number(object.average_sessions_per_player)
-        : 0,
-    };
-  },
+    decode(input: BinaryReader | Uint8Array, length?: number): PeriodKpiSummary {
+        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+        if (previousRecursionDepth >= 100) {
+            throw new globalThis.Error('protobuf decode recursion limit exceeded');
+        }
+        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+        try {
+            const end = length === undefined ? reader.len : reader.pos + length;
+            const message = createBasePeriodKpiSummary();
+            while (reader.pos < end) {
+                const tag = reader.uint32();
+                switch (tag >>> 3) {
+                    case 1: {
+                        if (tag !== 8) {
+                            break;
+                        }
 
-  toJSON(message: PeriodKpiSummary): unknown {
-    const obj: any = {};
-    if (message.peakOnline !== 0) {
-      obj.peakOnline = Math.round(message.peakOnline);
-    }
-    if (message.averageOnline !== 0) {
-      obj.averageOnline = floatToJson(message.averageOnline);
-    }
-    if (message.uniquePlayers !== 0) {
-      obj.uniquePlayers = Math.round(message.uniquePlayers);
-    }
-    if (message.newPlayers !== 0) {
-      obj.newPlayers = Math.round(message.newPlayers);
-    }
-    if (message.totalSessions !== 0) {
-      obj.totalSessions = Math.round(message.totalSessions);
-    }
-    if (message.totalPlaytimeSeconds !== 0) {
-      obj.totalPlaytimeSeconds = Math.round(message.totalPlaytimeSeconds);
-    }
-    if (message.averageSessionDurationSeconds !== 0) {
-      obj.averageSessionDurationSeconds = floatToJson(message.averageSessionDurationSeconds);
-    }
-    if (message.averageSessionsPerPlayer !== 0) {
-      obj.averageSessionsPerPlayer = floatToJson(message.averageSessionsPerPlayer);
-    }
-    return obj;
-  },
+                        message.peakOnline = reader.int32();
+                        continue;
+                    }
+                    case 2: {
+                        if (tag !== 17) {
+                            break;
+                        }
 
-  create<I extends Exact<DeepPartial<PeriodKpiSummary>, I>>(base?: I): PeriodKpiSummary {
-    return PeriodKpiSummary.fromPartial(base ?? ({} as any));
-  },
-  fromPartial<I extends Exact<DeepPartial<PeriodKpiSummary>, I>>(object: I): PeriodKpiSummary {
-    const message = createBasePeriodKpiSummary();
-    message.peakOnline = object.peakOnline ?? 0;
-    message.averageOnline = object.averageOnline ?? 0;
-    message.uniquePlayers = object.uniquePlayers ?? 0;
-    message.newPlayers = object.newPlayers ?? 0;
-    message.totalSessions = object.totalSessions ?? 0;
-    message.totalPlaytimeSeconds = object.totalPlaytimeSeconds ?? 0;
-    message.averageSessionDurationSeconds = object.averageSessionDurationSeconds ?? 0;
-    message.averageSessionsPerPlayer = object.averageSessionsPerPlayer ?? 0;
-    return message;
-  },
+                        message.averageOnline = reader.double();
+                        continue;
+                    }
+                    case 3: {
+                        if (tag !== 24) {
+                            break;
+                        }
+
+                        message.uniquePlayers = reader.int32();
+                        continue;
+                    }
+                    case 4: {
+                        if (tag !== 32) {
+                            break;
+                        }
+
+                        message.newPlayers = reader.int32();
+                        continue;
+                    }
+                    case 5: {
+                        if (tag !== 40) {
+                            break;
+                        }
+
+                        message.totalSessions = reader.int32();
+                        continue;
+                    }
+                    case 6: {
+                        if (tag !== 48) {
+                            break;
+                        }
+
+                        message.totalPlaytimeSeconds = longToNumber(reader.int64());
+                        continue;
+                    }
+                    case 7: {
+                        if (tag !== 57) {
+                            break;
+                        }
+
+                        message.averageSessionDurationSeconds = reader.double();
+                        continue;
+                    }
+                    case 8: {
+                        if (tag !== 65) {
+                            break;
+                        }
+
+                        message.averageSessionsPerPlayer = reader.double();
+                        continue;
+                    }
+                }
+                if ((tag & 7) === 4 || tag === 0) {
+                    break;
+                }
+                reader.skip(tag & 7);
+            }
+            return message;
+        } finally {
+            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+        }
+    },
+
+    fromJSON(object: any): PeriodKpiSummary {
+        return {
+            peakOnline: isSet(object.peakOnline)
+                ? globalThis.Number(object.peakOnline)
+                : isSet(object.peak_online)
+                  ? globalThis.Number(object.peak_online)
+                  : 0,
+            averageOnline: isSet(object.averageOnline)
+                ? globalThis.Number(object.averageOnline)
+                : isSet(object.average_online)
+                  ? globalThis.Number(object.average_online)
+                  : 0,
+            uniquePlayers: isSet(object.uniquePlayers)
+                ? globalThis.Number(object.uniquePlayers)
+                : isSet(object.unique_players)
+                  ? globalThis.Number(object.unique_players)
+                  : 0,
+            newPlayers: isSet(object.newPlayers)
+                ? globalThis.Number(object.newPlayers)
+                : isSet(object.new_players)
+                  ? globalThis.Number(object.new_players)
+                  : 0,
+            totalSessions: isSet(object.totalSessions)
+                ? globalThis.Number(object.totalSessions)
+                : isSet(object.total_sessions)
+                  ? globalThis.Number(object.total_sessions)
+                  : 0,
+            totalPlaytimeSeconds: isSet(object.totalPlaytimeSeconds)
+                ? globalThis.Number(object.totalPlaytimeSeconds)
+                : isSet(object.total_playtime_seconds)
+                  ? globalThis.Number(object.total_playtime_seconds)
+                  : 0,
+            averageSessionDurationSeconds: isSet(object.averageSessionDurationSeconds)
+                ? globalThis.Number(object.averageSessionDurationSeconds)
+                : isSet(object.average_session_duration_seconds)
+                  ? globalThis.Number(object.average_session_duration_seconds)
+                  : 0,
+            averageSessionsPerPlayer: isSet(object.averageSessionsPerPlayer)
+                ? globalThis.Number(object.averageSessionsPerPlayer)
+                : isSet(object.average_sessions_per_player)
+                  ? globalThis.Number(object.average_sessions_per_player)
+                  : 0,
+        };
+    },
+
+    toJSON(message: PeriodKpiSummary): unknown {
+        const obj: any = {};
+        if (message.peakOnline !== 0) {
+            obj.peakOnline = Math.round(message.peakOnline);
+        }
+        if (message.averageOnline !== 0) {
+            obj.averageOnline = floatToJson(message.averageOnline);
+        }
+        if (message.uniquePlayers !== 0) {
+            obj.uniquePlayers = Math.round(message.uniquePlayers);
+        }
+        if (message.newPlayers !== 0) {
+            obj.newPlayers = Math.round(message.newPlayers);
+        }
+        if (message.totalSessions !== 0) {
+            obj.totalSessions = Math.round(message.totalSessions);
+        }
+        if (message.totalPlaytimeSeconds !== 0) {
+            obj.totalPlaytimeSeconds = Math.round(message.totalPlaytimeSeconds);
+        }
+        if (message.averageSessionDurationSeconds !== 0) {
+            obj.averageSessionDurationSeconds = floatToJson(message.averageSessionDurationSeconds);
+        }
+        if (message.averageSessionsPerPlayer !== 0) {
+            obj.averageSessionsPerPlayer = floatToJson(message.averageSessionsPerPlayer);
+        }
+        return obj;
+    },
+
+    create<I extends Exact<DeepPartial<PeriodKpiSummary>, I>>(base?: I): PeriodKpiSummary {
+        return PeriodKpiSummary.fromPartial(base ?? ({} as any));
+    },
+    fromPartial<I extends Exact<DeepPartial<PeriodKpiSummary>, I>>(object: I): PeriodKpiSummary {
+        const message = createBasePeriodKpiSummary();
+        message.peakOnline = object.peakOnline ?? 0;
+        message.averageOnline = object.averageOnline ?? 0;
+        message.uniquePlayers = object.uniquePlayers ?? 0;
+        message.newPlayers = object.newPlayers ?? 0;
+        message.totalSessions = object.totalSessions ?? 0;
+        message.totalPlaytimeSeconds = object.totalPlaytimeSeconds ?? 0;
+        message.averageSessionDurationSeconds = object.averageSessionDurationSeconds ?? 0;
+        message.averageSessionsPerPlayer = object.averageSessionsPerPlayer ?? 0;
+        return message;
+    },
 };
 
 function createBaseHeatmapCell(): HeatmapCell {
-  return { dayOfWeek: 0, hour: 0, averageOnline: 0, peakOnline: 0, sampleCount: 0 };
+    return { dayOfWeek: 0, hour: 0, averageOnline: 0, peakOnline: 0, sampleCount: 0 };
 }
 
 export const HeatmapCell: MessageFns<HeatmapCell> = {
-  encode(message: HeatmapCell, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.dayOfWeek !== 0) {
-      writer.uint32(8).int32(message.dayOfWeek);
-    }
-    if (message.hour !== 0) {
-      writer.uint32(16).int32(message.hour);
-    }
-    if (message.averageOnline !== 0) {
-      writer.uint32(25).double(message.averageOnline);
-    }
-    if (message.peakOnline !== 0) {
-      writer.uint32(32).int32(message.peakOnline);
-    }
-    if (message.sampleCount !== 0) {
-      writer.uint32(40).int32(message.sampleCount);
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): HeatmapCell {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-    if (previousRecursionDepth >= 100) {
-      throw new globalThis.Error("protobuf decode recursion limit exceeded");
-    }
-    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-    try {
-      const end = length === undefined ? reader.len : reader.pos + length;
-      const message = createBaseHeatmapCell();
-      while (reader.pos < end) {
-        const tag = reader.uint32();
-        switch (tag >>> 3) {
-          case 1: {
-            if (tag !== 8) {
-              break;
-            }
-
-            message.dayOfWeek = reader.int32();
-            continue;
-          }
-          case 2: {
-            if (tag !== 16) {
-              break;
-            }
-
-            message.hour = reader.int32();
-            continue;
-          }
-          case 3: {
-            if (tag !== 25) {
-              break;
-            }
-
-            message.averageOnline = reader.double();
-            continue;
-          }
-          case 4: {
-            if (tag !== 32) {
-              break;
-            }
-
-            message.peakOnline = reader.int32();
-            continue;
-          }
-          case 5: {
-            if (tag !== 40) {
-              break;
-            }
-
-            message.sampleCount = reader.int32();
-            continue;
-          }
+    encode(message: HeatmapCell, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+        if (message.dayOfWeek !== 0) {
+            writer.uint32(8).int32(message.dayOfWeek);
         }
-        if ((tag & 7) === 4 || tag === 0) {
-          break;
+        if (message.hour !== 0) {
+            writer.uint32(16).int32(message.hour);
         }
-        reader.skip(tag & 7);
-      }
-      return message;
-    } finally {
-      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-    }
-  },
+        if (message.averageOnline !== 0) {
+            writer.uint32(25).double(message.averageOnline);
+        }
+        if (message.peakOnline !== 0) {
+            writer.uint32(32).int32(message.peakOnline);
+        }
+        if (message.sampleCount !== 0) {
+            writer.uint32(40).int32(message.sampleCount);
+        }
+        return writer;
+    },
 
-  fromJSON(object: any): HeatmapCell {
-    return {
-      dayOfWeek: isSet(object.dayOfWeek)
-        ? globalThis.Number(object.dayOfWeek)
-        : isSet(object.day_of_week)
-        ? globalThis.Number(object.day_of_week)
-        : 0,
-      hour: isSet(object.hour) ? globalThis.Number(object.hour) : 0,
-      averageOnline: isSet(object.averageOnline)
-        ? globalThis.Number(object.averageOnline)
-        : isSet(object.average_online)
-        ? globalThis.Number(object.average_online)
-        : 0,
-      peakOnline: isSet(object.peakOnline)
-        ? globalThis.Number(object.peakOnline)
-        : isSet(object.peak_online)
-        ? globalThis.Number(object.peak_online)
-        : 0,
-      sampleCount: isSet(object.sampleCount)
-        ? globalThis.Number(object.sampleCount)
-        : isSet(object.sample_count)
-        ? globalThis.Number(object.sample_count)
-        : 0,
-    };
-  },
+    decode(input: BinaryReader | Uint8Array, length?: number): HeatmapCell {
+        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+        if (previousRecursionDepth >= 100) {
+            throw new globalThis.Error('protobuf decode recursion limit exceeded');
+        }
+        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+        try {
+            const end = length === undefined ? reader.len : reader.pos + length;
+            const message = createBaseHeatmapCell();
+            while (reader.pos < end) {
+                const tag = reader.uint32();
+                switch (tag >>> 3) {
+                    case 1: {
+                        if (tag !== 8) {
+                            break;
+                        }
 
-  toJSON(message: HeatmapCell): unknown {
-    const obj: any = {};
-    if (message.dayOfWeek !== 0) {
-      obj.dayOfWeek = Math.round(message.dayOfWeek);
-    }
-    if (message.hour !== 0) {
-      obj.hour = Math.round(message.hour);
-    }
-    if (message.averageOnline !== 0) {
-      obj.averageOnline = floatToJson(message.averageOnline);
-    }
-    if (message.peakOnline !== 0) {
-      obj.peakOnline = Math.round(message.peakOnline);
-    }
-    if (message.sampleCount !== 0) {
-      obj.sampleCount = Math.round(message.sampleCount);
-    }
-    return obj;
-  },
+                        message.dayOfWeek = reader.int32();
+                        continue;
+                    }
+                    case 2: {
+                        if (tag !== 16) {
+                            break;
+                        }
 
-  create<I extends Exact<DeepPartial<HeatmapCell>, I>>(base?: I): HeatmapCell {
-    return HeatmapCell.fromPartial(base ?? ({} as any));
-  },
-  fromPartial<I extends Exact<DeepPartial<HeatmapCell>, I>>(object: I): HeatmapCell {
-    const message = createBaseHeatmapCell();
-    message.dayOfWeek = object.dayOfWeek ?? 0;
-    message.hour = object.hour ?? 0;
-    message.averageOnline = object.averageOnline ?? 0;
-    message.peakOnline = object.peakOnline ?? 0;
-    message.sampleCount = object.sampleCount ?? 0;
-    return message;
-  },
+                        message.hour = reader.int32();
+                        continue;
+                    }
+                    case 3: {
+                        if (tag !== 25) {
+                            break;
+                        }
+
+                        message.averageOnline = reader.double();
+                        continue;
+                    }
+                    case 4: {
+                        if (tag !== 32) {
+                            break;
+                        }
+
+                        message.peakOnline = reader.int32();
+                        continue;
+                    }
+                    case 5: {
+                        if (tag !== 40) {
+                            break;
+                        }
+
+                        message.sampleCount = reader.int32();
+                        continue;
+                    }
+                }
+                if ((tag & 7) === 4 || tag === 0) {
+                    break;
+                }
+                reader.skip(tag & 7);
+            }
+            return message;
+        } finally {
+            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+        }
+    },
+
+    fromJSON(object: any): HeatmapCell {
+        return {
+            dayOfWeek: isSet(object.dayOfWeek)
+                ? globalThis.Number(object.dayOfWeek)
+                : isSet(object.day_of_week)
+                  ? globalThis.Number(object.day_of_week)
+                  : 0,
+            hour: isSet(object.hour) ? globalThis.Number(object.hour) : 0,
+            averageOnline: isSet(object.averageOnline)
+                ? globalThis.Number(object.averageOnline)
+                : isSet(object.average_online)
+                  ? globalThis.Number(object.average_online)
+                  : 0,
+            peakOnline: isSet(object.peakOnline)
+                ? globalThis.Number(object.peakOnline)
+                : isSet(object.peak_online)
+                  ? globalThis.Number(object.peak_online)
+                  : 0,
+            sampleCount: isSet(object.sampleCount)
+                ? globalThis.Number(object.sampleCount)
+                : isSet(object.sample_count)
+                  ? globalThis.Number(object.sample_count)
+                  : 0,
+        };
+    },
+
+    toJSON(message: HeatmapCell): unknown {
+        const obj: any = {};
+        if (message.dayOfWeek !== 0) {
+            obj.dayOfWeek = Math.round(message.dayOfWeek);
+        }
+        if (message.hour !== 0) {
+            obj.hour = Math.round(message.hour);
+        }
+        if (message.averageOnline !== 0) {
+            obj.averageOnline = floatToJson(message.averageOnline);
+        }
+        if (message.peakOnline !== 0) {
+            obj.peakOnline = Math.round(message.peakOnline);
+        }
+        if (message.sampleCount !== 0) {
+            obj.sampleCount = Math.round(message.sampleCount);
+        }
+        return obj;
+    },
+
+    create<I extends Exact<DeepPartial<HeatmapCell>, I>>(base?: I): HeatmapCell {
+        return HeatmapCell.fromPartial(base ?? ({} as any));
+    },
+    fromPartial<I extends Exact<DeepPartial<HeatmapCell>, I>>(object: I): HeatmapCell {
+        const message = createBaseHeatmapCell();
+        message.dayOfWeek = object.dayOfWeek ?? 0;
+        message.hour = object.hour ?? 0;
+        message.averageOnline = object.averageOnline ?? 0;
+        message.peakOnline = object.peakOnline ?? 0;
+        message.sampleCount = object.sampleCount ?? 0;
+        return message;
+    },
 };
 
 function createBaseDurationBucket(): DurationBucket {
-  return { key: "", count: 0 };
+    return { key: '', count: 0 };
 }
 
 export const DurationBucket: MessageFns<DurationBucket> = {
-  encode(message: DurationBucket, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.key !== "") {
-      writer.uint32(10).string(message.key);
-    }
-    if (message.count !== 0) {
-      writer.uint32(16).int32(message.count);
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): DurationBucket {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-    if (previousRecursionDepth >= 100) {
-      throw new globalThis.Error("protobuf decode recursion limit exceeded");
-    }
-    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-    try {
-      const end = length === undefined ? reader.len : reader.pos + length;
-      const message = createBaseDurationBucket();
-      while (reader.pos < end) {
-        const tag = reader.uint32();
-        switch (tag >>> 3) {
-          case 1: {
-            if (tag !== 10) {
-              break;
-            }
-
-            message.key = reader.string();
-            continue;
-          }
-          case 2: {
-            if (tag !== 16) {
-              break;
-            }
-
-            message.count = reader.int32();
-            continue;
-          }
+    encode(message: DurationBucket, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+        if (message.key !== '') {
+            writer.uint32(10).string(message.key);
         }
-        if ((tag & 7) === 4 || tag === 0) {
-          break;
+        if (message.count !== 0) {
+            writer.uint32(16).int32(message.count);
         }
-        reader.skip(tag & 7);
-      }
-      return message;
-    } finally {
-      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-    }
-  },
+        return writer;
+    },
 
-  fromJSON(object: any): DurationBucket {
-    return {
-      key: isSet(object.key) ? globalThis.String(object.key) : "",
-      count: isSet(object.count) ? globalThis.Number(object.count) : 0,
-    };
-  },
+    decode(input: BinaryReader | Uint8Array, length?: number): DurationBucket {
+        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+        if (previousRecursionDepth >= 100) {
+            throw new globalThis.Error('protobuf decode recursion limit exceeded');
+        }
+        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+        try {
+            const end = length === undefined ? reader.len : reader.pos + length;
+            const message = createBaseDurationBucket();
+            while (reader.pos < end) {
+                const tag = reader.uint32();
+                switch (tag >>> 3) {
+                    case 1: {
+                        if (tag !== 10) {
+                            break;
+                        }
 
-  toJSON(message: DurationBucket): unknown {
-    const obj: any = {};
-    if (message.key !== "") {
-      obj.key = message.key;
-    }
-    if (message.count !== 0) {
-      obj.count = Math.round(message.count);
-    }
-    return obj;
-  },
+                        message.key = reader.string();
+                        continue;
+                    }
+                    case 2: {
+                        if (tag !== 16) {
+                            break;
+                        }
 
-  create<I extends Exact<DeepPartial<DurationBucket>, I>>(base?: I): DurationBucket {
-    return DurationBucket.fromPartial(base ?? ({} as any));
-  },
-  fromPartial<I extends Exact<DeepPartial<DurationBucket>, I>>(object: I): DurationBucket {
-    const message = createBaseDurationBucket();
-    message.key = object.key ?? "";
-    message.count = object.count ?? 0;
-    return message;
-  },
+                        message.count = reader.int32();
+                        continue;
+                    }
+                }
+                if ((tag & 7) === 4 || tag === 0) {
+                    break;
+                }
+                reader.skip(tag & 7);
+            }
+            return message;
+        } finally {
+            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+        }
+    },
+
+    fromJSON(object: any): DurationBucket {
+        return {
+            key: isSet(object.key) ? globalThis.String(object.key) : '',
+            count: isSet(object.count) ? globalThis.Number(object.count) : 0,
+        };
+    },
+
+    toJSON(message: DurationBucket): unknown {
+        const obj: any = {};
+        if (message.key !== '') {
+            obj.key = message.key;
+        }
+        if (message.count !== 0) {
+            obj.count = Math.round(message.count);
+        }
+        return obj;
+    },
+
+    create<I extends Exact<DeepPartial<DurationBucket>, I>>(base?: I): DurationBucket {
+        return DurationBucket.fromPartial(base ?? ({} as any));
+    },
+    fromPartial<I extends Exact<DeepPartial<DurationBucket>, I>>(object: I): DurationBucket {
+        const message = createBaseDurationBucket();
+        message.key = object.key ?? '';
+        message.count = object.count ?? 0;
+        return message;
+    },
 };
 
 function createBasePunishmentTypeCount(): PunishmentTypeCount {
-  return { punishmentType: "", count: 0 };
+    return { punishmentType: '', count: 0 };
 }
 
 export const PunishmentTypeCount: MessageFns<PunishmentTypeCount> = {
-  encode(message: PunishmentTypeCount, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.punishmentType !== "") {
-      writer.uint32(10).string(message.punishmentType);
-    }
-    if (message.count !== 0) {
-      writer.uint32(16).int32(message.count);
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): PunishmentTypeCount {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-    if (previousRecursionDepth >= 100) {
-      throw new globalThis.Error("protobuf decode recursion limit exceeded");
-    }
-    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-    try {
-      const end = length === undefined ? reader.len : reader.pos + length;
-      const message = createBasePunishmentTypeCount();
-      while (reader.pos < end) {
-        const tag = reader.uint32();
-        switch (tag >>> 3) {
-          case 1: {
-            if (tag !== 10) {
-              break;
-            }
-
-            message.punishmentType = reader.string();
-            continue;
-          }
-          case 2: {
-            if (tag !== 16) {
-              break;
-            }
-
-            message.count = reader.int32();
-            continue;
-          }
+    encode(message: PunishmentTypeCount, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+        if (message.punishmentType !== '') {
+            writer.uint32(10).string(message.punishmentType);
         }
-        if ((tag & 7) === 4 || tag === 0) {
-          break;
+        if (message.count !== 0) {
+            writer.uint32(16).int32(message.count);
         }
-        reader.skip(tag & 7);
-      }
-      return message;
-    } finally {
-      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-    }
-  },
+        return writer;
+    },
 
-  fromJSON(object: any): PunishmentTypeCount {
-    return {
-      punishmentType: isSet(object.punishmentType)
-        ? globalThis.String(object.punishmentType)
-        : isSet(object.punishment_type)
-        ? globalThis.String(object.punishment_type)
-        : "",
-      count: isSet(object.count) ? globalThis.Number(object.count) : 0,
-    };
-  },
+    decode(input: BinaryReader | Uint8Array, length?: number): PunishmentTypeCount {
+        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+        if (previousRecursionDepth >= 100) {
+            throw new globalThis.Error('protobuf decode recursion limit exceeded');
+        }
+        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+        try {
+            const end = length === undefined ? reader.len : reader.pos + length;
+            const message = createBasePunishmentTypeCount();
+            while (reader.pos < end) {
+                const tag = reader.uint32();
+                switch (tag >>> 3) {
+                    case 1: {
+                        if (tag !== 10) {
+                            break;
+                        }
 
-  toJSON(message: PunishmentTypeCount): unknown {
-    const obj: any = {};
-    if (message.punishmentType !== "") {
-      obj.punishmentType = message.punishmentType;
-    }
-    if (message.count !== 0) {
-      obj.count = Math.round(message.count);
-    }
-    return obj;
-  },
+                        message.punishmentType = reader.string();
+                        continue;
+                    }
+                    case 2: {
+                        if (tag !== 16) {
+                            break;
+                        }
 
-  create<I extends Exact<DeepPartial<PunishmentTypeCount>, I>>(base?: I): PunishmentTypeCount {
-    return PunishmentTypeCount.fromPartial(base ?? ({} as any));
-  },
-  fromPartial<I extends Exact<DeepPartial<PunishmentTypeCount>, I>>(object: I): PunishmentTypeCount {
-    const message = createBasePunishmentTypeCount();
-    message.punishmentType = object.punishmentType ?? "";
-    message.count = object.count ?? 0;
-    return message;
-  },
+                        message.count = reader.int32();
+                        continue;
+                    }
+                }
+                if ((tag & 7) === 4 || tag === 0) {
+                    break;
+                }
+                reader.skip(tag & 7);
+            }
+            return message;
+        } finally {
+            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+        }
+    },
+
+    fromJSON(object: any): PunishmentTypeCount {
+        return {
+            punishmentType: isSet(object.punishmentType)
+                ? globalThis.String(object.punishmentType)
+                : isSet(object.punishment_type)
+                  ? globalThis.String(object.punishment_type)
+                  : '',
+            count: isSet(object.count) ? globalThis.Number(object.count) : 0,
+        };
+    },
+
+    toJSON(message: PunishmentTypeCount): unknown {
+        const obj: any = {};
+        if (message.punishmentType !== '') {
+            obj.punishmentType = message.punishmentType;
+        }
+        if (message.count !== 0) {
+            obj.count = Math.round(message.count);
+        }
+        return obj;
+    },
+
+    create<I extends Exact<DeepPartial<PunishmentTypeCount>, I>>(base?: I): PunishmentTypeCount {
+        return PunishmentTypeCount.fromPartial(base ?? ({} as any));
+    },
+    fromPartial<I extends Exact<DeepPartial<PunishmentTypeCount>, I>>(object: I): PunishmentTypeCount {
+        const message = createBasePunishmentTypeCount();
+        message.punishmentType = object.punishmentType ?? '';
+        message.count = object.count ?? 0;
+        return message;
+    },
 };
 
 function createBaseDailyModerationPoint(): DailyModerationPoint {
-  return { dayDate: "", punishmentsCount: 0, actionsCount: 0 };
+    return { dayDate: '', punishmentsCount: 0, actionsCount: 0 };
 }
 
 export const DailyModerationPoint: MessageFns<DailyModerationPoint> = {
-  encode(message: DailyModerationPoint, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.dayDate !== "") {
-      writer.uint32(10).string(message.dayDate);
-    }
-    if (message.punishmentsCount !== 0) {
-      writer.uint32(16).int32(message.punishmentsCount);
-    }
-    if (message.actionsCount !== 0) {
-      writer.uint32(24).int32(message.actionsCount);
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): DailyModerationPoint {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-    if (previousRecursionDepth >= 100) {
-      throw new globalThis.Error("protobuf decode recursion limit exceeded");
-    }
-    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-    try {
-      const end = length === undefined ? reader.len : reader.pos + length;
-      const message = createBaseDailyModerationPoint();
-      while (reader.pos < end) {
-        const tag = reader.uint32();
-        switch (tag >>> 3) {
-          case 1: {
-            if (tag !== 10) {
-              break;
-            }
-
-            message.dayDate = reader.string();
-            continue;
-          }
-          case 2: {
-            if (tag !== 16) {
-              break;
-            }
-
-            message.punishmentsCount = reader.int32();
-            continue;
-          }
-          case 3: {
-            if (tag !== 24) {
-              break;
-            }
-
-            message.actionsCount = reader.int32();
-            continue;
-          }
+    encode(message: DailyModerationPoint, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+        if (message.dayDate !== '') {
+            writer.uint32(10).string(message.dayDate);
         }
-        if ((tag & 7) === 4 || tag === 0) {
-          break;
+        if (message.punishmentsCount !== 0) {
+            writer.uint32(16).int32(message.punishmentsCount);
         }
-        reader.skip(tag & 7);
-      }
-      return message;
-    } finally {
-      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-    }
-  },
+        if (message.actionsCount !== 0) {
+            writer.uint32(24).int32(message.actionsCount);
+        }
+        return writer;
+    },
 
-  fromJSON(object: any): DailyModerationPoint {
-    return {
-      dayDate: isSet(object.dayDate)
-        ? globalThis.String(object.dayDate)
-        : isSet(object.day_date)
-        ? globalThis.String(object.day_date)
-        : "",
-      punishmentsCount: isSet(object.punishmentsCount)
-        ? globalThis.Number(object.punishmentsCount)
-        : isSet(object.punishments_count)
-        ? globalThis.Number(object.punishments_count)
-        : 0,
-      actionsCount: isSet(object.actionsCount)
-        ? globalThis.Number(object.actionsCount)
-        : isSet(object.actions_count)
-        ? globalThis.Number(object.actions_count)
-        : 0,
-    };
-  },
+    decode(input: BinaryReader | Uint8Array, length?: number): DailyModerationPoint {
+        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+        if (previousRecursionDepth >= 100) {
+            throw new globalThis.Error('protobuf decode recursion limit exceeded');
+        }
+        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+        try {
+            const end = length === undefined ? reader.len : reader.pos + length;
+            const message = createBaseDailyModerationPoint();
+            while (reader.pos < end) {
+                const tag = reader.uint32();
+                switch (tag >>> 3) {
+                    case 1: {
+                        if (tag !== 10) {
+                            break;
+                        }
 
-  toJSON(message: DailyModerationPoint): unknown {
-    const obj: any = {};
-    if (message.dayDate !== "") {
-      obj.dayDate = message.dayDate;
-    }
-    if (message.punishmentsCount !== 0) {
-      obj.punishmentsCount = Math.round(message.punishmentsCount);
-    }
-    if (message.actionsCount !== 0) {
-      obj.actionsCount = Math.round(message.actionsCount);
-    }
-    return obj;
-  },
+                        message.dayDate = reader.string();
+                        continue;
+                    }
+                    case 2: {
+                        if (tag !== 16) {
+                            break;
+                        }
 
-  create<I extends Exact<DeepPartial<DailyModerationPoint>, I>>(base?: I): DailyModerationPoint {
-    return DailyModerationPoint.fromPartial(base ?? ({} as any));
-  },
-  fromPartial<I extends Exact<DeepPartial<DailyModerationPoint>, I>>(object: I): DailyModerationPoint {
-    const message = createBaseDailyModerationPoint();
-    message.dayDate = object.dayDate ?? "";
-    message.punishmentsCount = object.punishmentsCount ?? 0;
-    message.actionsCount = object.actionsCount ?? 0;
-    return message;
-  },
+                        message.punishmentsCount = reader.int32();
+                        continue;
+                    }
+                    case 3: {
+                        if (tag !== 24) {
+                            break;
+                        }
+
+                        message.actionsCount = reader.int32();
+                        continue;
+                    }
+                }
+                if ((tag & 7) === 4 || tag === 0) {
+                    break;
+                }
+                reader.skip(tag & 7);
+            }
+            return message;
+        } finally {
+            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+        }
+    },
+
+    fromJSON(object: any): DailyModerationPoint {
+        return {
+            dayDate: isSet(object.dayDate)
+                ? globalThis.String(object.dayDate)
+                : isSet(object.day_date)
+                  ? globalThis.String(object.day_date)
+                  : '',
+            punishmentsCount: isSet(object.punishmentsCount)
+                ? globalThis.Number(object.punishmentsCount)
+                : isSet(object.punishments_count)
+                  ? globalThis.Number(object.punishments_count)
+                  : 0,
+            actionsCount: isSet(object.actionsCount)
+                ? globalThis.Number(object.actionsCount)
+                : isSet(object.actions_count)
+                  ? globalThis.Number(object.actions_count)
+                  : 0,
+        };
+    },
+
+    toJSON(message: DailyModerationPoint): unknown {
+        const obj: any = {};
+        if (message.dayDate !== '') {
+            obj.dayDate = message.dayDate;
+        }
+        if (message.punishmentsCount !== 0) {
+            obj.punishmentsCount = Math.round(message.punishmentsCount);
+        }
+        if (message.actionsCount !== 0) {
+            obj.actionsCount = Math.round(message.actionsCount);
+        }
+        return obj;
+    },
+
+    create<I extends Exact<DeepPartial<DailyModerationPoint>, I>>(base?: I): DailyModerationPoint {
+        return DailyModerationPoint.fromPartial(base ?? ({} as any));
+    },
+    fromPartial<I extends Exact<DeepPartial<DailyModerationPoint>, I>>(object: I): DailyModerationPoint {
+        const message = createBaseDailyModerationPoint();
+        message.dayDate = object.dayDate ?? '';
+        message.punishmentsCount = object.punishmentsCount ?? 0;
+        message.actionsCount = object.actionsCount ?? 0;
+        return message;
+    },
 };
 
 function createBaseStaffActivityEntry(): StaffActivityEntry {
-  return { staff: undefined, staffName: "", punishmentsIssued: 0, pardonsIssued: 0, actionsLogged: 0 };
+    return { staff: undefined, staffName: '', punishmentsIssued: 0, pardonsIssued: 0, actionsLogged: 0 };
 }
 
 export const StaffActivityEntry: MessageFns<StaffActivityEntry> = {
-  encode(message: StaffActivityEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.staff !== undefined) {
-      ActionPlayer.encode(message.staff, writer.uint32(10).fork()).join();
-    }
-    if (message.staffName !== "") {
-      writer.uint32(18).string(message.staffName);
-    }
-    if (message.punishmentsIssued !== 0) {
-      writer.uint32(24).int32(message.punishmentsIssued);
-    }
-    if (message.pardonsIssued !== 0) {
-      writer.uint32(32).int32(message.pardonsIssued);
-    }
-    if (message.actionsLogged !== 0) {
-      writer.uint32(40).int32(message.actionsLogged);
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): StaffActivityEntry {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-    if (previousRecursionDepth >= 100) {
-      throw new globalThis.Error("protobuf decode recursion limit exceeded");
-    }
-    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-    try {
-      const end = length === undefined ? reader.len : reader.pos + length;
-      const message = createBaseStaffActivityEntry();
-      while (reader.pos < end) {
-        const tag = reader.uint32();
-        switch (tag >>> 3) {
-          case 1: {
-            if (tag !== 10) {
-              break;
-            }
-
-            message.staff = ActionPlayer.decode(reader, reader.uint32());
-            continue;
-          }
-          case 2: {
-            if (tag !== 18) {
-              break;
-            }
-
-            message.staffName = reader.string();
-            continue;
-          }
-          case 3: {
-            if (tag !== 24) {
-              break;
-            }
-
-            message.punishmentsIssued = reader.int32();
-            continue;
-          }
-          case 4: {
-            if (tag !== 32) {
-              break;
-            }
-
-            message.pardonsIssued = reader.int32();
-            continue;
-          }
-          case 5: {
-            if (tag !== 40) {
-              break;
-            }
-
-            message.actionsLogged = reader.int32();
-            continue;
-          }
+    encode(message: StaffActivityEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+        if (message.staff !== undefined) {
+            ActionPlayer.encode(message.staff, writer.uint32(10).fork()).join();
         }
-        if ((tag & 7) === 4 || tag === 0) {
-          break;
+        if (message.staffName !== '') {
+            writer.uint32(18).string(message.staffName);
         }
-        reader.skip(tag & 7);
-      }
-      return message;
-    } finally {
-      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-    }
-  },
+        if (message.punishmentsIssued !== 0) {
+            writer.uint32(24).int32(message.punishmentsIssued);
+        }
+        if (message.pardonsIssued !== 0) {
+            writer.uint32(32).int32(message.pardonsIssued);
+        }
+        if (message.actionsLogged !== 0) {
+            writer.uint32(40).int32(message.actionsLogged);
+        }
+        return writer;
+    },
 
-  fromJSON(object: any): StaffActivityEntry {
-    return {
-      staff: isSet(object.staff) ? ActionPlayer.fromJSON(object.staff) : undefined,
-      staffName: isSet(object.staffName)
-        ? globalThis.String(object.staffName)
-        : isSet(object.staff_name)
-        ? globalThis.String(object.staff_name)
-        : "",
-      punishmentsIssued: isSet(object.punishmentsIssued)
-        ? globalThis.Number(object.punishmentsIssued)
-        : isSet(object.punishments_issued)
-        ? globalThis.Number(object.punishments_issued)
-        : 0,
-      pardonsIssued: isSet(object.pardonsIssued)
-        ? globalThis.Number(object.pardonsIssued)
-        : isSet(object.pardons_issued)
-        ? globalThis.Number(object.pardons_issued)
-        : 0,
-      actionsLogged: isSet(object.actionsLogged)
-        ? globalThis.Number(object.actionsLogged)
-        : isSet(object.actions_logged)
-        ? globalThis.Number(object.actions_logged)
-        : 0,
-    };
-  },
+    decode(input: BinaryReader | Uint8Array, length?: number): StaffActivityEntry {
+        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+        if (previousRecursionDepth >= 100) {
+            throw new globalThis.Error('protobuf decode recursion limit exceeded');
+        }
+        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+        try {
+            const end = length === undefined ? reader.len : reader.pos + length;
+            const message = createBaseStaffActivityEntry();
+            while (reader.pos < end) {
+                const tag = reader.uint32();
+                switch (tag >>> 3) {
+                    case 1: {
+                        if (tag !== 10) {
+                            break;
+                        }
 
-  toJSON(message: StaffActivityEntry): unknown {
-    const obj: any = {};
-    if (message.staff !== undefined) {
-      obj.staff = ActionPlayer.toJSON(message.staff);
-    }
-    if (message.staffName !== "") {
-      obj.staffName = message.staffName;
-    }
-    if (message.punishmentsIssued !== 0) {
-      obj.punishmentsIssued = Math.round(message.punishmentsIssued);
-    }
-    if (message.pardonsIssued !== 0) {
-      obj.pardonsIssued = Math.round(message.pardonsIssued);
-    }
-    if (message.actionsLogged !== 0) {
-      obj.actionsLogged = Math.round(message.actionsLogged);
-    }
-    return obj;
-  },
+                        message.staff = ActionPlayer.decode(reader, reader.uint32());
+                        continue;
+                    }
+                    case 2: {
+                        if (tag !== 18) {
+                            break;
+                        }
 
-  create<I extends Exact<DeepPartial<StaffActivityEntry>, I>>(base?: I): StaffActivityEntry {
-    return StaffActivityEntry.fromPartial(base ?? ({} as any));
-  },
-  fromPartial<I extends Exact<DeepPartial<StaffActivityEntry>, I>>(object: I): StaffActivityEntry {
-    const message = createBaseStaffActivityEntry();
-    message.staff = (object.staff !== undefined && object.staff !== null)
-      ? ActionPlayer.fromPartial(object.staff)
-      : undefined;
-    message.staffName = object.staffName ?? "";
-    message.punishmentsIssued = object.punishmentsIssued ?? 0;
-    message.pardonsIssued = object.pardonsIssued ?? 0;
-    message.actionsLogged = object.actionsLogged ?? 0;
-    return message;
-  },
+                        message.staffName = reader.string();
+                        continue;
+                    }
+                    case 3: {
+                        if (tag !== 24) {
+                            break;
+                        }
+
+                        message.punishmentsIssued = reader.int32();
+                        continue;
+                    }
+                    case 4: {
+                        if (tag !== 32) {
+                            break;
+                        }
+
+                        message.pardonsIssued = reader.int32();
+                        continue;
+                    }
+                    case 5: {
+                        if (tag !== 40) {
+                            break;
+                        }
+
+                        message.actionsLogged = reader.int32();
+                        continue;
+                    }
+                }
+                if ((tag & 7) === 4 || tag === 0) {
+                    break;
+                }
+                reader.skip(tag & 7);
+            }
+            return message;
+        } finally {
+            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+        }
+    },
+
+    fromJSON(object: any): StaffActivityEntry {
+        return {
+            staff: isSet(object.staff) ? ActionPlayer.fromJSON(object.staff) : undefined,
+            staffName: isSet(object.staffName)
+                ? globalThis.String(object.staffName)
+                : isSet(object.staff_name)
+                  ? globalThis.String(object.staff_name)
+                  : '',
+            punishmentsIssued: isSet(object.punishmentsIssued)
+                ? globalThis.Number(object.punishmentsIssued)
+                : isSet(object.punishments_issued)
+                  ? globalThis.Number(object.punishments_issued)
+                  : 0,
+            pardonsIssued: isSet(object.pardonsIssued)
+                ? globalThis.Number(object.pardonsIssued)
+                : isSet(object.pardons_issued)
+                  ? globalThis.Number(object.pardons_issued)
+                  : 0,
+            actionsLogged: isSet(object.actionsLogged)
+                ? globalThis.Number(object.actionsLogged)
+                : isSet(object.actions_logged)
+                  ? globalThis.Number(object.actions_logged)
+                  : 0,
+        };
+    },
+
+    toJSON(message: StaffActivityEntry): unknown {
+        const obj: any = {};
+        if (message.staff !== undefined) {
+            obj.staff = ActionPlayer.toJSON(message.staff);
+        }
+        if (message.staffName !== '') {
+            obj.staffName = message.staffName;
+        }
+        if (message.punishmentsIssued !== 0) {
+            obj.punishmentsIssued = Math.round(message.punishmentsIssued);
+        }
+        if (message.pardonsIssued !== 0) {
+            obj.pardonsIssued = Math.round(message.pardonsIssued);
+        }
+        if (message.actionsLogged !== 0) {
+            obj.actionsLogged = Math.round(message.actionsLogged);
+        }
+        return obj;
+    },
+
+    create<I extends Exact<DeepPartial<StaffActivityEntry>, I>>(base?: I): StaffActivityEntry {
+        return StaffActivityEntry.fromPartial(base ?? ({} as any));
+    },
+    fromPartial<I extends Exact<DeepPartial<StaffActivityEntry>, I>>(object: I): StaffActivityEntry {
+        const message = createBaseStaffActivityEntry();
+        message.staff =
+            object.staff !== undefined && object.staff !== null ? ActionPlayer.fromPartial(object.staff) : undefined;
+        message.staffName = object.staffName ?? '';
+        message.punishmentsIssued = object.punishmentsIssued ?? 0;
+        message.pardonsIssued = object.pardonsIssued ?? 0;
+        message.actionsLogged = object.actionsLogged ?? 0;
+        return message;
+    },
 };
 
 function createBaseTopPlayersQueryRequest(): TopPlayersQueryRequest {
-  return { fromTimestamp: undefined, toTimestamp: undefined, searchQuery: undefined, sortBy: 0, page: 0, pageSize: 0 };
+    return {
+        fromTimestamp: undefined,
+        toTimestamp: undefined,
+        searchQuery: undefined,
+        sortBy: 0,
+        page: 0,
+        pageSize: 0,
+    };
 }
 
 export const TopPlayersQueryRequest: MessageFns<TopPlayersQueryRequest> = {
-  encode(message: TopPlayersQueryRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.fromTimestamp !== undefined) {
-      writer.uint32(8).int64(message.fromTimestamp);
-    }
-    if (message.toTimestamp !== undefined) {
-      writer.uint32(16).int64(message.toTimestamp);
-    }
-    if (message.searchQuery !== undefined) {
-      writer.uint32(26).string(message.searchQuery);
-    }
-    if (message.sortBy !== 0) {
-      writer.uint32(32).int32(message.sortBy);
-    }
-    if (message.page !== 0) {
-      writer.uint32(40).int32(message.page);
-    }
-    if (message.pageSize !== 0) {
-      writer.uint32(48).int32(message.pageSize);
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): TopPlayersQueryRequest {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-    if (previousRecursionDepth >= 100) {
-      throw new globalThis.Error("protobuf decode recursion limit exceeded");
-    }
-    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-    try {
-      const end = length === undefined ? reader.len : reader.pos + length;
-      const message = createBaseTopPlayersQueryRequest();
-      while (reader.pos < end) {
-        const tag = reader.uint32();
-        switch (tag >>> 3) {
-          case 1: {
-            if (tag !== 8) {
-              break;
-            }
-
-            message.fromTimestamp = longToNumber(reader.int64());
-            continue;
-          }
-          case 2: {
-            if (tag !== 16) {
-              break;
-            }
-
-            message.toTimestamp = longToNumber(reader.int64());
-            continue;
-          }
-          case 3: {
-            if (tag !== 26) {
-              break;
-            }
-
-            message.searchQuery = reader.string();
-            continue;
-          }
-          case 4: {
-            if (tag !== 32) {
-              break;
-            }
-
-            message.sortBy = reader.int32() as any;
-            continue;
-          }
-          case 5: {
-            if (tag !== 40) {
-              break;
-            }
-
-            message.page = reader.int32();
-            continue;
-          }
-          case 6: {
-            if (tag !== 48) {
-              break;
-            }
-
-            message.pageSize = reader.int32();
-            continue;
-          }
+    encode(message: TopPlayersQueryRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+        if (message.fromTimestamp !== undefined) {
+            writer.uint32(8).int64(message.fromTimestamp);
         }
-        if ((tag & 7) === 4 || tag === 0) {
-          break;
+        if (message.toTimestamp !== undefined) {
+            writer.uint32(16).int64(message.toTimestamp);
         }
-        reader.skip(tag & 7);
-      }
-      return message;
-    } finally {
-      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-    }
-  },
+        if (message.searchQuery !== undefined) {
+            writer.uint32(26).string(message.searchQuery);
+        }
+        if (message.sortBy !== 0) {
+            writer.uint32(32).int32(message.sortBy);
+        }
+        if (message.page !== 0) {
+            writer.uint32(40).int32(message.page);
+        }
+        if (message.pageSize !== 0) {
+            writer.uint32(48).int32(message.pageSize);
+        }
+        return writer;
+    },
 
-  fromJSON(object: any): TopPlayersQueryRequest {
-    return {
-      fromTimestamp: isSet(object.fromTimestamp)
-        ? globalThis.Number(object.fromTimestamp)
-        : isSet(object.from_timestamp)
-        ? globalThis.Number(object.from_timestamp)
-        : undefined,
-      toTimestamp: isSet(object.toTimestamp)
-        ? globalThis.Number(object.toTimestamp)
-        : isSet(object.to_timestamp)
-        ? globalThis.Number(object.to_timestamp)
-        : undefined,
-      searchQuery: isSet(object.searchQuery)
-        ? globalThis.String(object.searchQuery)
-        : isSet(object.search_query)
-        ? globalThis.String(object.search_query)
-        : undefined,
-      sortBy: isSet(object.sortBy)
-        ? topPlayersSortByFromJSON(object.sortBy)
-        : isSet(object.sort_by)
-        ? topPlayersSortByFromJSON(object.sort_by)
-        : 0,
-      page: isSet(object.page) ? globalThis.Number(object.page) : 0,
-      pageSize: isSet(object.pageSize)
-        ? globalThis.Number(object.pageSize)
-        : isSet(object.page_size)
-        ? globalThis.Number(object.page_size)
-        : 0,
-    };
-  },
+    decode(input: BinaryReader | Uint8Array, length?: number): TopPlayersQueryRequest {
+        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+        if (previousRecursionDepth >= 100) {
+            throw new globalThis.Error('protobuf decode recursion limit exceeded');
+        }
+        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+        try {
+            const end = length === undefined ? reader.len : reader.pos + length;
+            const message = createBaseTopPlayersQueryRequest();
+            while (reader.pos < end) {
+                const tag = reader.uint32();
+                switch (tag >>> 3) {
+                    case 1: {
+                        if (tag !== 8) {
+                            break;
+                        }
 
-  toJSON(message: TopPlayersQueryRequest): unknown {
-    const obj: any = {};
-    if (message.fromTimestamp !== undefined) {
-      obj.fromTimestamp = Math.round(message.fromTimestamp);
-    }
-    if (message.toTimestamp !== undefined) {
-      obj.toTimestamp = Math.round(message.toTimestamp);
-    }
-    if (message.searchQuery !== undefined) {
-      obj.searchQuery = message.searchQuery;
-    }
-    if (message.sortBy !== 0) {
-      obj.sortBy = topPlayersSortByToJSON(message.sortBy);
-    }
-    if (message.page !== 0) {
-      obj.page = Math.round(message.page);
-    }
-    if (message.pageSize !== 0) {
-      obj.pageSize = Math.round(message.pageSize);
-    }
-    return obj;
-  },
+                        message.fromTimestamp = longToNumber(reader.int64());
+                        continue;
+                    }
+                    case 2: {
+                        if (tag !== 16) {
+                            break;
+                        }
 
-  create<I extends Exact<DeepPartial<TopPlayersQueryRequest>, I>>(base?: I): TopPlayersQueryRequest {
-    return TopPlayersQueryRequest.fromPartial(base ?? ({} as any));
-  },
-  fromPartial<I extends Exact<DeepPartial<TopPlayersQueryRequest>, I>>(object: I): TopPlayersQueryRequest {
-    const message = createBaseTopPlayersQueryRequest();
-    message.fromTimestamp = object.fromTimestamp ?? undefined;
-    message.toTimestamp = object.toTimestamp ?? undefined;
-    message.searchQuery = object.searchQuery ?? undefined;
-    message.sortBy = object.sortBy ?? 0;
-    message.page = object.page ?? 0;
-    message.pageSize = object.pageSize ?? 0;
-    return message;
-  },
+                        message.toTimestamp = longToNumber(reader.int64());
+                        continue;
+                    }
+                    case 3: {
+                        if (tag !== 26) {
+                            break;
+                        }
+
+                        message.searchQuery = reader.string();
+                        continue;
+                    }
+                    case 4: {
+                        if (tag !== 32) {
+                            break;
+                        }
+
+                        message.sortBy = reader.int32() as any;
+                        continue;
+                    }
+                    case 5: {
+                        if (tag !== 40) {
+                            break;
+                        }
+
+                        message.page = reader.int32();
+                        continue;
+                    }
+                    case 6: {
+                        if (tag !== 48) {
+                            break;
+                        }
+
+                        message.pageSize = reader.int32();
+                        continue;
+                    }
+                }
+                if ((tag & 7) === 4 || tag === 0) {
+                    break;
+                }
+                reader.skip(tag & 7);
+            }
+            return message;
+        } finally {
+            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+        }
+    },
+
+    fromJSON(object: any): TopPlayersQueryRequest {
+        return {
+            fromTimestamp: isSet(object.fromTimestamp)
+                ? globalThis.Number(object.fromTimestamp)
+                : isSet(object.from_timestamp)
+                  ? globalThis.Number(object.from_timestamp)
+                  : undefined,
+            toTimestamp: isSet(object.toTimestamp)
+                ? globalThis.Number(object.toTimestamp)
+                : isSet(object.to_timestamp)
+                  ? globalThis.Number(object.to_timestamp)
+                  : undefined,
+            searchQuery: isSet(object.searchQuery)
+                ? globalThis.String(object.searchQuery)
+                : isSet(object.search_query)
+                  ? globalThis.String(object.search_query)
+                  : undefined,
+            sortBy: isSet(object.sortBy)
+                ? topPlayersSortByFromJSON(object.sortBy)
+                : isSet(object.sort_by)
+                  ? topPlayersSortByFromJSON(object.sort_by)
+                  : 0,
+            page: isSet(object.page) ? globalThis.Number(object.page) : 0,
+            pageSize: isSet(object.pageSize)
+                ? globalThis.Number(object.pageSize)
+                : isSet(object.page_size)
+                  ? globalThis.Number(object.page_size)
+                  : 0,
+        };
+    },
+
+    toJSON(message: TopPlayersQueryRequest): unknown {
+        const obj: any = {};
+        if (message.fromTimestamp !== undefined) {
+            obj.fromTimestamp = Math.round(message.fromTimestamp);
+        }
+        if (message.toTimestamp !== undefined) {
+            obj.toTimestamp = Math.round(message.toTimestamp);
+        }
+        if (message.searchQuery !== undefined) {
+            obj.searchQuery = message.searchQuery;
+        }
+        if (message.sortBy !== 0) {
+            obj.sortBy = topPlayersSortByToJSON(message.sortBy);
+        }
+        if (message.page !== 0) {
+            obj.page = Math.round(message.page);
+        }
+        if (message.pageSize !== 0) {
+            obj.pageSize = Math.round(message.pageSize);
+        }
+        return obj;
+    },
+
+    create<I extends Exact<DeepPartial<TopPlayersQueryRequest>, I>>(base?: I): TopPlayersQueryRequest {
+        return TopPlayersQueryRequest.fromPartial(base ?? ({} as any));
+    },
+    fromPartial<I extends Exact<DeepPartial<TopPlayersQueryRequest>, I>>(object: I): TopPlayersQueryRequest {
+        const message = createBaseTopPlayersQueryRequest();
+        message.fromTimestamp = object.fromTimestamp ?? undefined;
+        message.toTimestamp = object.toTimestamp ?? undefined;
+        message.searchQuery = object.searchQuery ?? undefined;
+        message.sortBy = object.sortBy ?? 0;
+        message.page = object.page ?? 0;
+        message.pageSize = object.pageSize ?? 0;
+        return message;
+    },
 };
 
 function createBaseTopPlayersQueryResponse(): TopPlayersQueryResponse {
-  return { players: [], pagination: undefined, totalPlaytimeSeconds: 0, totalSessions: 0 };
+    return { players: [], pagination: undefined, totalPlaytimeSeconds: 0, totalSessions: 0 };
 }
 
 export const TopPlayersQueryResponse: MessageFns<TopPlayersQueryResponse> = {
-  encode(message: TopPlayersQueryResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    for (const v of message.players) {
-      TopPlayerEntry.encode(v!, writer.uint32(10).fork()).join();
-    }
-    if (message.pagination !== undefined) {
-      Pagination.encode(message.pagination, writer.uint32(18).fork()).join();
-    }
-    if (message.totalPlaytimeSeconds !== 0) {
-      writer.uint32(24).int64(message.totalPlaytimeSeconds);
-    }
-    if (message.totalSessions !== 0) {
-      writer.uint32(32).int32(message.totalSessions);
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): TopPlayersQueryResponse {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-    if (previousRecursionDepth >= 100) {
-      throw new globalThis.Error("protobuf decode recursion limit exceeded");
-    }
-    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-    try {
-      const end = length === undefined ? reader.len : reader.pos + length;
-      const message = createBaseTopPlayersQueryResponse();
-      while (reader.pos < end) {
-        const tag = reader.uint32();
-        switch (tag >>> 3) {
-          case 1: {
-            if (tag !== 10) {
-              break;
-            }
-
-            message.players.push(TopPlayerEntry.decode(reader, reader.uint32()));
-            continue;
-          }
-          case 2: {
-            if (tag !== 18) {
-              break;
-            }
-
-            message.pagination = Pagination.decode(reader, reader.uint32());
-            continue;
-          }
-          case 3: {
-            if (tag !== 24) {
-              break;
-            }
-
-            message.totalPlaytimeSeconds = longToNumber(reader.int64());
-            continue;
-          }
-          case 4: {
-            if (tag !== 32) {
-              break;
-            }
-
-            message.totalSessions = reader.int32();
-            continue;
-          }
+    encode(message: TopPlayersQueryResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+        for (const v of message.players) {
+            TopPlayerEntry.encode(v!, writer.uint32(10).fork()).join();
         }
-        if ((tag & 7) === 4 || tag === 0) {
-          break;
+        if (message.pagination !== undefined) {
+            Pagination.encode(message.pagination, writer.uint32(18).fork()).join();
         }
-        reader.skip(tag & 7);
-      }
-      return message;
-    } finally {
-      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-    }
-  },
+        if (message.totalPlaytimeSeconds !== 0) {
+            writer.uint32(24).int64(message.totalPlaytimeSeconds);
+        }
+        if (message.totalSessions !== 0) {
+            writer.uint32(32).int32(message.totalSessions);
+        }
+        return writer;
+    },
 
-  fromJSON(object: any): TopPlayersQueryResponse {
-    return {
-      players: globalThis.Array.isArray(object?.players)
-        ? object.players.map((e: any) => TopPlayerEntry.fromJSON(e))
-        : [],
-      pagination: isSet(object.pagination) ? Pagination.fromJSON(object.pagination) : undefined,
-      totalPlaytimeSeconds: isSet(object.totalPlaytimeSeconds)
-        ? globalThis.Number(object.totalPlaytimeSeconds)
-        : isSet(object.total_playtime_seconds)
-        ? globalThis.Number(object.total_playtime_seconds)
-        : 0,
-      totalSessions: isSet(object.totalSessions)
-        ? globalThis.Number(object.totalSessions)
-        : isSet(object.total_sessions)
-        ? globalThis.Number(object.total_sessions)
-        : 0,
-    };
-  },
+    decode(input: BinaryReader | Uint8Array, length?: number): TopPlayersQueryResponse {
+        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+        if (previousRecursionDepth >= 100) {
+            throw new globalThis.Error('protobuf decode recursion limit exceeded');
+        }
+        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+        try {
+            const end = length === undefined ? reader.len : reader.pos + length;
+            const message = createBaseTopPlayersQueryResponse();
+            while (reader.pos < end) {
+                const tag = reader.uint32();
+                switch (tag >>> 3) {
+                    case 1: {
+                        if (tag !== 10) {
+                            break;
+                        }
 
-  toJSON(message: TopPlayersQueryResponse): unknown {
-    const obj: any = {};
-    if (message.players?.length) {
-      obj.players = message.players.map((e) => TopPlayerEntry.toJSON(e));
-    }
-    if (message.pagination !== undefined) {
-      obj.pagination = Pagination.toJSON(message.pagination);
-    }
-    if (message.totalPlaytimeSeconds !== 0) {
-      obj.totalPlaytimeSeconds = Math.round(message.totalPlaytimeSeconds);
-    }
-    if (message.totalSessions !== 0) {
-      obj.totalSessions = Math.round(message.totalSessions);
-    }
-    return obj;
-  },
+                        message.players.push(TopPlayerEntry.decode(reader, reader.uint32()));
+                        continue;
+                    }
+                    case 2: {
+                        if (tag !== 18) {
+                            break;
+                        }
 
-  create<I extends Exact<DeepPartial<TopPlayersQueryResponse>, I>>(base?: I): TopPlayersQueryResponse {
-    return TopPlayersQueryResponse.fromPartial(base ?? ({} as any));
-  },
-  fromPartial<I extends Exact<DeepPartial<TopPlayersQueryResponse>, I>>(object: I): TopPlayersQueryResponse {
-    const message = createBaseTopPlayersQueryResponse();
-    message.players = object.players?.map((e) => TopPlayerEntry.fromPartial(e)) || [];
-    message.pagination = (object.pagination !== undefined && object.pagination !== null)
-      ? Pagination.fromPartial(object.pagination)
-      : undefined;
-    message.totalPlaytimeSeconds = object.totalPlaytimeSeconds ?? 0;
-    message.totalSessions = object.totalSessions ?? 0;
-    return message;
-  },
+                        message.pagination = Pagination.decode(reader, reader.uint32());
+                        continue;
+                    }
+                    case 3: {
+                        if (tag !== 24) {
+                            break;
+                        }
+
+                        message.totalPlaytimeSeconds = longToNumber(reader.int64());
+                        continue;
+                    }
+                    case 4: {
+                        if (tag !== 32) {
+                            break;
+                        }
+
+                        message.totalSessions = reader.int32();
+                        continue;
+                    }
+                }
+                if ((tag & 7) === 4 || tag === 0) {
+                    break;
+                }
+                reader.skip(tag & 7);
+            }
+            return message;
+        } finally {
+            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+        }
+    },
+
+    fromJSON(object: any): TopPlayersQueryResponse {
+        return {
+            players: globalThis.Array.isArray(object?.players)
+                ? object.players.map((e: any) => TopPlayerEntry.fromJSON(e))
+                : [],
+            pagination: isSet(object.pagination) ? Pagination.fromJSON(object.pagination) : undefined,
+            totalPlaytimeSeconds: isSet(object.totalPlaytimeSeconds)
+                ? globalThis.Number(object.totalPlaytimeSeconds)
+                : isSet(object.total_playtime_seconds)
+                  ? globalThis.Number(object.total_playtime_seconds)
+                  : 0,
+            totalSessions: isSet(object.totalSessions)
+                ? globalThis.Number(object.totalSessions)
+                : isSet(object.total_sessions)
+                  ? globalThis.Number(object.total_sessions)
+                  : 0,
+        };
+    },
+
+    toJSON(message: TopPlayersQueryResponse): unknown {
+        const obj: any = {};
+        if (message.players?.length) {
+            obj.players = message.players.map((e) => TopPlayerEntry.toJSON(e));
+        }
+        if (message.pagination !== undefined) {
+            obj.pagination = Pagination.toJSON(message.pagination);
+        }
+        if (message.totalPlaytimeSeconds !== 0) {
+            obj.totalPlaytimeSeconds = Math.round(message.totalPlaytimeSeconds);
+        }
+        if (message.totalSessions !== 0) {
+            obj.totalSessions = Math.round(message.totalSessions);
+        }
+        return obj;
+    },
+
+    create<I extends Exact<DeepPartial<TopPlayersQueryResponse>, I>>(base?: I): TopPlayersQueryResponse {
+        return TopPlayersQueryResponse.fromPartial(base ?? ({} as any));
+    },
+    fromPartial<I extends Exact<DeepPartial<TopPlayersQueryResponse>, I>>(object: I): TopPlayersQueryResponse {
+        const message = createBaseTopPlayersQueryResponse();
+        message.players = object.players?.map((e) => TopPlayerEntry.fromPartial(e)) || [];
+        message.pagination =
+            object.pagination !== undefined && object.pagination !== null
+                ? Pagination.fromPartial(object.pagination)
+                : undefined;
+        message.totalPlaytimeSeconds = object.totalPlaytimeSeconds ?? 0;
+        message.totalSessions = object.totalSessions ?? 0;
+        return message;
+    },
 };
 
 function createBaseActivityInsightsQueryRequest(): ActivityInsightsQueryRequest {
-  return { serverName: undefined, fromTimestamp: undefined, toTimestamp: undefined, timezone: undefined };
+    return { serverName: undefined, fromTimestamp: undefined, toTimestamp: undefined, timezone: undefined };
 }
 
 export const ActivityInsightsQueryRequest: MessageFns<ActivityInsightsQueryRequest> = {
-  encode(message: ActivityInsightsQueryRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.serverName !== undefined) {
-      writer.uint32(10).string(message.serverName);
-    }
-    if (message.fromTimestamp !== undefined) {
-      writer.uint32(16).int64(message.fromTimestamp);
-    }
-    if (message.toTimestamp !== undefined) {
-      writer.uint32(24).int64(message.toTimestamp);
-    }
-    if (message.timezone !== undefined) {
-      writer.uint32(34).string(message.timezone);
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): ActivityInsightsQueryRequest {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-    if (previousRecursionDepth >= 100) {
-      throw new globalThis.Error("protobuf decode recursion limit exceeded");
-    }
-    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-    try {
-      const end = length === undefined ? reader.len : reader.pos + length;
-      const message = createBaseActivityInsightsQueryRequest();
-      while (reader.pos < end) {
-        const tag = reader.uint32();
-        switch (tag >>> 3) {
-          case 1: {
-            if (tag !== 10) {
-              break;
-            }
-
-            message.serverName = reader.string();
-            continue;
-          }
-          case 2: {
-            if (tag !== 16) {
-              break;
-            }
-
-            message.fromTimestamp = longToNumber(reader.int64());
-            continue;
-          }
-          case 3: {
-            if (tag !== 24) {
-              break;
-            }
-
-            message.toTimestamp = longToNumber(reader.int64());
-            continue;
-          }
-          case 4: {
-            if (tag !== 34) {
-              break;
-            }
-
-            message.timezone = reader.string();
-            continue;
-          }
+    encode(message: ActivityInsightsQueryRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+        if (message.serverName !== undefined) {
+            writer.uint32(10).string(message.serverName);
         }
-        if ((tag & 7) === 4 || tag === 0) {
-          break;
+        if (message.fromTimestamp !== undefined) {
+            writer.uint32(16).int64(message.fromTimestamp);
         }
-        reader.skip(tag & 7);
-      }
-      return message;
-    } finally {
-      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-    }
-  },
+        if (message.toTimestamp !== undefined) {
+            writer.uint32(24).int64(message.toTimestamp);
+        }
+        if (message.timezone !== undefined) {
+            writer.uint32(34).string(message.timezone);
+        }
+        return writer;
+    },
 
-  fromJSON(object: any): ActivityInsightsQueryRequest {
-    return {
-      serverName: isSet(object.serverName)
-        ? globalThis.String(object.serverName)
-        : isSet(object.server_name)
-        ? globalThis.String(object.server_name)
-        : undefined,
-      fromTimestamp: isSet(object.fromTimestamp)
-        ? globalThis.Number(object.fromTimestamp)
-        : isSet(object.from_timestamp)
-        ? globalThis.Number(object.from_timestamp)
-        : undefined,
-      toTimestamp: isSet(object.toTimestamp)
-        ? globalThis.Number(object.toTimestamp)
-        : isSet(object.to_timestamp)
-        ? globalThis.Number(object.to_timestamp)
-        : undefined,
-      timezone: isSet(object.timezone) ? globalThis.String(object.timezone) : undefined,
-    };
-  },
+    decode(input: BinaryReader | Uint8Array, length?: number): ActivityInsightsQueryRequest {
+        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+        if (previousRecursionDepth >= 100) {
+            throw new globalThis.Error('protobuf decode recursion limit exceeded');
+        }
+        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+        try {
+            const end = length === undefined ? reader.len : reader.pos + length;
+            const message = createBaseActivityInsightsQueryRequest();
+            while (reader.pos < end) {
+                const tag = reader.uint32();
+                switch (tag >>> 3) {
+                    case 1: {
+                        if (tag !== 10) {
+                            break;
+                        }
 
-  toJSON(message: ActivityInsightsQueryRequest): unknown {
-    const obj: any = {};
-    if (message.serverName !== undefined) {
-      obj.serverName = message.serverName;
-    }
-    if (message.fromTimestamp !== undefined) {
-      obj.fromTimestamp = Math.round(message.fromTimestamp);
-    }
-    if (message.toTimestamp !== undefined) {
-      obj.toTimestamp = Math.round(message.toTimestamp);
-    }
-    if (message.timezone !== undefined) {
-      obj.timezone = message.timezone;
-    }
-    return obj;
-  },
+                        message.serverName = reader.string();
+                        continue;
+                    }
+                    case 2: {
+                        if (tag !== 16) {
+                            break;
+                        }
 
-  create<I extends Exact<DeepPartial<ActivityInsightsQueryRequest>, I>>(base?: I): ActivityInsightsQueryRequest {
-    return ActivityInsightsQueryRequest.fromPartial(base ?? ({} as any));
-  },
-  fromPartial<I extends Exact<DeepPartial<ActivityInsightsQueryRequest>, I>>(object: I): ActivityInsightsQueryRequest {
-    const message = createBaseActivityInsightsQueryRequest();
-    message.serverName = object.serverName ?? undefined;
-    message.fromTimestamp = object.fromTimestamp ?? undefined;
-    message.toTimestamp = object.toTimestamp ?? undefined;
-    message.timezone = object.timezone ?? undefined;
-    return message;
-  },
+                        message.fromTimestamp = longToNumber(reader.int64());
+                        continue;
+                    }
+                    case 3: {
+                        if (tag !== 24) {
+                            break;
+                        }
+
+                        message.toTimestamp = longToNumber(reader.int64());
+                        continue;
+                    }
+                    case 4: {
+                        if (tag !== 34) {
+                            break;
+                        }
+
+                        message.timezone = reader.string();
+                        continue;
+                    }
+                }
+                if ((tag & 7) === 4 || tag === 0) {
+                    break;
+                }
+                reader.skip(tag & 7);
+            }
+            return message;
+        } finally {
+            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+        }
+    },
+
+    fromJSON(object: any): ActivityInsightsQueryRequest {
+        return {
+            serverName: isSet(object.serverName)
+                ? globalThis.String(object.serverName)
+                : isSet(object.server_name)
+                  ? globalThis.String(object.server_name)
+                  : undefined,
+            fromTimestamp: isSet(object.fromTimestamp)
+                ? globalThis.Number(object.fromTimestamp)
+                : isSet(object.from_timestamp)
+                  ? globalThis.Number(object.from_timestamp)
+                  : undefined,
+            toTimestamp: isSet(object.toTimestamp)
+                ? globalThis.Number(object.toTimestamp)
+                : isSet(object.to_timestamp)
+                  ? globalThis.Number(object.to_timestamp)
+                  : undefined,
+            timezone: isSet(object.timezone) ? globalThis.String(object.timezone) : undefined,
+        };
+    },
+
+    toJSON(message: ActivityInsightsQueryRequest): unknown {
+        const obj: any = {};
+        if (message.serverName !== undefined) {
+            obj.serverName = message.serverName;
+        }
+        if (message.fromTimestamp !== undefined) {
+            obj.fromTimestamp = Math.round(message.fromTimestamp);
+        }
+        if (message.toTimestamp !== undefined) {
+            obj.toTimestamp = Math.round(message.toTimestamp);
+        }
+        if (message.timezone !== undefined) {
+            obj.timezone = message.timezone;
+        }
+        return obj;
+    },
+
+    create<I extends Exact<DeepPartial<ActivityInsightsQueryRequest>, I>>(base?: I): ActivityInsightsQueryRequest {
+        return ActivityInsightsQueryRequest.fromPartial(base ?? ({} as any));
+    },
+    fromPartial<I extends Exact<DeepPartial<ActivityInsightsQueryRequest>, I>>(
+        object: I
+    ): ActivityInsightsQueryRequest {
+        const message = createBaseActivityInsightsQueryRequest();
+        message.serverName = object.serverName ?? undefined;
+        message.fromTimestamp = object.fromTimestamp ?? undefined;
+        message.toTimestamp = object.toTimestamp ?? undefined;
+        message.timezone = object.timezone ?? undefined;
+        return message;
+    },
 };
 
 function createBaseActivityInsightsQueryResponse(): ActivityInsightsQueryResponse {
-  return {
-    availableServers: [],
-    currentPeriod: undefined,
-    previousPeriod: undefined,
-    heatmap: [],
-    sessionDurationBuckets: [],
-  };
+    return {
+        availableServers: [],
+        currentPeriod: undefined,
+        previousPeriod: undefined,
+        heatmap: [],
+        sessionDurationBuckets: [],
+    };
 }
 
 export const ActivityInsightsQueryResponse: MessageFns<ActivityInsightsQueryResponse> = {
-  encode(message: ActivityInsightsQueryResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    for (const v of message.availableServers) {
-      writer.uint32(10).string(v!);
-    }
-    if (message.currentPeriod !== undefined) {
-      PeriodKpiSummary.encode(message.currentPeriod, writer.uint32(18).fork()).join();
-    }
-    if (message.previousPeriod !== undefined) {
-      PeriodKpiSummary.encode(message.previousPeriod, writer.uint32(26).fork()).join();
-    }
-    for (const v of message.heatmap) {
-      HeatmapCell.encode(v!, writer.uint32(34).fork()).join();
-    }
-    for (const v of message.sessionDurationBuckets) {
-      DurationBucket.encode(v!, writer.uint32(42).fork()).join();
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): ActivityInsightsQueryResponse {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-    if (previousRecursionDepth >= 100) {
-      throw new globalThis.Error("protobuf decode recursion limit exceeded");
-    }
-    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-    try {
-      const end = length === undefined ? reader.len : reader.pos + length;
-      const message = createBaseActivityInsightsQueryResponse();
-      while (reader.pos < end) {
-        const tag = reader.uint32();
-        switch (tag >>> 3) {
-          case 1: {
-            if (tag !== 10) {
-              break;
-            }
-
-            message.availableServers.push(reader.string());
-            continue;
-          }
-          case 2: {
-            if (tag !== 18) {
-              break;
-            }
-
-            message.currentPeriod = PeriodKpiSummary.decode(reader, reader.uint32());
-            continue;
-          }
-          case 3: {
-            if (tag !== 26) {
-              break;
-            }
-
-            message.previousPeriod = PeriodKpiSummary.decode(reader, reader.uint32());
-            continue;
-          }
-          case 4: {
-            if (tag !== 34) {
-              break;
-            }
-
-            message.heatmap.push(HeatmapCell.decode(reader, reader.uint32()));
-            continue;
-          }
-          case 5: {
-            if (tag !== 42) {
-              break;
-            }
-
-            message.sessionDurationBuckets.push(DurationBucket.decode(reader, reader.uint32()));
-            continue;
-          }
+    encode(message: ActivityInsightsQueryResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+        for (const v of message.availableServers) {
+            writer.uint32(10).string(v!);
         }
-        if ((tag & 7) === 4 || tag === 0) {
-          break;
+        if (message.currentPeriod !== undefined) {
+            PeriodKpiSummary.encode(message.currentPeriod, writer.uint32(18).fork()).join();
         }
-        reader.skip(tag & 7);
-      }
-      return message;
-    } finally {
-      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-    }
-  },
+        if (message.previousPeriod !== undefined) {
+            PeriodKpiSummary.encode(message.previousPeriod, writer.uint32(26).fork()).join();
+        }
+        for (const v of message.heatmap) {
+            HeatmapCell.encode(v!, writer.uint32(34).fork()).join();
+        }
+        for (const v of message.sessionDurationBuckets) {
+            DurationBucket.encode(v!, writer.uint32(42).fork()).join();
+        }
+        return writer;
+    },
 
-  fromJSON(object: any): ActivityInsightsQueryResponse {
-    return {
-      availableServers: globalThis.Array.isArray(object?.availableServers)
-        ? object.availableServers.map((e: any) => globalThis.String(e))
-        : globalThis.Array.isArray(object?.available_servers)
-        ? object.available_servers.map((e: any) => globalThis.String(e))
-        : [],
-      currentPeriod: isSet(object.currentPeriod)
-        ? PeriodKpiSummary.fromJSON(object.currentPeriod)
-        : isSet(object.current_period)
-        ? PeriodKpiSummary.fromJSON(object.current_period)
-        : undefined,
-      previousPeriod: isSet(object.previousPeriod)
-        ? PeriodKpiSummary.fromJSON(object.previousPeriod)
-        : isSet(object.previous_period)
-        ? PeriodKpiSummary.fromJSON(object.previous_period)
-        : undefined,
-      heatmap: globalThis.Array.isArray(object?.heatmap) ? object.heatmap.map((e: any) => HeatmapCell.fromJSON(e)) : [],
-      sessionDurationBuckets: globalThis.Array.isArray(object?.sessionDurationBuckets)
-        ? object.sessionDurationBuckets.map((e: any) => DurationBucket.fromJSON(e))
-        : globalThis.Array.isArray(object?.session_duration_buckets)
-        ? object.session_duration_buckets.map((e: any) => DurationBucket.fromJSON(e))
-        : [],
-    };
-  },
+    decode(input: BinaryReader | Uint8Array, length?: number): ActivityInsightsQueryResponse {
+        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+        if (previousRecursionDepth >= 100) {
+            throw new globalThis.Error('protobuf decode recursion limit exceeded');
+        }
+        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+        try {
+            const end = length === undefined ? reader.len : reader.pos + length;
+            const message = createBaseActivityInsightsQueryResponse();
+            while (reader.pos < end) {
+                const tag = reader.uint32();
+                switch (tag >>> 3) {
+                    case 1: {
+                        if (tag !== 10) {
+                            break;
+                        }
 
-  toJSON(message: ActivityInsightsQueryResponse): unknown {
-    const obj: any = {};
-    if (message.availableServers?.length) {
-      obj.availableServers = message.availableServers;
-    }
-    if (message.currentPeriod !== undefined) {
-      obj.currentPeriod = PeriodKpiSummary.toJSON(message.currentPeriod);
-    }
-    if (message.previousPeriod !== undefined) {
-      obj.previousPeriod = PeriodKpiSummary.toJSON(message.previousPeriod);
-    }
-    if (message.heatmap?.length) {
-      obj.heatmap = message.heatmap.map((e) => HeatmapCell.toJSON(e));
-    }
-    if (message.sessionDurationBuckets?.length) {
-      obj.sessionDurationBuckets = message.sessionDurationBuckets.map((e) => DurationBucket.toJSON(e));
-    }
-    return obj;
-  },
+                        message.availableServers.push(reader.string());
+                        continue;
+                    }
+                    case 2: {
+                        if (tag !== 18) {
+                            break;
+                        }
 
-  create<I extends Exact<DeepPartial<ActivityInsightsQueryResponse>, I>>(base?: I): ActivityInsightsQueryResponse {
-    return ActivityInsightsQueryResponse.fromPartial(base ?? ({} as any));
-  },
-  fromPartial<I extends Exact<DeepPartial<ActivityInsightsQueryResponse>, I>>(
-    object: I,
-  ): ActivityInsightsQueryResponse {
-    const message = createBaseActivityInsightsQueryResponse();
-    message.availableServers = object.availableServers?.map((e) => e) || [];
-    message.currentPeriod = (object.currentPeriod !== undefined && object.currentPeriod !== null)
-      ? PeriodKpiSummary.fromPartial(object.currentPeriod)
-      : undefined;
-    message.previousPeriod = (object.previousPeriod !== undefined && object.previousPeriod !== null)
-      ? PeriodKpiSummary.fromPartial(object.previousPeriod)
-      : undefined;
-    message.heatmap = object.heatmap?.map((e) => HeatmapCell.fromPartial(e)) || [];
-    message.sessionDurationBuckets = object.sessionDurationBuckets?.map((e) => DurationBucket.fromPartial(e)) || [];
-    return message;
-  },
+                        message.currentPeriod = PeriodKpiSummary.decode(reader, reader.uint32());
+                        continue;
+                    }
+                    case 3: {
+                        if (tag !== 26) {
+                            break;
+                        }
+
+                        message.previousPeriod = PeriodKpiSummary.decode(reader, reader.uint32());
+                        continue;
+                    }
+                    case 4: {
+                        if (tag !== 34) {
+                            break;
+                        }
+
+                        message.heatmap.push(HeatmapCell.decode(reader, reader.uint32()));
+                        continue;
+                    }
+                    case 5: {
+                        if (tag !== 42) {
+                            break;
+                        }
+
+                        message.sessionDurationBuckets.push(DurationBucket.decode(reader, reader.uint32()));
+                        continue;
+                    }
+                }
+                if ((tag & 7) === 4 || tag === 0) {
+                    break;
+                }
+                reader.skip(tag & 7);
+            }
+            return message;
+        } finally {
+            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+        }
+    },
+
+    fromJSON(object: any): ActivityInsightsQueryResponse {
+        return {
+            availableServers: globalThis.Array.isArray(object?.availableServers)
+                ? object.availableServers.map((e: any) => globalThis.String(e))
+                : globalThis.Array.isArray(object?.available_servers)
+                  ? object.available_servers.map((e: any) => globalThis.String(e))
+                  : [],
+            currentPeriod: isSet(object.currentPeriod)
+                ? PeriodKpiSummary.fromJSON(object.currentPeriod)
+                : isSet(object.current_period)
+                  ? PeriodKpiSummary.fromJSON(object.current_period)
+                  : undefined,
+            previousPeriod: isSet(object.previousPeriod)
+                ? PeriodKpiSummary.fromJSON(object.previousPeriod)
+                : isSet(object.previous_period)
+                  ? PeriodKpiSummary.fromJSON(object.previous_period)
+                  : undefined,
+            heatmap: globalThis.Array.isArray(object?.heatmap)
+                ? object.heatmap.map((e: any) => HeatmapCell.fromJSON(e))
+                : [],
+            sessionDurationBuckets: globalThis.Array.isArray(object?.sessionDurationBuckets)
+                ? object.sessionDurationBuckets.map((e: any) => DurationBucket.fromJSON(e))
+                : globalThis.Array.isArray(object?.session_duration_buckets)
+                  ? object.session_duration_buckets.map((e: any) => DurationBucket.fromJSON(e))
+                  : [],
+        };
+    },
+
+    toJSON(message: ActivityInsightsQueryResponse): unknown {
+        const obj: any = {};
+        if (message.availableServers?.length) {
+            obj.availableServers = message.availableServers;
+        }
+        if (message.currentPeriod !== undefined) {
+            obj.currentPeriod = PeriodKpiSummary.toJSON(message.currentPeriod);
+        }
+        if (message.previousPeriod !== undefined) {
+            obj.previousPeriod = PeriodKpiSummary.toJSON(message.previousPeriod);
+        }
+        if (message.heatmap?.length) {
+            obj.heatmap = message.heatmap.map((e) => HeatmapCell.toJSON(e));
+        }
+        if (message.sessionDurationBuckets?.length) {
+            obj.sessionDurationBuckets = message.sessionDurationBuckets.map((e) => DurationBucket.toJSON(e));
+        }
+        return obj;
+    },
+
+    create<I extends Exact<DeepPartial<ActivityInsightsQueryResponse>, I>>(base?: I): ActivityInsightsQueryResponse {
+        return ActivityInsightsQueryResponse.fromPartial(base ?? ({} as any));
+    },
+    fromPartial<I extends Exact<DeepPartial<ActivityInsightsQueryResponse>, I>>(
+        object: I
+    ): ActivityInsightsQueryResponse {
+        const message = createBaseActivityInsightsQueryResponse();
+        message.availableServers = object.availableServers?.map((e) => e) || [];
+        message.currentPeriod =
+            object.currentPeriod !== undefined && object.currentPeriod !== null
+                ? PeriodKpiSummary.fromPartial(object.currentPeriod)
+                : undefined;
+        message.previousPeriod =
+            object.previousPeriod !== undefined && object.previousPeriod !== null
+                ? PeriodKpiSummary.fromPartial(object.previousPeriod)
+                : undefined;
+        message.heatmap = object.heatmap?.map((e) => HeatmapCell.fromPartial(e)) || [];
+        message.sessionDurationBuckets = object.sessionDurationBuckets?.map((e) => DurationBucket.fromPartial(e)) || [];
+        return message;
+    },
 };
 
 function createBaseModerationStatisticsQueryRequest(): ModerationStatisticsQueryRequest {
-  return { fromTimestamp: undefined, toTimestamp: undefined, topStaffLimit: 0 };
+    return { fromTimestamp: undefined, toTimestamp: undefined, topStaffLimit: 0 };
 }
 
 export const ModerationStatisticsQueryRequest: MessageFns<ModerationStatisticsQueryRequest> = {
-  encode(message: ModerationStatisticsQueryRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.fromTimestamp !== undefined) {
-      writer.uint32(8).int64(message.fromTimestamp);
-    }
-    if (message.toTimestamp !== undefined) {
-      writer.uint32(16).int64(message.toTimestamp);
-    }
-    if (message.topStaffLimit !== 0) {
-      writer.uint32(24).int32(message.topStaffLimit);
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): ModerationStatisticsQueryRequest {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-    if (previousRecursionDepth >= 100) {
-      throw new globalThis.Error("protobuf decode recursion limit exceeded");
-    }
-    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-    try {
-      const end = length === undefined ? reader.len : reader.pos + length;
-      const message = createBaseModerationStatisticsQueryRequest();
-      while (reader.pos < end) {
-        const tag = reader.uint32();
-        switch (tag >>> 3) {
-          case 1: {
-            if (tag !== 8) {
-              break;
-            }
-
-            message.fromTimestamp = longToNumber(reader.int64());
-            continue;
-          }
-          case 2: {
-            if (tag !== 16) {
-              break;
-            }
-
-            message.toTimestamp = longToNumber(reader.int64());
-            continue;
-          }
-          case 3: {
-            if (tag !== 24) {
-              break;
-            }
-
-            message.topStaffLimit = reader.int32();
-            continue;
-          }
+    encode(message: ModerationStatisticsQueryRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+        if (message.fromTimestamp !== undefined) {
+            writer.uint32(8).int64(message.fromTimestamp);
         }
-        if ((tag & 7) === 4 || tag === 0) {
-          break;
+        if (message.toTimestamp !== undefined) {
+            writer.uint32(16).int64(message.toTimestamp);
         }
-        reader.skip(tag & 7);
-      }
-      return message;
-    } finally {
-      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-    }
-  },
+        if (message.topStaffLimit !== 0) {
+            writer.uint32(24).int32(message.topStaffLimit);
+        }
+        return writer;
+    },
 
-  fromJSON(object: any): ModerationStatisticsQueryRequest {
-    return {
-      fromTimestamp: isSet(object.fromTimestamp)
-        ? globalThis.Number(object.fromTimestamp)
-        : isSet(object.from_timestamp)
-        ? globalThis.Number(object.from_timestamp)
-        : undefined,
-      toTimestamp: isSet(object.toTimestamp)
-        ? globalThis.Number(object.toTimestamp)
-        : isSet(object.to_timestamp)
-        ? globalThis.Number(object.to_timestamp)
-        : undefined,
-      topStaffLimit: isSet(object.topStaffLimit)
-        ? globalThis.Number(object.topStaffLimit)
-        : isSet(object.top_staff_limit)
-        ? globalThis.Number(object.top_staff_limit)
-        : 0,
-    };
-  },
+    decode(input: BinaryReader | Uint8Array, length?: number): ModerationStatisticsQueryRequest {
+        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+        if (previousRecursionDepth >= 100) {
+            throw new globalThis.Error('protobuf decode recursion limit exceeded');
+        }
+        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+        try {
+            const end = length === undefined ? reader.len : reader.pos + length;
+            const message = createBaseModerationStatisticsQueryRequest();
+            while (reader.pos < end) {
+                const tag = reader.uint32();
+                switch (tag >>> 3) {
+                    case 1: {
+                        if (tag !== 8) {
+                            break;
+                        }
 
-  toJSON(message: ModerationStatisticsQueryRequest): unknown {
-    const obj: any = {};
-    if (message.fromTimestamp !== undefined) {
-      obj.fromTimestamp = Math.round(message.fromTimestamp);
-    }
-    if (message.toTimestamp !== undefined) {
-      obj.toTimestamp = Math.round(message.toTimestamp);
-    }
-    if (message.topStaffLimit !== 0) {
-      obj.topStaffLimit = Math.round(message.topStaffLimit);
-    }
-    return obj;
-  },
+                        message.fromTimestamp = longToNumber(reader.int64());
+                        continue;
+                    }
+                    case 2: {
+                        if (tag !== 16) {
+                            break;
+                        }
 
-  create<I extends Exact<DeepPartial<ModerationStatisticsQueryRequest>, I>>(
-    base?: I,
-  ): ModerationStatisticsQueryRequest {
-    return ModerationStatisticsQueryRequest.fromPartial(base ?? ({} as any));
-  },
-  fromPartial<I extends Exact<DeepPartial<ModerationStatisticsQueryRequest>, I>>(
-    object: I,
-  ): ModerationStatisticsQueryRequest {
-    const message = createBaseModerationStatisticsQueryRequest();
-    message.fromTimestamp = object.fromTimestamp ?? undefined;
-    message.toTimestamp = object.toTimestamp ?? undefined;
-    message.topStaffLimit = object.topStaffLimit ?? 0;
-    return message;
-  },
+                        message.toTimestamp = longToNumber(reader.int64());
+                        continue;
+                    }
+                    case 3: {
+                        if (tag !== 24) {
+                            break;
+                        }
+
+                        message.topStaffLimit = reader.int32();
+                        continue;
+                    }
+                }
+                if ((tag & 7) === 4 || tag === 0) {
+                    break;
+                }
+                reader.skip(tag & 7);
+            }
+            return message;
+        } finally {
+            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+        }
+    },
+
+    fromJSON(object: any): ModerationStatisticsQueryRequest {
+        return {
+            fromTimestamp: isSet(object.fromTimestamp)
+                ? globalThis.Number(object.fromTimestamp)
+                : isSet(object.from_timestamp)
+                  ? globalThis.Number(object.from_timestamp)
+                  : undefined,
+            toTimestamp: isSet(object.toTimestamp)
+                ? globalThis.Number(object.toTimestamp)
+                : isSet(object.to_timestamp)
+                  ? globalThis.Number(object.to_timestamp)
+                  : undefined,
+            topStaffLimit: isSet(object.topStaffLimit)
+                ? globalThis.Number(object.topStaffLimit)
+                : isSet(object.top_staff_limit)
+                  ? globalThis.Number(object.top_staff_limit)
+                  : 0,
+        };
+    },
+
+    toJSON(message: ModerationStatisticsQueryRequest): unknown {
+        const obj: any = {};
+        if (message.fromTimestamp !== undefined) {
+            obj.fromTimestamp = Math.round(message.fromTimestamp);
+        }
+        if (message.toTimestamp !== undefined) {
+            obj.toTimestamp = Math.round(message.toTimestamp);
+        }
+        if (message.topStaffLimit !== 0) {
+            obj.topStaffLimit = Math.round(message.topStaffLimit);
+        }
+        return obj;
+    },
+
+    create<I extends Exact<DeepPartial<ModerationStatisticsQueryRequest>, I>>(
+        base?: I
+    ): ModerationStatisticsQueryRequest {
+        return ModerationStatisticsQueryRequest.fromPartial(base ?? ({} as any));
+    },
+    fromPartial<I extends Exact<DeepPartial<ModerationStatisticsQueryRequest>, I>>(
+        object: I
+    ): ModerationStatisticsQueryRequest {
+        const message = createBaseModerationStatisticsQueryRequest();
+        message.fromTimestamp = object.fromTimestamp ?? undefined;
+        message.toTimestamp = object.toTimestamp ?? undefined;
+        message.topStaffLimit = object.topStaffLimit ?? 0;
+        return message;
+    },
 };
 
 function createBaseModerationStatisticsQueryResponse(): ModerationStatisticsQueryResponse {
-  return {
-    includePunishments: false,
-    includeActions: false,
-    totalPunishments: 0,
-    activePunishments: 0,
-    pardonedPunishments: 0,
-    totalActions: 0,
-    byType: [],
-    dailyTrend: [],
-    topStaff: [],
-  };
+    return {
+        includePunishments: false,
+        includeActions: false,
+        totalPunishments: 0,
+        activePunishments: 0,
+        pardonedPunishments: 0,
+        totalActions: 0,
+        byType: [],
+        dailyTrend: [],
+        topStaff: [],
+    };
 }
 
 export const ModerationStatisticsQueryResponse: MessageFns<ModerationStatisticsQueryResponse> = {
-  encode(message: ModerationStatisticsQueryResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.includePunishments !== false) {
-      writer.uint32(8).bool(message.includePunishments);
-    }
-    if (message.includeActions !== false) {
-      writer.uint32(16).bool(message.includeActions);
-    }
-    if (message.totalPunishments !== 0) {
-      writer.uint32(24).int32(message.totalPunishments);
-    }
-    if (message.activePunishments !== 0) {
-      writer.uint32(32).int32(message.activePunishments);
-    }
-    if (message.pardonedPunishments !== 0) {
-      writer.uint32(40).int32(message.pardonedPunishments);
-    }
-    if (message.totalActions !== 0) {
-      writer.uint32(48).int32(message.totalActions);
-    }
-    for (const v of message.byType) {
-      PunishmentTypeCount.encode(v!, writer.uint32(58).fork()).join();
-    }
-    for (const v of message.dailyTrend) {
-      DailyModerationPoint.encode(v!, writer.uint32(66).fork()).join();
-    }
-    for (const v of message.topStaff) {
-      StaffActivityEntry.encode(v!, writer.uint32(74).fork()).join();
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): ModerationStatisticsQueryResponse {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
-    if (previousRecursionDepth >= 100) {
-      throw new globalThis.Error("protobuf decode recursion limit exceeded");
-    }
-    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
-    try {
-      const end = length === undefined ? reader.len : reader.pos + length;
-      const message = createBaseModerationStatisticsQueryResponse();
-      while (reader.pos < end) {
-        const tag = reader.uint32();
-        switch (tag >>> 3) {
-          case 1: {
-            if (tag !== 8) {
-              break;
-            }
-
-            message.includePunishments = reader.bool();
-            continue;
-          }
-          case 2: {
-            if (tag !== 16) {
-              break;
-            }
-
-            message.includeActions = reader.bool();
-            continue;
-          }
-          case 3: {
-            if (tag !== 24) {
-              break;
-            }
-
-            message.totalPunishments = reader.int32();
-            continue;
-          }
-          case 4: {
-            if (tag !== 32) {
-              break;
-            }
-
-            message.activePunishments = reader.int32();
-            continue;
-          }
-          case 5: {
-            if (tag !== 40) {
-              break;
-            }
-
-            message.pardonedPunishments = reader.int32();
-            continue;
-          }
-          case 6: {
-            if (tag !== 48) {
-              break;
-            }
-
-            message.totalActions = reader.int32();
-            continue;
-          }
-          case 7: {
-            if (tag !== 58) {
-              break;
-            }
-
-            message.byType.push(PunishmentTypeCount.decode(reader, reader.uint32()));
-            continue;
-          }
-          case 8: {
-            if (tag !== 66) {
-              break;
-            }
-
-            message.dailyTrend.push(DailyModerationPoint.decode(reader, reader.uint32()));
-            continue;
-          }
-          case 9: {
-            if (tag !== 74) {
-              break;
-            }
-
-            message.topStaff.push(StaffActivityEntry.decode(reader, reader.uint32()));
-            continue;
-          }
+    encode(message: ModerationStatisticsQueryResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+        if (message.includePunishments !== false) {
+            writer.uint32(8).bool(message.includePunishments);
         }
-        if ((tag & 7) === 4 || tag === 0) {
-          break;
+        if (message.includeActions !== false) {
+            writer.uint32(16).bool(message.includeActions);
         }
-        reader.skip(tag & 7);
-      }
-      return message;
-    } finally {
-      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
-    }
-  },
+        if (message.totalPunishments !== 0) {
+            writer.uint32(24).int32(message.totalPunishments);
+        }
+        if (message.activePunishments !== 0) {
+            writer.uint32(32).int32(message.activePunishments);
+        }
+        if (message.pardonedPunishments !== 0) {
+            writer.uint32(40).int32(message.pardonedPunishments);
+        }
+        if (message.totalActions !== 0) {
+            writer.uint32(48).int32(message.totalActions);
+        }
+        for (const v of message.byType) {
+            PunishmentTypeCount.encode(v!, writer.uint32(58).fork()).join();
+        }
+        for (const v of message.dailyTrend) {
+            DailyModerationPoint.encode(v!, writer.uint32(66).fork()).join();
+        }
+        for (const v of message.topStaff) {
+            StaffActivityEntry.encode(v!, writer.uint32(74).fork()).join();
+        }
+        return writer;
+    },
 
-  fromJSON(object: any): ModerationStatisticsQueryResponse {
-    return {
-      includePunishments: isSet(object.includePunishments)
-        ? globalThis.Boolean(object.includePunishments)
-        : isSet(object.include_punishments)
-        ? globalThis.Boolean(object.include_punishments)
-        : false,
-      includeActions: isSet(object.includeActions)
-        ? globalThis.Boolean(object.includeActions)
-        : isSet(object.include_actions)
-        ? globalThis.Boolean(object.include_actions)
-        : false,
-      totalPunishments: isSet(object.totalPunishments)
-        ? globalThis.Number(object.totalPunishments)
-        : isSet(object.total_punishments)
-        ? globalThis.Number(object.total_punishments)
-        : 0,
-      activePunishments: isSet(object.activePunishments)
-        ? globalThis.Number(object.activePunishments)
-        : isSet(object.active_punishments)
-        ? globalThis.Number(object.active_punishments)
-        : 0,
-      pardonedPunishments: isSet(object.pardonedPunishments)
-        ? globalThis.Number(object.pardonedPunishments)
-        : isSet(object.pardoned_punishments)
-        ? globalThis.Number(object.pardoned_punishments)
-        : 0,
-      totalActions: isSet(object.totalActions)
-        ? globalThis.Number(object.totalActions)
-        : isSet(object.total_actions)
-        ? globalThis.Number(object.total_actions)
-        : 0,
-      byType: globalThis.Array.isArray(object?.byType)
-        ? object.byType.map((e: any) => PunishmentTypeCount.fromJSON(e))
-        : globalThis.Array.isArray(object?.by_type)
-        ? object.by_type.map((e: any) => PunishmentTypeCount.fromJSON(e))
-        : [],
-      dailyTrend: globalThis.Array.isArray(object?.dailyTrend)
-        ? object.dailyTrend.map((e: any) => DailyModerationPoint.fromJSON(e))
-        : globalThis.Array.isArray(object?.daily_trend)
-        ? object.daily_trend.map((e: any) => DailyModerationPoint.fromJSON(e))
-        : [],
-      topStaff: globalThis.Array.isArray(object?.topStaff)
-        ? object.topStaff.map((e: any) => StaffActivityEntry.fromJSON(e))
-        : globalThis.Array.isArray(object?.top_staff)
-        ? object.top_staff.map((e: any) => StaffActivityEntry.fromJSON(e))
-        : [],
-    };
-  },
+    decode(input: BinaryReader | Uint8Array, length?: number): ModerationStatisticsQueryResponse {
+        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+        if (previousRecursionDepth >= 100) {
+            throw new globalThis.Error('protobuf decode recursion limit exceeded');
+        }
+        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+        try {
+            const end = length === undefined ? reader.len : reader.pos + length;
+            const message = createBaseModerationStatisticsQueryResponse();
+            while (reader.pos < end) {
+                const tag = reader.uint32();
+                switch (tag >>> 3) {
+                    case 1: {
+                        if (tag !== 8) {
+                            break;
+                        }
 
-  toJSON(message: ModerationStatisticsQueryResponse): unknown {
-    const obj: any = {};
-    if (message.includePunishments !== false) {
-      obj.includePunishments = message.includePunishments;
-    }
-    if (message.includeActions !== false) {
-      obj.includeActions = message.includeActions;
-    }
-    if (message.totalPunishments !== 0) {
-      obj.totalPunishments = Math.round(message.totalPunishments);
-    }
-    if (message.activePunishments !== 0) {
-      obj.activePunishments = Math.round(message.activePunishments);
-    }
-    if (message.pardonedPunishments !== 0) {
-      obj.pardonedPunishments = Math.round(message.pardonedPunishments);
-    }
-    if (message.totalActions !== 0) {
-      obj.totalActions = Math.round(message.totalActions);
-    }
-    if (message.byType?.length) {
-      obj.byType = message.byType.map((e) => PunishmentTypeCount.toJSON(e));
-    }
-    if (message.dailyTrend?.length) {
-      obj.dailyTrend = message.dailyTrend.map((e) => DailyModerationPoint.toJSON(e));
-    }
-    if (message.topStaff?.length) {
-      obj.topStaff = message.topStaff.map((e) => StaffActivityEntry.toJSON(e));
-    }
-    return obj;
-  },
+                        message.includePunishments = reader.bool();
+                        continue;
+                    }
+                    case 2: {
+                        if (tag !== 16) {
+                            break;
+                        }
 
-  create<I extends Exact<DeepPartial<ModerationStatisticsQueryResponse>, I>>(
-    base?: I,
-  ): ModerationStatisticsQueryResponse {
-    return ModerationStatisticsQueryResponse.fromPartial(base ?? ({} as any));
-  },
-  fromPartial<I extends Exact<DeepPartial<ModerationStatisticsQueryResponse>, I>>(
-    object: I,
-  ): ModerationStatisticsQueryResponse {
-    const message = createBaseModerationStatisticsQueryResponse();
-    message.includePunishments = object.includePunishments ?? false;
-    message.includeActions = object.includeActions ?? false;
-    message.totalPunishments = object.totalPunishments ?? 0;
-    message.activePunishments = object.activePunishments ?? 0;
-    message.pardonedPunishments = object.pardonedPunishments ?? 0;
-    message.totalActions = object.totalActions ?? 0;
-    message.byType = object.byType?.map((e) => PunishmentTypeCount.fromPartial(e)) || [];
-    message.dailyTrend = object.dailyTrend?.map((e) => DailyModerationPoint.fromPartial(e)) || [];
-    message.topStaff = object.topStaff?.map((e) => StaffActivityEntry.fromPartial(e)) || [];
-    return message;
-  },
+                        message.includeActions = reader.bool();
+                        continue;
+                    }
+                    case 3: {
+                        if (tag !== 24) {
+                            break;
+                        }
+
+                        message.totalPunishments = reader.int32();
+                        continue;
+                    }
+                    case 4: {
+                        if (tag !== 32) {
+                            break;
+                        }
+
+                        message.activePunishments = reader.int32();
+                        continue;
+                    }
+                    case 5: {
+                        if (tag !== 40) {
+                            break;
+                        }
+
+                        message.pardonedPunishments = reader.int32();
+                        continue;
+                    }
+                    case 6: {
+                        if (tag !== 48) {
+                            break;
+                        }
+
+                        message.totalActions = reader.int32();
+                        continue;
+                    }
+                    case 7: {
+                        if (tag !== 58) {
+                            break;
+                        }
+
+                        message.byType.push(PunishmentTypeCount.decode(reader, reader.uint32()));
+                        continue;
+                    }
+                    case 8: {
+                        if (tag !== 66) {
+                            break;
+                        }
+
+                        message.dailyTrend.push(DailyModerationPoint.decode(reader, reader.uint32()));
+                        continue;
+                    }
+                    case 9: {
+                        if (tag !== 74) {
+                            break;
+                        }
+
+                        message.topStaff.push(StaffActivityEntry.decode(reader, reader.uint32()));
+                        continue;
+                    }
+                }
+                if ((tag & 7) === 4 || tag === 0) {
+                    break;
+                }
+                reader.skip(tag & 7);
+            }
+            return message;
+        } finally {
+            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+        }
+    },
+
+    fromJSON(object: any): ModerationStatisticsQueryResponse {
+        return {
+            includePunishments: isSet(object.includePunishments)
+                ? globalThis.Boolean(object.includePunishments)
+                : isSet(object.include_punishments)
+                  ? globalThis.Boolean(object.include_punishments)
+                  : false,
+            includeActions: isSet(object.includeActions)
+                ? globalThis.Boolean(object.includeActions)
+                : isSet(object.include_actions)
+                  ? globalThis.Boolean(object.include_actions)
+                  : false,
+            totalPunishments: isSet(object.totalPunishments)
+                ? globalThis.Number(object.totalPunishments)
+                : isSet(object.total_punishments)
+                  ? globalThis.Number(object.total_punishments)
+                  : 0,
+            activePunishments: isSet(object.activePunishments)
+                ? globalThis.Number(object.activePunishments)
+                : isSet(object.active_punishments)
+                  ? globalThis.Number(object.active_punishments)
+                  : 0,
+            pardonedPunishments: isSet(object.pardonedPunishments)
+                ? globalThis.Number(object.pardonedPunishments)
+                : isSet(object.pardoned_punishments)
+                  ? globalThis.Number(object.pardoned_punishments)
+                  : 0,
+            totalActions: isSet(object.totalActions)
+                ? globalThis.Number(object.totalActions)
+                : isSet(object.total_actions)
+                  ? globalThis.Number(object.total_actions)
+                  : 0,
+            byType: globalThis.Array.isArray(object?.byType)
+                ? object.byType.map((e: any) => PunishmentTypeCount.fromJSON(e))
+                : globalThis.Array.isArray(object?.by_type)
+                  ? object.by_type.map((e: any) => PunishmentTypeCount.fromJSON(e))
+                  : [],
+            dailyTrend: globalThis.Array.isArray(object?.dailyTrend)
+                ? object.dailyTrend.map((e: any) => DailyModerationPoint.fromJSON(e))
+                : globalThis.Array.isArray(object?.daily_trend)
+                  ? object.daily_trend.map((e: any) => DailyModerationPoint.fromJSON(e))
+                  : [],
+            topStaff: globalThis.Array.isArray(object?.topStaff)
+                ? object.topStaff.map((e: any) => StaffActivityEntry.fromJSON(e))
+                : globalThis.Array.isArray(object?.top_staff)
+                  ? object.top_staff.map((e: any) => StaffActivityEntry.fromJSON(e))
+                  : [],
+        };
+    },
+
+    toJSON(message: ModerationStatisticsQueryResponse): unknown {
+        const obj: any = {};
+        if (message.includePunishments !== false) {
+            obj.includePunishments = message.includePunishments;
+        }
+        if (message.includeActions !== false) {
+            obj.includeActions = message.includeActions;
+        }
+        if (message.totalPunishments !== 0) {
+            obj.totalPunishments = Math.round(message.totalPunishments);
+        }
+        if (message.activePunishments !== 0) {
+            obj.activePunishments = Math.round(message.activePunishments);
+        }
+        if (message.pardonedPunishments !== 0) {
+            obj.pardonedPunishments = Math.round(message.pardonedPunishments);
+        }
+        if (message.totalActions !== 0) {
+            obj.totalActions = Math.round(message.totalActions);
+        }
+        if (message.byType?.length) {
+            obj.byType = message.byType.map((e) => PunishmentTypeCount.toJSON(e));
+        }
+        if (message.dailyTrend?.length) {
+            obj.dailyTrend = message.dailyTrend.map((e) => DailyModerationPoint.toJSON(e));
+        }
+        if (message.topStaff?.length) {
+            obj.topStaff = message.topStaff.map((e) => StaffActivityEntry.toJSON(e));
+        }
+        return obj;
+    },
+
+    create<I extends Exact<DeepPartial<ModerationStatisticsQueryResponse>, I>>(
+        base?: I
+    ): ModerationStatisticsQueryResponse {
+        return ModerationStatisticsQueryResponse.fromPartial(base ?? ({} as any));
+    },
+    fromPartial<I extends Exact<DeepPartial<ModerationStatisticsQueryResponse>, I>>(
+        object: I
+    ): ModerationStatisticsQueryResponse {
+        const message = createBaseModerationStatisticsQueryResponse();
+        message.includePunishments = object.includePunishments ?? false;
+        message.includeActions = object.includeActions ?? false;
+        message.totalPunishments = object.totalPunishments ?? 0;
+        message.activePunishments = object.activePunishments ?? 0;
+        message.pardonedPunishments = object.pardonedPunishments ?? 0;
+        message.totalActions = object.totalActions ?? 0;
+        message.byType = object.byType?.map((e) => PunishmentTypeCount.fromPartial(e)) || [];
+        message.dailyTrend = object.dailyTrend?.map((e) => DailyModerationPoint.fromPartial(e)) || [];
+        message.topStaff = object.topStaff?.map((e) => StaffActivityEntry.fromPartial(e)) || [];
+        return message;
+    },
 };
 
 function floatToJson(value: number | null | undefined): number | string | null | undefined {
-  return typeof value === "number" && !globalThis.Number.isFinite(value) ? globalThis.String(value) : value;
+    return typeof value === 'number' && !globalThis.Number.isFinite(value) ? globalThis.String(value) : value;
 }
 
 type Builtin = Date | Function | Uint8Array | string | number | boolean | undefined;
 
-export type DeepPartial<T> = T extends Builtin ? T
-  : T extends globalThis.Array<infer U> ? globalThis.Array<DeepPartial<U>>
-  : T extends ReadonlyArray<infer U> ? ReadonlyArray<DeepPartial<U>>
-  : T extends {} ? { [K in keyof T]?: DeepPartial<T[K]> }
-  : Partial<T>;
+export type DeepPartial<T> = T extends Builtin
+    ? T
+    : T extends globalThis.Array<infer U>
+      ? globalThis.Array<DeepPartial<U>>
+      : T extends ReadonlyArray<infer U>
+        ? ReadonlyArray<DeepPartial<U>>
+        : T extends {}
+          ? { [K in keyof T]?: DeepPartial<T[K]> }
+          : Partial<T>;
 
 type KeysOfUnion<T> = T extends T ? keyof T : never;
-export type Exact<P, I> = P extends Builtin ? P
-  :
-    & P
-    & { [K in keyof P as Extract<K, keyof I>]: Exact<P[K], I[K & keyof I]> }
-    & { [K in Exclude<keyof I, KeysOfUnion<P>>]: never };
+export type Exact<P, I> = P extends Builtin
+    ? P
+    : P & { [K in keyof P as Extract<K, keyof I>]: Exact<P[K], I[K & keyof I]> } & {
+          [K in Exclude<keyof I, KeysOfUnion<P>>]: never;
+      };
 
 function longToNumber(int64: { toString(): string }): number {
-  const num = globalThis.Number(int64.toString());
-  if (num > globalThis.Number.MAX_SAFE_INTEGER) {
-    throw new globalThis.Error("Value is larger than Number.MAX_SAFE_INTEGER");
-  }
-  if (num < globalThis.Number.MIN_SAFE_INTEGER) {
-    throw new globalThis.Error("Value is smaller than Number.MIN_SAFE_INTEGER");
-  }
-  return num;
+    const num = globalThis.Number(int64.toString());
+    if (num > globalThis.Number.MAX_SAFE_INTEGER) {
+        throw new globalThis.Error('Value is larger than Number.MAX_SAFE_INTEGER');
+    }
+    if (num < globalThis.Number.MIN_SAFE_INTEGER) {
+        throw new globalThis.Error('Value is smaller than Number.MIN_SAFE_INTEGER');
+    }
+    return num;
 }
 
 function isSet(value: any): boolean {
-  return value !== null && value !== undefined;
+    return value !== null && value !== undefined;
 }
 
 export interface MessageFns<T> {
-  encode(message: T, writer?: BinaryWriter): BinaryWriter;
-  decode(input: BinaryReader | Uint8Array, length?: number): T;
-  fromJSON(object: any): T;
-  toJSON(message: T): unknown;
-  create<I extends Exact<DeepPartial<T>, I>>(base?: I): T;
-  fromPartial<I extends Exact<DeepPartial<T>, I>>(object: I): T;
+    encode(message: T, writer?: BinaryWriter): BinaryWriter;
+    decode(input: BinaryReader | Uint8Array, length?: number): T;
+    fromJSON(object: any): T;
+    toJSON(message: T): unknown;
+    create<I extends Exact<DeepPartial<T>, I>>(base?: I): T;
+    fromPartial<I extends Exact<DeepPartial<T>, I>>(object: I): T;
 }

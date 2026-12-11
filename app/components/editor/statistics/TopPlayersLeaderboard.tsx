@@ -131,7 +131,17 @@ export function TopPlayersLeaderboard({
         return () => {
             cancelled = true;
         };
-    }, [serverApi, isAuthenticated, fromTimestamp, toTimestamp, debouncedSearch, sortBy, page, refreshKey, onDataLoaded]);
+    }, [
+        serverApi,
+        isAuthenticated,
+        fromTimestamp,
+        toTimestamp,
+        debouncedSearch,
+        sortBy,
+        page,
+        refreshKey,
+        onDataLoaded,
+    ]);
 
     const sortLabels: Record<number, string> = {
         [TopPlayersSortBy.TOP_PLAYERS_PLAYTIME_DESC]: t('statistics.topPlayers.sortPlaytime'),
@@ -222,12 +232,18 @@ export function TopPlayersLeaderboard({
                                     <TableHead className='w-14'>{t('statistics.topPlayers.colRank')}</TableHead>
                                     <TableHead>{t('statistics.topPlayers.colPlayer')}</TableHead>
                                     <TableHead className='min-w-44'>{t('statistics.topPlayers.colPlaytime')}</TableHead>
-                                    <TableHead className='text-right'>{t('statistics.topPlayers.colSessions')}</TableHead>
-                                    <TableHead className='text-right'>{t('statistics.topPlayers.colAvgSession')}</TableHead>
+                                    <TableHead className='text-right'>
+                                        {t('statistics.topPlayers.colSessions')}
+                                    </TableHead>
+                                    <TableHead className='text-right'>
+                                        {t('statistics.topPlayers.colAvgSession')}
+                                    </TableHead>
                                     <TableHead className='text-right'>
                                         {t('statistics.topPlayers.colLongestSession')}
                                     </TableHead>
-                                    <TableHead className='text-right'>{t('statistics.topPlayers.colLastSeen')}</TableHead>
+                                    <TableHead className='text-right'>
+                                        {t('statistics.topPlayers.colLastSeen')}
+                                    </TableHead>
                                     <TableHead className='w-10' />
                                 </TableRow>
                             </TableHeader>

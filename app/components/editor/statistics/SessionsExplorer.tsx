@@ -12,11 +12,7 @@ import { useDaiana } from '@/hooks/daiana';
 import { useTranslation } from '@/i18n/i18n';
 import { formatPlaytimeSeconds, isUuid } from '@/lib/player';
 import { normalizeTimestampMs } from '@/lib/utils';
-import {
-    PlayerSessionQueryRequest,
-    PlayerSessionQueryResponse,
-    type PlayerSessionEntry,
-} from '@/protocol/statistics';
+import { PlayerSessionQueryRequest, PlayerSessionQueryResponse, type PlayerSessionEntry } from '@/protocol/statistics';
 import { useSettings } from '@/store/settings-store';
 
 interface SessionsExplorerProps {
@@ -28,12 +24,7 @@ interface SessionsExplorerProps {
 
 const PAGE_SIZE = 20;
 
-export function SessionsExplorer({
-    fromTimestamp,
-    toTimestamp,
-    refreshKey,
-    onDataLoaded,
-}: SessionsExplorerProps) {
+export function SessionsExplorer({ fromTimestamp, toTimestamp, refreshKey, onDataLoaded }: SessionsExplorerProps) {
     const { t, locale } = useTranslation();
     const { hour12 } = useSettings();
     const { serverApi, isAuthenticated } = useDaiana();

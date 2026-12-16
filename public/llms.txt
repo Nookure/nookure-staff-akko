@@ -1,0 +1,35 @@
+# NookureStaff (NookureStaff+)
+
+> NookureStaff is an all-in-one Minecraft staff management, moderation, and punishment plugin available as a free open-source core (NookureStaff) and a full-suite paid edition (NookureStaff+) paired with the Akko real-time web panel. It replaces separate staff-mode, punishment, inventory rollback, and web-moderation plugins on standalone servers and multi-proxy networks running Java 25 on Paper 1.21+ (recommended), Folia, Spigot 1.21+, and Velocity 3.4.0+ (BungeeCord is not supported).
+
+NookureStaff is developed by Nookure and localized in English and Spanish. The free open-source edition provides the core in-game staff toolkit and multi-server synchronization, while NookureStaff+ adds the Akko real-time web dashboard, a complete punishment and evidence system, warning escalations, alt account detection, an inventory rollback engine, full action auditing, native Folia support, and priority support.
+
+Key capabilities, technical details, and use cases:
+
+- **In-Game Staff Toolkit (NookureStaff & NookureStaff+):** Isolated StaffMode preserving survival inventories, preventing accidental drops/damage/spawner breaks, silent container inspection, actionbar HUD, and custom hotbar items (`items.yml`). Includes true `/vanish` with fake join/quit messages, staff glow outlines, NEZNAMY TAB and SuperVanish/PremiumVanish integration, `/freeze` and `/freezechat` with logout-evasion prompts, live `/staff invsee` and ender chest editing, Shift + Right-Click player actions GUI, persistent `/note` entries (`showOnJoin`, `adminOnly`), and cross-server staff chat (`/sc`, `/staff channel`) plus HelpOp.
+- **Punishments, Escalations & Mandatory Evidence (NookureStaff+):** Permanent and temporary bans, IP-bans, mutes, IP-mutes, warnings, and kicks with silent (`-s`) flags, interactive `/punish` GUIs, network-wide enforcement, and granular pardon permissions. Supports categorized warnings with expiration timers, automatic escalation ladders with rollback on `/unwarn`, high-staff approval queues (`/escalations` and Akko), and rank-based mandatory evidence deadlines (`/evidence`) with browser image/video uploads, linked audit actions (`--actions`), and automatic pardoning if proof is not submitted in time.
+- **Alt Detection & Inventory Rollback (NookureStaff+):** Automatic IP-to-account linking (`/dupeip`) with join alerts and clickable approve/ban actions. Automatic inventory snapshots (`/rollback`) captured on death, join, quit, world change, `/clear`, and staff edits, with an interactive preview GUI, 6 restore modes, and scheduled cleanup of old backups.
+- **Akko Real-Time Web Editor & Analytics (NookureStaff+):** Launched via `/staff editor` in-game over the Daiana WebSocket relay—requiring no web hosting, custom domain, or open ports—or optionally self-hosted via official multi-arch Docker images (`linux/amd64`, `linux/arm64`, `ghcr.io/nookure/nookure-staff-akko:latest`). Provides live TPS/MSPT/RAM/CPU telemetry, remote sanction management and evidence review, escalation approvals, unified online/offline player profiles, searchable staff/player action logs, and analytics (peak-hour heatmaps, session duration distributions, moderation trends, staff leaderboards, CSV/JSON export).
+- **Architecture, Storage & Migration:** Built on Java 25 and async Paper/Velocity APIs, with native Folia multi-threaded support and PlaceholderAPI integration in staff chat and sanction broadcasts (NookureStaff+). Uses SQLite for standalone servers or MySQL/MariaDB with Redis and/or Velocity messaging for multi-server and multi-proxy networks. Includes a public Maven Developer API and a built-in LiteBans punishment importer.
+- **Typical Use Cases:** Consolidating moderation plugins (such as LiteBans, StaffMode, and inventory rollback tools) into one synchronized stack; enforcing staff accountability with mandatory proof deadlines, approval queues, and full audit trails; managing standalone or multi-proxy Minecraft networks remotely from a browser without exposing server ports.
+
+## Documentation
+
+- [NookureStaff Documentation](https://docs.nookure.com/nookure-staff/): Official setup, configuration, commands, permissions, LiteBans migration, and Developer API reference.
+- [Self-Hosting Akko & Daiana](https://docs.nookure.com/nookure-staff/self-hosting/akko/): Guide to deploying the Akko web editor and Daiana WebSocket relay with Docker Compose behind Nginx, Caddy, Traefik, or Cloudflare Tunnel.
+
+## Website
+
+- [NookureStaff+ Overview](https://staff.nookure.com/): Main landing page with feature overview, live screenshots, and platform requirements.
+- [Akko Web Editor](https://staff.nookure.com/#web-editor): Details on the browser-based real-time dashboard, player profiles, audit logs, and analytics.
+- [Moderation Suite](https://staff.nookure.com/#moderation): Punishments, warning escalations, mandatory evidence, `/dupeip` alt detection, and `/rollback` inventory recovery.
+- [Staff Toolkit](https://staff.nookure.com/#staff-toolkit): In-game StaffMode, vanish, freeze/screenshare, live InvSee, notes, staff chat, and network sync.
+- [Editions Comparison](https://staff.nookure.com/#comparison): Side-by-side feature matrix comparing NookureStaff (Free Open-Source) and NookureStaff+ (Paid).
+- [Architecture & Requirements](https://staff.nookure.com/#architecture): Java 25, Paper/Folia/Spigot 1.21+, Velocity 3.4.0+, database/sync stack, Docker self-hosting, and Maven API.
+- [FAQ](https://staff.nookure.com/#faq): Answers on standalone vs. network setups, Spigot/BungeeCord compatibility, self-hosting Akko, and LiteBans migration.
+
+## Links
+
+- [BuiltByBit Store](https://builtbybit.com/resources/nookure-staff-staffmode-staff-utils.25460/): Official store page to purchase NookureStaff+.
+- [Discord Support](https://discord.nookure.com/): Official Nookure Discord community and priority ticket support for NookureStaff+.
+- [GitHub Organization](https://github.com/nookure): Official Nookure repositories, including the open-source NookureStaff core.

@@ -19,6 +19,7 @@ export const EditorHeader = ({ onOpenCommandPalette }: { onOpenCommandPalette?: 
     const isStatsModerationPage = location.pathname.endsWith('/statistics/moderation');
     const isStatsActivityPage = location.pathname.endsWith('/statistics');
     const isActionsPage = location.pathname.endsWith('/actions');
+    const isChatPage = location.pathname.endsWith('/chat');
     const isPlayersPage = !isStatsPlayersPage && location.pathname.includes('/players');
     const isPunishmentsPage = location.pathname.includes('/punishments');
     const pageTitle = isStatsPlayersPage
@@ -29,11 +30,13 @@ export const EditorHeader = ({ onOpenCommandPalette }: { onOpenCommandPalette?: 
             ? t('header.statsActivity')
             : isActionsPage
               ? t('header.actions')
-              : isPlayersPage
-                ? t('header.players')
-                : isPunishmentsPage
-                  ? t('header.punishments')
-                  : t('header.dashboard');
+              : isChatPage
+                ? t('header.chat')
+                : isPlayersPage
+                  ? t('header.players')
+                  : isPunishmentsPage
+                    ? t('header.punishments')
+                    : t('header.dashboard');
 
     return (
         <header className='flex h-(--header-height) shrink-0 items-center gap-2 border-b transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-(--header-height)'>

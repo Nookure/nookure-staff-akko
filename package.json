@@ -33,6 +33,7 @@
     "date-fns": "^4.4.0",
     "isbot": "^5.2.5",
     "lucide-react": "^1.88.0",
+    "minimessage-js": "^2.1.2",
     "motion": "^14.14.0",
     "react": "^19.3.1",
     "react-day-picker": "^10.0.2",

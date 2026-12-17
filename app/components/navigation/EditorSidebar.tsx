@@ -5,6 +5,7 @@ import {
     IconGavel,
     IconHelp,
     IconHistory,
+    IconMessages,
     IconSettings,
     IconShieldCheck,
     IconShoppingCart,
@@ -29,6 +30,8 @@ import SidebarUser from './SidebarUser';
 import { SettingsDialog } from '@/components/settings/SettingsDialog';
 import { usePunishmentStore } from '@/store/punishment-store';
 import { useServerStore } from '@/store/server-store';
+import { useChatStore } from '@/store/chat-store';
+import { canViewAnyChat, getAvailableChatChannels } from '@/lib/chat';
 import { isPunishmentEffectivelyActive } from '@/lib/punishment';
 import { useEffect, useMemo, useState } from 'react';
 
@@ -36,13 +39,16 @@ export const EditorSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>
     const { roomId } = useParams();
     const location = useLocation();
     const user = useUserStore((state) => state.user);
+    const hasPermission = useUserStore((state) => state.hasPermission);
     const punishments = usePunishmentStore((state) => state.punishments);
+    const unreadByChannel = useChatStore((state) => state.unreadByChannel);
     const { t } = useTranslation();
     const [settingsOpen, setSettingsOpen] = useState(false);
 
     const dashboardUrl = roomId ? `/editor/${roomId}` : '/editor';
     const playersUrl = roomId ? `/editor/${roomId}/players` : '/editor/players';
     const actionsUrl = roomId ? `/editor/${roomId}/actions` : '/editor/actions';
+    const chatUrl = roomId ? `/editor/${roomId}/chat` : '/editor/chat';
     const punishmentsUrl = roomId ? `/editor/${roomId}/punishments` : '/editor/punishments';
     const statsActivityUrl = roomId ? `/editor/${roomId}/statistics` : '/editor/statistics';
     const statsPlayersUrl = roomId ? `/editor/${roomId}/statistics/players` : '/editor/statistics/players';
@@ -51,6 +57,7 @@ export const EditorSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>
     const isDashboardActive = location.pathname === dashboardUrl;
     const isPlayersActive = location.pathname.startsWith(playersUrl);
     const isActionsActive = location.pathname === actionsUrl;
+    const isChatActive = location.pathname.startsWith(chatUrl);
     const isPunishmentsActive = location.pathname.startsWith(punishmentsUrl);
     const isStatsActivityActive = location.pathname === statsActivityUrl;
     const isStatsPlayersActive = location.pathname === statsPlayersUrl;
@@ -59,6 +66,23 @@ export const EditorSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>
     const pendingEvidenceCount = useMemo(
         () => punishments.filter((p) => p.requiresEvidence && isPunishmentEffectivelyActive(p)).length,
         [punishments]
+    );
+
+    const availableChatChannels = useMemo(() => {
+        void user.permissions;
+        void user.senderUuid;
+        return getAvailableChatChannels(hasPermission);
+    }, [hasPermission, user.permissions, user.senderUuid]);
+
+    const canSeeChat = useMemo(() => {
+        void user.permissions;
+        void user.senderUuid;
+        return canViewAnyChat(hasPermission);
+    }, [hasPermission, user.permissions, user.senderUuid]);
+
+    const totalChatUnread = useMemo(
+        () => availableChatChannels.reduce((acc, channel) => acc + (unreadByChannel[channel] ?? 0), 0),
+        [availableChatChannels, unreadByChannel]
     );
 
     const serverBranding = useServerStore((state) => state.serverBranding);
@@ -92,6 +116,17 @@ export const EditorSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>
             icon: IconHistory,
             isActive: isActionsActive,
         },
+        ...(canSeeChat
+            ? [
+                  {
+                      title: t('sidebar.chat'),
+                      url: chatUrl,
+                      icon: IconMessages,
+                      isActive: isChatActive,
+                      badge: totalChatUnread > 0 ? totalChatUnread : undefined,
+                  },
+              ]
+            : []),
         {
             title: t('sidebar.punishments'),
             url: punishmentsUrl,

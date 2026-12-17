@@ -11,9 +11,22 @@ import {
 } from '@/components/ui/command';
 import PlayerAvatar from '@/components/user/PlayerAvatar';
 import { useTranslation } from '@/i18n/i18n';
+import { canViewAnyChat } from '@/lib/chat';
 import { useGlobalModalsStore } from '@/store/player-inspect-store';
 import { useServerStore } from '@/store/server-store';
-import { Activity, BarChart3, Gavel, LayoutDashboard, Plus, Shield, ShieldCheck, Trophy, Users } from 'lucide-react';
+import { useUserStore } from '@/store/user-store';
+import {
+    Activity,
+    BarChart3,
+    Gavel,
+    LayoutDashboard,
+    MessageSquare,
+    Plus,
+    Shield,
+    ShieldCheck,
+    Trophy,
+    Users,
+} from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 
@@ -28,6 +41,8 @@ export const CommandPalette = ({ open: controlledOpen, onOpenChange }: CommandPa
     const { t } = useTranslation();
 
     const players = useServerStore((state) => state.players);
+    const user = useUserStore((state) => state.user);
+    const hasPermission = useUserStore((state) => state.hasPermission);
     const inspectPlayer = useGlobalModalsStore((state) => state.inspectPlayer);
     const openCreatePunishment = useGlobalModalsStore((state) => state.openCreatePunishment);
 
@@ -54,10 +69,17 @@ export const CommandPalette = ({ open: controlledOpen, onOpenChange }: CommandPa
     const dashboardUrl = roomId ? `/editor/${roomId}` : '/editor';
     const playersUrl = roomId ? `/editor/${roomId}/players` : '/editor/players';
     const actionsUrl = roomId ? `/editor/${roomId}/actions` : '/editor/actions';
+    const chatUrl = roomId ? `/editor/${roomId}/chat` : '/editor/chat';
     const punishmentsUrl = roomId ? `/editor/${roomId}/punishments` : '/editor/punishments';
     const statsActivityUrl = roomId ? `/editor/${roomId}/statistics` : '/editor/statistics';
     const statsPlayersUrl = roomId ? `/editor/${roomId}/statistics/players` : '/editor/statistics/players';
     const statsModerationUrl = roomId ? `/editor/${roomId}/statistics/moderation` : '/editor/statistics/moderation';
+
+    const canSeeChat = (() => {
+        void user.permissions;
+        void user.senderUuid;
+        return canViewAnyChat(hasPermission);
+    })();
 
     const handleGo = (url: string) => {
         setOpen(false);
@@ -114,6 +136,15 @@ export const CommandPalette = ({ open: controlledOpen, onOpenChange }: CommandPa
                             <Activity />
                             <span>{t('sidebar.actions')}</span>
                         </CommandItem>
+                        {canSeeChat && (
+                            <CommandItem
+                                value={`chat staffchat freezechat helpop ${t('sidebar.chat')}`}
+                                onSelect={() => handleGo(chatUrl)}
+                            >
+                                <MessageSquare />
+                                <span>{t('sidebar.chat')}</span>
+                            </CommandItem>
+                        )}
                         <CommandItem
                             value={`punishments sanctions ${t('sidebar.punishments')}`}
                             onSelect={() => handleGo(punishmentsUrl)}

@@ -1132,6 +1132,20 @@ export const es = {
         replyingTo: 'Respondiendo a',
         targetOfflineHint: 'Desconectado',
     },
+    protocolUpdate: {
+        title: 'Actualización de plugin recomendada',
+        badge: 'v{current} → v{latest}',
+        description:
+            'El servidor conectado utiliza una versión anterior del protocolo de NookureStaff (v{current}). Actualiza el plugin a la versión más reciente para disfrutar de todas las nuevas funciones.',
+        featuresTitle: 'Funciones disponibles al actualizar:',
+        featureChat: 'Sección Chat en tiempo real e historial (Chat público, StaffChat, FreezeChat y HelpOp).',
+        updateButton: 'Actualizar NookureStaff',
+        dismiss: 'Ahora no',
+        chatUnsupportedTitle: 'Chat no disponible en esta versión del plugin',
+        chatUnsupportedDesc:
+            'Esta sección requiere un servidor con NookureStaff en protocolo Akko v{requiredVersion} o superior. Actualiza el plugin para habilitar el chat en vivo y el historial.',
+        backToDashboard: 'Volver al panel',
+    },
 };
 
 export type Translations = typeof es;

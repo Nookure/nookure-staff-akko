@@ -6,6 +6,7 @@ import { ThemeSelector } from '@/components/navigation/ThemeSelector';
 import { useTranslation } from '@/i18n/i18n';
 import { useDaiana } from '@/hooks/daiana';
 import { getAvailableChatChannels } from '@/lib/chat';
+import { supportsChatProtocol } from '@/lib/protocol-version';
 import { useChatStore } from '@/store/chat-store';
 import { usePageTitleStore } from '@/store/page-title-store';
 import { useServerStore } from '@/store/server-store';
@@ -23,6 +24,7 @@ export const EditorHeader = ({ onOpenCommandPalette }: { onOpenCommandPalette?: 
     const subtitle = usePageTitleStore((state) => state.subtitle);
     const documentTitle = usePageTitleStore((state) => state.documentTitle);
     const serverName = useServerStore((state) => state.serverBranding.serverName);
+    const akkoProtocolVersion = useServerStore((state) => state.akkoProtocolVersion);
     const unreadByChannel = useChatStore((state) => state.unreadByChannel);
     const user = useUserStore((state) => state.user);
     const hasPermission = useUserStore((state) => state.hasPermission);
@@ -34,8 +36,11 @@ export const EditorHeader = ({ onOpenCommandPalette }: { onOpenCommandPalette?: 
     }, [hasPermission, user.permissions, user.senderUuid]);
 
     const totalChatUnread = useMemo(
-        () => availableChatChannels.reduce((acc, channel) => acc + (unreadByChannel[channel] ?? 0), 0),
-        [availableChatChannels, unreadByChannel]
+        () =>
+            supportsChatProtocol(akkoProtocolVersion)
+                ? availableChatChannels.reduce((acc, channel) => acc + (unreadByChannel[channel] ?? 0), 0)
+                : 0,
+        [akkoProtocolVersion, availableChatChannels, unreadByChannel]
     );
 
     const resolvedTitle = title || t('header.dashboard');

@@ -12,6 +12,7 @@ import {
 import PlayerAvatar from '@/components/user/PlayerAvatar';
 import { useTranslation } from '@/i18n/i18n';
 import { canViewAnyChat } from '@/lib/chat';
+import { supportsChatProtocol } from '@/lib/protocol-version';
 import { useGlobalModalsStore } from '@/store/player-inspect-store';
 import { useServerStore } from '@/store/server-store';
 import { useUserStore } from '@/store/user-store';
@@ -41,6 +42,7 @@ export const CommandPalette = ({ open: controlledOpen, onOpenChange }: CommandPa
     const { t } = useTranslation();
 
     const players = useServerStore((state) => state.players);
+    const akkoProtocolVersion = useServerStore((state) => state.akkoProtocolVersion);
     const user = useUserStore((state) => state.user);
     const hasPermission = useUserStore((state) => state.hasPermission);
     const inspectPlayer = useGlobalModalsStore((state) => state.inspectPlayer);
@@ -78,7 +80,7 @@ export const CommandPalette = ({ open: controlledOpen, onOpenChange }: CommandPa
     const canSeeChat = (() => {
         void user.permissions;
         void user.senderUuid;
-        return canViewAnyChat(hasPermission);
+        return supportsChatProtocol(akkoProtocolVersion) && canViewAnyChat(hasPermission);
     })();
 
     const handleGo = (url: string) => {

@@ -1127,4 +1127,18 @@ export const en: Translations = {
         replyingTo: 'Replying to',
         targetOfflineHint: 'Offline',
     },
+    protocolUpdate: {
+        title: 'Plugin Update Recommended',
+        badge: 'v{current} → v{latest}',
+        description:
+            'The connected server is running an older NookureStaff Akko protocol version (v{current}). Update the plugin to the latest release to unlock all recent features.',
+        featuresTitle: 'Features unlocked by updating:',
+        featureChat: 'Real-time Chat & history section (Public chat, StaffChat, FreezeChat, and HelpOp).',
+        updateButton: 'Update NookureStaff',
+        dismiss: 'Not now',
+        chatUnsupportedTitle: 'Chat unavailable on this plugin version',
+        chatUnsupportedDesc:
+            'This section requires a NookureStaff server running Akko protocol v{requiredVersion} or higher. Update the plugin to enable live chat and history.',
+        backToDashboard: 'Back to dashboard',
+    },
 };

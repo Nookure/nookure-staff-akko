@@ -55,6 +55,7 @@ import {
     BulkPlayerInfo,
     PlayerJoin,
     PlayerLeave,
+    ServerAkkoProtocol,
     ServerBranding,
     ServerTelemetry,
     StaffStateUpdate,
@@ -647,6 +648,13 @@ export const AkkoPacketRegistry = {
         'CHAT_MESSAGE_NOTIFICATION',
         0x2f,
         ChatMessageNotification,
+        PacketDirection.CLIENTBOUND,
+        false
+    ),
+    SERVER_AKKO_PROTOCOL: new AkkoPacketRegistryEntry(
+        'SERVER_AKKO_PROTOCOL',
+        0x30,
+        ServerAkkoProtocol,
         PacketDirection.CLIENTBOUND,
         false
     ),

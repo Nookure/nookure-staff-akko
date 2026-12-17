@@ -32,6 +32,7 @@ import { usePunishmentStore } from '@/store/punishment-store';
 import { useServerStore } from '@/store/server-store';
 import { useChatStore } from '@/store/chat-store';
 import { canViewAnyChat, getAvailableChatChannels } from '@/lib/chat';
+import { supportsChatProtocol } from '@/lib/protocol-version';
 import { isPunishmentEffectivelyActive } from '@/lib/punishment';
 import { useEffect, useMemo, useState } from 'react';
 
@@ -68,6 +69,9 @@ export const EditorSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>
         [punishments]
     );
 
+    const serverBranding = useServerStore((state) => state.serverBranding);
+    const akkoProtocolVersion = useServerStore((state) => state.akkoProtocolVersion);
+
     const availableChatChannels = useMemo(() => {
         void user.permissions;
         void user.senderUuid;
@@ -77,15 +81,13 @@ export const EditorSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>
     const canSeeChat = useMemo(() => {
         void user.permissions;
         void user.senderUuid;
-        return canViewAnyChat(hasPermission);
-    }, [hasPermission, user.permissions, user.senderUuid]);
+        return supportsChatProtocol(akkoProtocolVersion) && canViewAnyChat(hasPermission);
+    }, [akkoProtocolVersion, hasPermission, user.permissions, user.senderUuid]);
 
     const totalChatUnread = useMemo(
         () => availableChatChannels.reduce((acc, channel) => acc + (unreadByChannel[channel] ?? 0), 0),
         [availableChatChannels, unreadByChannel]
     );
-
-    const serverBranding = useServerStore((state) => state.serverBranding);
 
     const [imageSrc, setImageSrc] = useState<string>('/logo.png');
 

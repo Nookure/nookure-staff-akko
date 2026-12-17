@@ -3,6 +3,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';
 import { toast } from '@/components/ui/toast';
 import { useDaiana } from '@/hooks/daiana';
+import { usePageTitle } from '@/hooks/use-page-title';
 import { useTranslation } from '@/i18n/i18n';
 import {
     buildChatHistoryQueryRequest,
@@ -90,6 +91,10 @@ export function ChatExplorer() {
             setSelectedChannel(availableChannels[0]);
         }
     }, [availableChannels, selectedChannel]);
+
+    usePageTitle(t('header.chat'), {
+        subtitle: availableChannels.length > 0 ? t(CHAT_CHANNEL_UI[selectedChannel].labelKey) : undefined,
+    });
 
     useEffect(() => {
         if (availableChannels.length === 0) {

@@ -1,4 +1,3 @@
-import { useLocation } from 'react-router';
 import { Separator } from '@/components/ui/separator';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { EscalationNotificationsPopover } from '@/components/navigation/EscalationNotificationsPopover';
@@ -6,44 +5,64 @@ import { LanguageSelector } from '@/components/navigation/LanguageSelector';
 import { ThemeSelector } from '@/components/navigation/ThemeSelector';
 import { useTranslation } from '@/i18n/i18n';
 import { useDaiana } from '@/hooks/daiana';
+import { getAvailableChatChannels } from '@/lib/chat';
+import { useChatStore } from '@/store/chat-store';
+import { usePageTitleStore } from '@/store/page-title-store';
+import { useServerStore } from '@/store/server-store';
+import { useUserStore } from '@/store/user-store';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Search } from 'lucide-react';
+import { useEffect, useMemo } from 'react';
 
 export const EditorHeader = ({ onOpenCommandPalette }: { onOpenCommandPalette?: () => void }) => {
     const { daianaClient } = useDaiana();
-    const location = useLocation();
     const { t } = useTranslation();
 
-    const isStatsPlayersPage = location.pathname.endsWith('/statistics/players');
-    const isStatsModerationPage = location.pathname.endsWith('/statistics/moderation');
-    const isStatsActivityPage = location.pathname.endsWith('/statistics');
-    const isActionsPage = location.pathname.endsWith('/actions');
-    const isChatPage = location.pathname.endsWith('/chat');
-    const isPlayersPage = !isStatsPlayersPage && location.pathname.includes('/players');
-    const isPunishmentsPage = location.pathname.includes('/punishments');
-    const pageTitle = isStatsPlayersPage
-        ? t('header.statsActivePlayers')
-        : isStatsModerationPage
-          ? t('header.statsModeration')
-          : isStatsActivityPage
-            ? t('header.statsActivity')
-            : isActionsPage
-              ? t('header.actions')
-              : isChatPage
-                ? t('header.chat')
-                : isPlayersPage
-                  ? t('header.players')
-                  : isPunishmentsPage
-                    ? t('header.punishments')
-                    : t('header.dashboard');
+    const title = usePageTitleStore((state) => state.title);
+    const subtitle = usePageTitleStore((state) => state.subtitle);
+    const documentTitle = usePageTitleStore((state) => state.documentTitle);
+    const serverName = useServerStore((state) => state.serverBranding.serverName);
+    const unreadByChannel = useChatStore((state) => state.unreadByChannel);
+    const user = useUserStore((state) => state.user);
+    const hasPermission = useUserStore((state) => state.hasPermission);
+
+    const availableChatChannels = useMemo(() => {
+        void user.permissions;
+        void user.senderUuid;
+        return getAvailableChatChannels(hasPermission);
+    }, [hasPermission, user.permissions, user.senderUuid]);
+
+    const totalChatUnread = useMemo(
+        () => availableChatChannels.reduce((acc, channel) => acc + (unreadByChannel[channel] ?? 0), 0),
+        [availableChatChannels, unreadByChannel]
+    );
+
+    const resolvedTitle = title || t('header.dashboard');
+
+    useEffect(() => {
+        const docBase = documentTitle || (subtitle ? `${resolvedTitle} · ${subtitle}` : resolvedTitle);
+        const brand = serverName?.trim() || t('sidebar.title');
+        const unreadPrefix = totalChatUnread > 0 ? `(${totalChatUnread > 99 ? '99+' : totalChatUnread}) ` : '';
+        document.title = `${unreadPrefix}${docBase} — ${brand}`;
+    }, [documentTitle, resolvedTitle, serverName, subtitle, t, totalChatUnread]);
 
     return (
         <header className='flex h-(--header-height) shrink-0 items-center gap-2 border-b transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-(--header-height)'>
             <div className='flex w-full items-center gap-1 px-4 lg:gap-2 lg:px-6'>
                 <SidebarTrigger className='-ml-1' />
                 <Separator orientation='vertical' className='mx-2 data-[orientation=vertical]:h-4' />
-                <h1 className='text-base font-medium'>{pageTitle}</h1>
+                <div className='flex min-w-0 items-center gap-2'>
+                    <h1 className='truncate text-base font-medium'>{resolvedTitle}</h1>
+                    {subtitle && (
+                        <>
+                            <span className='text-muted-foreground/50' aria-hidden='true'>
+                                ·
+                            </span>
+                            <span className='truncate text-sm text-muted-foreground'>{subtitle}</span>
+                        </>
+                    )}
+                </div>
                 <div className='ml-auto flex items-center gap-2'>
                     {onOpenCommandPalette && (
                         <Button

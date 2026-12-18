@@ -63,9 +63,11 @@ export function ChatMessageList({
 }: ChatMessageListProps) {
     const { t, locale } = useTranslation();
     const containerRef = useRef<HTMLDivElement>(null);
+    const listContentRef = useRef<HTMLDivElement>(null);
     const isNearBottomRef = useRef(true);
+    const shouldStickToBottomRef = useRef(true);
     const prevChannelRef = useRef<SupportedChatType>(channel);
-    const prevCountRef = useRef<number>(messages.length);
+    const prevCountRef = useRef<number>(0);
     const prevLastKeyRef = useRef<string | null>(null);
     const prependSnapshotRef = useRef<{ scrollHeight: number; scrollTop: number } | null>(null);
 
@@ -75,31 +77,35 @@ export function ChatMessageList({
     const scrollToBottom = (behavior: ScrollBehavior = 'auto') => {
         const el = containerRef.current;
         if (!el) return;
-        el.scrollTo({ top: el.scrollHeight, behavior });
         isNearBottomRef.current = true;
+        shouldStickToBottomRef.current = true;
+        el.scrollTo({ top: el.scrollHeight, behavior });
         setIsNearBottom(true);
         setUnseenCount(0);
     };
 
     const handleScroll = () => {
+        if (prependSnapshotRef.current) return;
         const el = containerRef.current;
         if (!el) return;
         const distanceFromBottom = el.scrollHeight - el.scrollTop - el.clientHeight;
         const near = distanceFromBottom <= BOTTOM_THRESHOLD_PX;
         isNearBottomRef.current = near;
+        shouldStickToBottomRef.current = near;
         setIsNearBottom(near);
         if (near) {
             setUnseenCount(0);
         }
     };
 
-    useEffect(() => {
+    useLayoutEffect(() => {
         if (prevChannelRef.current !== channel) {
             prevChannelRef.current = channel;
             prevCountRef.current = 0;
             prevLastKeyRef.current = null;
             prependSnapshotRef.current = null;
             isNearBottomRef.current = true;
+            shouldStickToBottomRef.current = true;
             setIsNearBottom(true);
             setUnseenCount(0);
         }
@@ -122,30 +128,53 @@ export function ChatMessageList({
             return;
         }
 
-        const wasEmpty = prevCountRef.current === 0;
         const addedCount = Math.max(0, messages.length - prevCountRef.current);
         const latestChanged = lastKey !== null && lastKey !== prevLastKeyRef.current;
 
-        if (wasEmpty && messages.length > 0) {
+        if (shouldStickToBottomRef.current && messages.length > 0) {
             el.scrollTop = el.scrollHeight;
             isNearBottomRef.current = true;
             setIsNearBottom(true);
             setUnseenCount(0);
-        } else if (latestChanged) {
-            if (isNearBottomRef.current) {
-                el.scrollTop = el.scrollHeight;
-                setUnseenCount(0);
-            } else if (addedCount > 0) {
-                setUnseenCount((prev) => prev + addedCount);
-            }
+        } else if (latestChanged && addedCount > 0) {
+            setUnseenCount((prev) => prev + addedCount);
         }
 
         prevCountRef.current = messages.length;
         prevLastKeyRef.current = lastKey;
-    }, [messages, loadingOlder]);
+    }, [channel, messages, loading, loadingOlder]);
+
+    useEffect(() => {
+        const el = containerRef.current;
+        if (!el || messages.length === 0) return;
+        if (shouldStickToBottomRef.current && !prependSnapshotRef.current) {
+            el.scrollTop = el.scrollHeight;
+        }
+    }, [channel, messages, loading, loadingOlder]);
+
+    useEffect(() => {
+        const el = containerRef.current;
+        const contentEl = listContentRef.current;
+        if (!el || !contentEl || messages.length === 0 || typeof ResizeObserver === 'undefined') {
+            return;
+        }
+
+        const observer = new ResizeObserver(() => {
+            if (shouldStickToBottomRef.current && !prependSnapshotRef.current) {
+                el.scrollTop = el.scrollHeight;
+            }
+        });
+        observer.observe(contentEl);
+
+        return () => {
+            observer.disconnect();
+        };
+    }, [channel, messages.length]);
 
     const handleTriggerLoadOlder = () => {
         const el = containerRef.current;
+        shouldStickToBottomRef.current = false;
+        isNearBottomRef.current = false;
         if (el) {
             prependSnapshotRef.current = {
                 scrollHeight: el.scrollHeight,
@@ -202,8 +231,8 @@ export function ChatMessageList({
     let previousDayKey: string | null = null;
 
     return (
-        <div className='relative flex min-h-0 flex-1 flex-col'>
-            <div ref={containerRef} onScroll={handleScroll} className='flex-1 overflow-y-auto px-3 py-3'>
+        <div className='relative flex min-h-0 flex-1 flex-col overflow-hidden'>
+            <div ref={containerRef} onScroll={handleScroll} className='min-h-0 flex-1 overflow-y-auto px-3 py-3'>
                 {hasMoreOlder && (
                     <div className='mb-3 flex justify-center'>
                         <Button
@@ -232,7 +261,7 @@ export function ChatMessageList({
                     </Alert>
                 )}
 
-                <div className='flex flex-col gap-1'>
+                <div ref={listContentRef} className='flex flex-col gap-1'>
                     {messages.map((entry, index) => {
                         const tsMs = normalizeTimestampMs(entry.createdAt);
                         const dayKey = tsMs > 0 ? formatDayKey(tsMs) : null;

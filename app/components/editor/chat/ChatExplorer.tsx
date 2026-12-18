@@ -303,8 +303,8 @@ export function ChatExplorer() {
     const channelMeta = CHAT_CHANNEL_UI[selectedChannel];
 
     return (
-        <Card className='flex min-h-0 flex-1 flex-col gap-0 overflow-hidden py-0'>
-            <CardHeader className='flex flex-col gap-3 border-b border-border/70 px-4 py-3.5'>
+        <Card className='flex h-full min-h-0 flex-1 flex-col gap-0 overflow-hidden py-0'>
+            <CardHeader className='flex shrink-0 flex-col gap-3 border-b border-border/70 px-4 py-3.5'>
                 <div className='flex flex-wrap items-start justify-between gap-3'>
                     <div className='flex flex-col gap-0.5'>
                         <div className='flex items-center gap-2'>
@@ -356,7 +356,7 @@ export function ChatExplorer() {
                 />
             </CardHeader>
 
-            <CardContent className='flex min-h-0 flex-1 flex-col p-0'>
+            <CardContent className='flex min-h-0 flex-1 flex-col overflow-hidden p-0'>
                 <ChatMessageList
                     channel={selectedChannel}
                     messages={currentMessages}

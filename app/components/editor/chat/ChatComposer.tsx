@@ -43,7 +43,7 @@ export function ChatComposer({
 
     if (channel === ChatType.CHAT_FREEZE) {
         return (
-            <div className='flex items-center gap-2 border-t border-border/70 bg-muted/25 px-4 py-3 text-xs text-muted-foreground'>
+            <div className='flex shrink-0 items-center gap-2 border-t border-border/70 bg-muted/25 px-4 py-3 text-xs text-muted-foreground'>
                 <Snowflake className='size-4 shrink-0 text-sky-500' />
                 <span>{t('chat.readOnlyFreeze')}</span>
             </div>
@@ -52,7 +52,7 @@ export function ChatComposer({
 
     if (!canSend) {
         return (
-            <div className='flex items-center gap-2 border-t border-border/70 bg-muted/25 px-4 py-3 text-xs text-muted-foreground'>
+            <div className='flex shrink-0 items-center gap-2 border-t border-border/70 bg-muted/25 px-4 py-3 text-xs text-muted-foreground'>
                 <Lock className='size-4 shrink-0' />
                 <span>{t('chat.readOnlyNoPermission')}</span>
             </div>
@@ -107,7 +107,7 @@ export function ChatComposer({
     };
 
     return (
-        <div className='flex flex-col gap-2.5 border-t border-border/70 bg-muted/15 px-4 py-3'>
+        <div className='flex shrink-0 flex-col gap-2.5 border-t border-border/70 bg-muted/15 px-4 py-3'>
             {isHelpOp && (
                 <HelpOpTargetPicker
                     target={helpOpTarget}

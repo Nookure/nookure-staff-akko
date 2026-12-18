@@ -52,7 +52,7 @@ const Chat = () => {
     }
 
     return (
-        <div className='flex h-[calc(100svh-var(--header-height)-1rem)] min-h-[520px] flex-1 flex-col p-4 lg:p-6'>
+        <div className='flex h-[calc(100dvh-var(--header-height))] max-h-[calc(100dvh-var(--header-height))] min-h-0 flex-col overflow-hidden p-4 md:h-[calc(100dvh-var(--header-height)-1rem)] md:max-h-[calc(100dvh-var(--header-height)-1rem)] lg:p-6'>
             <ChatExplorer />
         </div>
     );

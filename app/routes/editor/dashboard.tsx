@@ -4,10 +4,15 @@ import { OnlinePlayersWidget } from '@/components/editor/dashboard/OnlinePlayers
 import { PunishmentsWidget } from '@/components/editor/punishments/PunishmentsWidget';
 import type { StatsTimeRange } from '@/components/editor/shared/TimeRangeSelector';
 import { PlayerStatistics } from '@/components/editor/statistics/PlayerStatistics';
+import { usePageTitle } from '@/hooks/use-page-title';
+import { useTranslation } from '@/i18n/i18n';
 import { useGlobalModalsStore } from '@/store/player-inspect-store';
 import { useState } from 'react';
 
 const Dashboard = () => {
+    const { t } = useTranslation();
+    usePageTitle(t('header.dashboard'));
+
     const [statsRange, setStatsRange] = useState<StatsTimeRange>('today');
     const inspectPlayer = useGlobalModalsStore((state) => state.inspectPlayer);
     const openCreatePunishment = useGlobalModalsStore((state) => state.openCreatePunishment);

@@ -10,6 +10,7 @@ import {
 import { TopPlayersLeaderboard } from '@/components/editor/statistics/TopPlayersLeaderboard';
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { usePageTitle } from '@/hooks/use-page-title';
 import { useTranslation } from '@/i18n/i18n';
 import { downloadCsv, downloadJson } from '@/lib/export';
 import { canSeeStats } from '@/lib/player';
@@ -18,6 +19,7 @@ import { useUserStore } from '@/store/user-store';
 
 export default function StatisticsPlayersPage() {
     const { t } = useTranslation();
+    usePageTitle(t('header.statsActivePlayers'));
     const hasPermission = useUserStore((s) => s.hasPermission);
 
     const [preset, setPreset] = React.useState<StatisticsRangePreset>('30d');

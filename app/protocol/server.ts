@@ -58,6 +58,11 @@ export interface ServerBranding {
     serverLogoUrl?: string | undefined;
 }
 
+/** 0x30 (Clientbound) */
+export interface ServerAkkoProtocol {
+    protocolVersion: number;
+}
+
 export interface PlayerInfo {
     username: string;
     uuid: string;
@@ -345,6 +350,79 @@ export const ServerBranding: MessageFns<ServerBranding> = {
         const message = createBaseServerBranding();
         message.serverName = object.serverName ?? '';
         message.serverLogoUrl = object.serverLogoUrl ?? undefined;
+        return message;
+    },
+};
+
+function createBaseServerAkkoProtocol(): ServerAkkoProtocol {
+    return { protocolVersion: 0 };
+}
+
+export const ServerAkkoProtocol: MessageFns<ServerAkkoProtocol> = {
+    encode(message: ServerAkkoProtocol, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+        if (message.protocolVersion !== 0) {
+            writer.uint32(8).uint32(message.protocolVersion);
+        }
+        return writer;
+    },
+
+    decode(input: BinaryReader | Uint8Array, length?: number): ServerAkkoProtocol {
+        const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+        const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+        if (previousRecursionDepth >= 100) {
+            throw new globalThis.Error('protobuf decode recursion limit exceeded');
+        }
+        (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+        try {
+            const end = length === undefined ? reader.len : reader.pos + length;
+            const message = createBaseServerAkkoProtocol();
+            while (reader.pos < end) {
+                const tag = reader.uint32();
+                switch (tag >>> 3) {
+                    case 1: {
+                        if (tag !== 8) {
+                            break;
+                        }
+
+                        message.protocolVersion = reader.uint32();
+                        continue;
+                    }
+                }
+                if ((tag & 7) === 4 || tag === 0) {
+                    break;
+                }
+                reader.skip(tag & 7);
+            }
+            return message;
+        } finally {
+            (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+        }
+    },
+
+    fromJSON(object: any): ServerAkkoProtocol {
+        return {
+            protocolVersion: isSet(object.protocolVersion)
+                ? globalThis.Number(object.protocolVersion)
+                : isSet(object.protocol_version)
+                  ? globalThis.Number(object.protocol_version)
+                  : 0,
+        };
+    },
+
+    toJSON(message: ServerAkkoProtocol): unknown {
+        const obj: any = {};
+        if (message.protocolVersion !== 0) {
+            obj.protocolVersion = Math.round(message.protocolVersion);
+        }
+        return obj;
+    },
+
+    create<I extends Exact<DeepPartial<ServerAkkoProtocol>, I>>(base?: I): ServerAkkoProtocol {
+        return ServerAkkoProtocol.fromPartial(base ?? ({} as any));
+    },
+    fromPartial<I extends Exact<DeepPartial<ServerAkkoProtocol>, I>>(object: I): ServerAkkoProtocol {
+        const message = createBaseServerAkkoProtocol();
+        message.protocolVersion = object.protocolVersion ?? 0;
         return message;
     },
 };

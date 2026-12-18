@@ -1,6 +1,13 @@
 import { ActionDefinitionsSync, ActionNotification, ActionQueryRequest, ActionQueryResponse } from '@/protocol/action';
 import { AuthComplete, AuthKey, Disconnect, PermissionsUpdate, type MessageFns } from '@/protocol/auth';
 import {
+    ChatHistoryQueryRequest,
+    ChatHistoryQueryResponse,
+    ChatMessageNotification,
+    SendChatMessageRequest,
+    SendChatMessageResponse,
+} from '@/protocol/chat';
+import {
     InventoryQueryRequest,
     InventoryQueryResponse,
     InventoryRollbackRequest,
@@ -48,6 +55,7 @@ import {
     BulkPlayerInfo,
     PlayerJoin,
     PlayerLeave,
+    ServerAkkoProtocol,
     ServerBranding,
     ServerTelemetry,
     StaffStateUpdate,
@@ -91,6 +99,12 @@ const Permissions = {
     STAFF_NOTES_EDIT_OTHERS: 'nookure.staff.notes.edit.others',
     STAFF_NOTES_REMOVE: 'nookure.staff.notes.remove',
     STAFF_NOTES_REMOVE_OTHERS: 'nookure.staff.notes.remove.others',
+    CHAT_VIEW: 'nookure.staff.chat.view',
+    CHAT_SEND: 'nookure.staff.chat.send',
+    STAFF_CHAT: 'nookure.staff.staffchat',
+    STAFF_FREEZE: 'nookure.staff.freeze',
+    HELPOP_RECEIVE: 'nookure.staff.helpop.receive',
+    HELPOP_REPLY: 'nookure.staff.helpop.reply',
 };
 
 export enum PacketDirection {
@@ -345,6 +359,28 @@ export const AkkoPacketRegistry = {
         true,
         [Permissions.STATISTICS_VIEW_PERMISSION, Permissions.STAFF_ADMIN_PERMISSION]
     ),
+    CHAT_HISTORY_QUERY_REQUEST: new AkkoPacketRegistryEntry(
+        'CHAT_HISTORY_QUERY_REQUEST',
+        0x2d,
+        ChatHistoryQueryRequest,
+        PacketDirection.SERVERBOUND,
+        true,
+        [
+            Permissions.CHAT_VIEW,
+            Permissions.STAFF_CHAT,
+            Permissions.STAFF_FREEZE,
+            Permissions.HELPOP_RECEIVE,
+            Permissions.STAFF_ADMIN_PERMISSION,
+        ]
+    ),
+    SEND_CHAT_MESSAGE_REQUEST: new AkkoPacketRegistryEntry(
+        'SEND_CHAT_MESSAGE_REQUEST',
+        0x2e,
+        SendChatMessageRequest,
+        PacketDirection.SERVERBOUND,
+        true,
+        [Permissions.CHAT_SEND, Permissions.STAFF_CHAT, Permissions.HELPOP_REPLY, Permissions.STAFF_ADMIN_PERMISSION]
+    ),
     AUTH_KEY_RESPONSE: new AkkoPacketRegistryEntry(
         'AUTH_KEY_RESPONSE',
         0x02,
@@ -593,6 +629,34 @@ export const AkkoPacketRegistry = {
         ModerationStatisticsQueryResponse,
         PacketDirection.CLIENTBOUND,
         true
+    ),
+    CHAT_HISTORY_QUERY_RESPONSE: new AkkoPacketRegistryEntry(
+        'CHAT_HISTORY_QUERY_RESPONSE',
+        0x2d,
+        ChatHistoryQueryResponse,
+        PacketDirection.CLIENTBOUND,
+        true
+    ),
+    SEND_CHAT_MESSAGE_RESPONSE: new AkkoPacketRegistryEntry(
+        'SEND_CHAT_MESSAGE_RESPONSE',
+        0x2e,
+        SendChatMessageResponse,
+        PacketDirection.CLIENTBOUND,
+        true
+    ),
+    CHAT_MESSAGE_NOTIFICATION: new AkkoPacketRegistryEntry(
+        'CHAT_MESSAGE_NOTIFICATION',
+        0x2f,
+        ChatMessageNotification,
+        PacketDirection.CLIENTBOUND,
+        false
+    ),
+    SERVER_AKKO_PROTOCOL: new AkkoPacketRegistryEntry(
+        'SERVER_AKKO_PROTOCOL',
+        0x30,
+        ServerAkkoProtocol,
+        PacketDirection.CLIENTBOUND,
+        false
     ),
 } as const;
 

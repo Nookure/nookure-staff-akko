@@ -13,6 +13,7 @@ import { StatisticsKpiGrid } from '@/components/editor/statistics/StatisticsKpiG
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useDaiana } from '@/hooks/daiana';
+import { usePageTitle } from '@/hooks/use-page-title';
 import { useTranslation } from '@/i18n/i18n';
 import { downloadCsv, downloadJson } from '@/lib/export';
 import { canSeeStats } from '@/lib/player';
@@ -30,6 +31,7 @@ import { useUserStore } from '@/store/user-store';
 
 export default function StatisticsActivityPage() {
     const { t } = useTranslation();
+    usePageTitle(t('header.statsActivity'));
     const { serverApi, isAuthenticated } = useDaiana();
     const hasPermission = useUserStore((s) => s.hasPermission);
 

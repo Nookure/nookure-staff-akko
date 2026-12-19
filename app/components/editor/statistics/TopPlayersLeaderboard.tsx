@@ -82,6 +82,7 @@ export function TopPlayersLeaderboard({
     const [totalPages, setTotalPages] = React.useState(0);
     const [totalElements, setTotalElements] = React.useState(0);
     const [totalPlaytime, setTotalPlaytime] = React.useState(0);
+    const [nonAfkPlaytime, setNonAfkPlaytime] = React.useState(0);
     const [totalSessions, setTotalSessions] = React.useState(0);
 
     React.useEffect(() => {
@@ -118,6 +119,7 @@ export function TopPlayersLeaderboard({
                 setTotalPages(res.pagination?.totalPages ?? 0);
                 setTotalElements(res.pagination?.totalElements ?? res.players.length);
                 setTotalPlaytime(res.totalPlaytimeSeconds);
+                setNonAfkPlaytime(res.nonAfkPlaytimeSeconds);
                 setTotalSessions(res.totalSessions);
                 onDataLoaded?.(res.players);
             })
@@ -165,6 +167,7 @@ export function TopPlayersLeaderboard({
                         {t('statistics.topPlayers.summaryTotal', {
                             players: totalElements,
                             playtime: formatPlaytimeSeconds(totalPlaytime),
+                            nonAfkPlaytime: formatPlaytimeSeconds(nonAfkPlaytime),
                             sessions: totalSessions,
                         })}
                     </CardDescription>
@@ -285,6 +288,13 @@ export function TopPlayersLeaderboard({
                                                         <span className='text-[11px] text-muted-foreground'>
                                                             {sharePct.toFixed(1)}%
                                                         </span>
+                                                    </div>
+                                                    <div className='text-[10px] text-muted-foreground'>
+                                                        {t('statistics.topPlayers.nonAfkPlaytimeValue', {
+                                                            playtime: formatPlaytimeSeconds(
+                                                                entry.nonAfkPlaytimeSeconds
+                                                            ),
+                                                        })}
                                                     </div>
                                                     <Progress value={barPct} className='h-1.5' />
                                                 </div>

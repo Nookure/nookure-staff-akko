@@ -69,6 +69,7 @@ export interface PlayerSessionEntry {
     startedAt: number;
     endedAt: number;
     durationSeconds: number;
+    isAfkTime: boolean;
 }
 
 export interface OnlineSnapshotEntry {
@@ -111,6 +112,7 @@ export interface PlayerSessionQueryResponse {
     pagination: Pagination | undefined;
     totalPlaytimeSeconds: number;
     averageDurationSeconds: number;
+    nonAfkPlaytimeSeconds: number;
 }
 
 /** 0x1B (Serverbound) */
@@ -153,6 +155,7 @@ export interface TopPlayerEntry {
     longestSessionSeconds: number;
     lastSeen: number;
     online: boolean;
+    nonAfkPlaytimeSeconds: number;
 }
 
 export interface PeriodKpiSummary {
@@ -164,6 +167,7 @@ export interface PeriodKpiSummary {
     totalPlaytimeSeconds: number;
     averageSessionDurationSeconds: number;
     averageSessionsPerPlayer: number;
+    nonAfkPlaytimeSeconds: number;
 }
 
 export interface HeatmapCell {
@@ -218,6 +222,7 @@ export interface TopPlayersQueryResponse {
     pagination: Pagination | undefined;
     totalPlaytimeSeconds: number;
     totalSessions: number;
+    nonAfkPlaytimeSeconds: number;
 }
 
 /** 0x2B (Serverbound) */
@@ -260,7 +265,7 @@ export interface ModerationStatisticsQueryResponse {
 }
 
 function createBasePlayerSessionEntry(): PlayerSessionEntry {
-    return { id: 0, player: undefined, startedAt: 0, endedAt: 0, durationSeconds: 0 };
+    return { id: 0, player: undefined, startedAt: 0, endedAt: 0, durationSeconds: 0, isAfkTime: false };
 }
 
 export const PlayerSessionEntry: MessageFns<PlayerSessionEntry> = {
@@ -279,6 +284,9 @@ export const PlayerSessionEntry: MessageFns<PlayerSessionEntry> = {
         }
         if (message.durationSeconds !== 0) {
             writer.uint32(40).int64(message.durationSeconds);
+        }
+        if (message.isAfkTime !== false) {
+            writer.uint32(48).bool(message.isAfkTime);
         }
         return writer;
     },
@@ -336,6 +344,14 @@ export const PlayerSessionEntry: MessageFns<PlayerSessionEntry> = {
                         message.durationSeconds = longToNumber(reader.int64());
                         continue;
                     }
+                    case 6: {
+                        if (tag !== 48) {
+                            break;
+                        }
+
+                        message.isAfkTime = reader.bool();
+                        continue;
+                    }
                 }
                 if ((tag & 7) === 4 || tag === 0) {
                     break;
@@ -367,6 +383,11 @@ export const PlayerSessionEntry: MessageFns<PlayerSessionEntry> = {
                 : isSet(object.duration_seconds)
                   ? globalThis.Number(object.duration_seconds)
                   : 0,
+            isAfkTime: isSet(object.isAfkTime)
+                ? globalThis.Boolean(object.isAfkTime)
+                : isSet(object.is_afk_time)
+                  ? globalThis.Boolean(object.is_afk_time)
+                  : false,
         };
     },
 
@@ -387,6 +408,9 @@ export const PlayerSessionEntry: MessageFns<PlayerSessionEntry> = {
         if (message.durationSeconds !== 0) {
             obj.durationSeconds = Math.round(message.durationSeconds);
         }
+        if (message.isAfkTime !== false) {
+            obj.isAfkTime = message.isAfkTime;
+        }
         return obj;
     },
 
@@ -401,6 +425,7 @@ export const PlayerSessionEntry: MessageFns<PlayerSessionEntry> = {
         message.startedAt = object.startedAt ?? 0;
         message.endedAt = object.endedAt ?? 0;
         message.durationSeconds = object.durationSeconds ?? 0;
+        message.isAfkTime = object.isAfkTime ?? false;
         return message;
     },
 };
@@ -992,7 +1017,13 @@ export const PlayerSessionQueryRequest: MessageFns<PlayerSessionQueryRequest> = 
 };
 
 function createBasePlayerSessionQueryResponse(): PlayerSessionQueryResponse {
-    return { sessions: [], pagination: undefined, totalPlaytimeSeconds: 0, averageDurationSeconds: 0 };
+    return {
+        sessions: [],
+        pagination: undefined,
+        totalPlaytimeSeconds: 0,
+        averageDurationSeconds: 0,
+        nonAfkPlaytimeSeconds: 0,
+    };
 }
 
 export const PlayerSessionQueryResponse: MessageFns<PlayerSessionQueryResponse> = {
@@ -1008,6 +1039,9 @@ export const PlayerSessionQueryResponse: MessageFns<PlayerSessionQueryResponse> 
         }
         if (message.averageDurationSeconds !== 0) {
             writer.uint32(33).double(message.averageDurationSeconds);
+        }
+        if (message.nonAfkPlaytimeSeconds !== 0) {
+            writer.uint32(40).int64(message.nonAfkPlaytimeSeconds);
         }
         return writer;
     },
@@ -1057,6 +1091,14 @@ export const PlayerSessionQueryResponse: MessageFns<PlayerSessionQueryResponse> 
                         message.averageDurationSeconds = reader.double();
                         continue;
                     }
+                    case 5: {
+                        if (tag !== 40) {
+                            break;
+                        }
+
+                        message.nonAfkPlaytimeSeconds = longToNumber(reader.int64());
+                        continue;
+                    }
                 }
                 if ((tag & 7) === 4 || tag === 0) {
                     break;
@@ -1085,6 +1127,11 @@ export const PlayerSessionQueryResponse: MessageFns<PlayerSessionQueryResponse> 
                 : isSet(object.average_duration_seconds)
                   ? globalThis.Number(object.average_duration_seconds)
                   : 0,
+            nonAfkPlaytimeSeconds: isSet(object.nonAfkPlaytimeSeconds)
+                ? globalThis.Number(object.nonAfkPlaytimeSeconds)
+                : isSet(object.non_afk_playtime_seconds)
+                  ? globalThis.Number(object.non_afk_playtime_seconds)
+                  : 0,
         };
     },
 
@@ -1102,6 +1149,9 @@ export const PlayerSessionQueryResponse: MessageFns<PlayerSessionQueryResponse> 
         if (message.averageDurationSeconds !== 0) {
             obj.averageDurationSeconds = floatToJson(message.averageDurationSeconds);
         }
+        if (message.nonAfkPlaytimeSeconds !== 0) {
+            obj.nonAfkPlaytimeSeconds = Math.round(message.nonAfkPlaytimeSeconds);
+        }
         return obj;
     },
 
@@ -1117,6 +1167,7 @@ export const PlayerSessionQueryResponse: MessageFns<PlayerSessionQueryResponse> 
                 : undefined;
         message.totalPlaytimeSeconds = object.totalPlaytimeSeconds ?? 0;
         message.averageDurationSeconds = object.averageDurationSeconds ?? 0;
+        message.nonAfkPlaytimeSeconds = object.nonAfkPlaytimeSeconds ?? 0;
         return message;
     },
 };
@@ -1611,6 +1662,7 @@ function createBaseTopPlayerEntry(): TopPlayerEntry {
         longestSessionSeconds: 0,
         lastSeen: 0,
         online: false,
+        nonAfkPlaytimeSeconds: 0,
     };
 }
 
@@ -1636,6 +1688,9 @@ export const TopPlayerEntry: MessageFns<TopPlayerEntry> = {
         }
         if (message.online !== false) {
             writer.uint32(56).bool(message.online);
+        }
+        if (message.nonAfkPlaytimeSeconds !== 0) {
+            writer.uint32(64).int64(message.nonAfkPlaytimeSeconds);
         }
         return writer;
     },
@@ -1709,6 +1764,14 @@ export const TopPlayerEntry: MessageFns<TopPlayerEntry> = {
                         message.online = reader.bool();
                         continue;
                     }
+                    case 8: {
+                        if (tag !== 64) {
+                            break;
+                        }
+
+                        message.nonAfkPlaytimeSeconds = longToNumber(reader.int64());
+                        continue;
+                    }
                 }
                 if ((tag & 7) === 4 || tag === 0) {
                     break;
@@ -1750,6 +1813,11 @@ export const TopPlayerEntry: MessageFns<TopPlayerEntry> = {
                   ? globalThis.Number(object.last_seen)
                   : 0,
             online: isSet(object.online) ? globalThis.Boolean(object.online) : false,
+            nonAfkPlaytimeSeconds: isSet(object.nonAfkPlaytimeSeconds)
+                ? globalThis.Number(object.nonAfkPlaytimeSeconds)
+                : isSet(object.non_afk_playtime_seconds)
+                  ? globalThis.Number(object.non_afk_playtime_seconds)
+                  : 0,
         };
     },
 
@@ -1776,6 +1844,9 @@ export const TopPlayerEntry: MessageFns<TopPlayerEntry> = {
         if (message.online !== false) {
             obj.online = message.online;
         }
+        if (message.nonAfkPlaytimeSeconds !== 0) {
+            obj.nonAfkPlaytimeSeconds = Math.round(message.nonAfkPlaytimeSeconds);
+        }
         return obj;
     },
 
@@ -1792,6 +1863,7 @@ export const TopPlayerEntry: MessageFns<TopPlayerEntry> = {
         message.longestSessionSeconds = object.longestSessionSeconds ?? 0;
         message.lastSeen = object.lastSeen ?? 0;
         message.online = object.online ?? false;
+        message.nonAfkPlaytimeSeconds = object.nonAfkPlaytimeSeconds ?? 0;
         return message;
     },
 };
@@ -1806,6 +1878,7 @@ function createBasePeriodKpiSummary(): PeriodKpiSummary {
         totalPlaytimeSeconds: 0,
         averageSessionDurationSeconds: 0,
         averageSessionsPerPlayer: 0,
+        nonAfkPlaytimeSeconds: 0,
     };
 }
 
@@ -1834,6 +1907,9 @@ export const PeriodKpiSummary: MessageFns<PeriodKpiSummary> = {
         }
         if (message.averageSessionsPerPlayer !== 0) {
             writer.uint32(65).double(message.averageSessionsPerPlayer);
+        }
+        if (message.nonAfkPlaytimeSeconds !== 0) {
+            writer.uint32(72).int64(message.nonAfkPlaytimeSeconds);
         }
         return writer;
     },
@@ -1915,6 +1991,14 @@ export const PeriodKpiSummary: MessageFns<PeriodKpiSummary> = {
                         message.averageSessionsPerPlayer = reader.double();
                         continue;
                     }
+                    case 9: {
+                        if (tag !== 72) {
+                            break;
+                        }
+
+                        message.nonAfkPlaytimeSeconds = longToNumber(reader.int64());
+                        continue;
+                    }
                 }
                 if ((tag & 7) === 4 || tag === 0) {
                     break;
@@ -1969,6 +2053,11 @@ export const PeriodKpiSummary: MessageFns<PeriodKpiSummary> = {
                 : isSet(object.average_sessions_per_player)
                   ? globalThis.Number(object.average_sessions_per_player)
                   : 0,
+            nonAfkPlaytimeSeconds: isSet(object.nonAfkPlaytimeSeconds)
+                ? globalThis.Number(object.nonAfkPlaytimeSeconds)
+                : isSet(object.non_afk_playtime_seconds)
+                  ? globalThis.Number(object.non_afk_playtime_seconds)
+                  : 0,
         };
     },
 
@@ -1998,6 +2087,9 @@ export const PeriodKpiSummary: MessageFns<PeriodKpiSummary> = {
         if (message.averageSessionsPerPlayer !== 0) {
             obj.averageSessionsPerPlayer = floatToJson(message.averageSessionsPerPlayer);
         }
+        if (message.nonAfkPlaytimeSeconds !== 0) {
+            obj.nonAfkPlaytimeSeconds = Math.round(message.nonAfkPlaytimeSeconds);
+        }
         return obj;
     },
 
@@ -2014,6 +2106,7 @@ export const PeriodKpiSummary: MessageFns<PeriodKpiSummary> = {
         message.totalPlaytimeSeconds = object.totalPlaytimeSeconds ?? 0;
         message.averageSessionDurationSeconds = object.averageSessionDurationSeconds ?? 0;
         message.averageSessionsPerPlayer = object.averageSessionsPerPlayer ?? 0;
+        message.nonAfkPlaytimeSeconds = object.nonAfkPlaytimeSeconds ?? 0;
         return message;
     },
 };
@@ -2781,7 +2874,7 @@ export const TopPlayersQueryRequest: MessageFns<TopPlayersQueryRequest> = {
 };
 
 function createBaseTopPlayersQueryResponse(): TopPlayersQueryResponse {
-    return { players: [], pagination: undefined, totalPlaytimeSeconds: 0, totalSessions: 0 };
+    return { players: [], pagination: undefined, totalPlaytimeSeconds: 0, totalSessions: 0, nonAfkPlaytimeSeconds: 0 };
 }
 
 export const TopPlayersQueryResponse: MessageFns<TopPlayersQueryResponse> = {
@@ -2797,6 +2890,9 @@ export const TopPlayersQueryResponse: MessageFns<TopPlayersQueryResponse> = {
         }
         if (message.totalSessions !== 0) {
             writer.uint32(32).int32(message.totalSessions);
+        }
+        if (message.nonAfkPlaytimeSeconds !== 0) {
+            writer.uint32(40).int64(message.nonAfkPlaytimeSeconds);
         }
         return writer;
     },
@@ -2846,6 +2942,14 @@ export const TopPlayersQueryResponse: MessageFns<TopPlayersQueryResponse> = {
                         message.totalSessions = reader.int32();
                         continue;
                     }
+                    case 5: {
+                        if (tag !== 40) {
+                            break;
+                        }
+
+                        message.nonAfkPlaytimeSeconds = longToNumber(reader.int64());
+                        continue;
+                    }
                 }
                 if ((tag & 7) === 4 || tag === 0) {
                     break;
@@ -2874,6 +2978,11 @@ export const TopPlayersQueryResponse: MessageFns<TopPlayersQueryResponse> = {
                 : isSet(object.total_sessions)
                   ? globalThis.Number(object.total_sessions)
                   : 0,
+            nonAfkPlaytimeSeconds: isSet(object.nonAfkPlaytimeSeconds)
+                ? globalThis.Number(object.nonAfkPlaytimeSeconds)
+                : isSet(object.non_afk_playtime_seconds)
+                  ? globalThis.Number(object.non_afk_playtime_seconds)
+                  : 0,
         };
     },
 
@@ -2891,6 +3000,9 @@ export const TopPlayersQueryResponse: MessageFns<TopPlayersQueryResponse> = {
         if (message.totalSessions !== 0) {
             obj.totalSessions = Math.round(message.totalSessions);
         }
+        if (message.nonAfkPlaytimeSeconds !== 0) {
+            obj.nonAfkPlaytimeSeconds = Math.round(message.nonAfkPlaytimeSeconds);
+        }
         return obj;
     },
 
@@ -2906,6 +3018,7 @@ export const TopPlayersQueryResponse: MessageFns<TopPlayersQueryResponse> = {
                 : undefined;
         message.totalPlaytimeSeconds = object.totalPlaytimeSeconds ?? 0;
         message.totalSessions = object.totalSessions ?? 0;
+        message.nonAfkPlaytimeSeconds = object.nonAfkPlaytimeSeconds ?? 0;
         return message;
     },
 };

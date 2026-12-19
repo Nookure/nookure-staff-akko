@@ -56,6 +56,7 @@ export default function StatisticsPlayersPage() {
                     username: p.player?.username ?? '',
                     uuid: p.player?.uuid ?? '',
                     totalPlaytimeSeconds: p.totalPlaytimeSeconds,
+                    nonAfkPlaytimeSeconds: p.nonAfkPlaytimeSeconds,
                     sessionCount: p.sessionCount,
                     averageSessionSeconds: Math.round(p.averageSessionSeconds),
                     longestSessionSeconds: p.longestSessionSeconds,
@@ -72,6 +73,7 @@ export default function StatisticsPlayersPage() {
                     startedAt: new Date(s.startedAt).toISOString(),
                     endedAt: new Date(s.endedAt).toISOString(),
                     durationSeconds: s.durationSeconds,
+                    isAfkTime: s.isAfkTime,
                 })),
                 `player-sessions-${preset}`
             );

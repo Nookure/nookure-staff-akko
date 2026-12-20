@@ -394,6 +394,7 @@ export const PlayerDetailView = ({
     }
 
     const totalPlaytime = profile?.activity?.totalPlaytimeSeconds ?? summary?.totalPlaytimeSeconds ?? 0;
+    const nonAfkPlaytime = profile?.activity?.nonAfkPlaytimeSeconds ?? summary?.nonAfkPlaytimeSeconds ?? 0;
     const totalSessions = profile?.activity?.totalSessions ?? 0;
     const avgSession = profile?.activity?.averageSessionDurationSeconds ?? 0;
     const totalPunishments = profile?.punishments?.totalPunishmentsCount ?? summary?.totalPunishmentsCount ?? 0;
@@ -710,6 +711,11 @@ export const PlayerDetailView = ({
                             <div className='mt-0.5 text-base font-semibold tabular-nums'>
                                 {formatPlaytimeSeconds(totalPlaytime)}
                             </div>
+                            <div className='mt-0.5 text-[10px] text-muted-foreground tabular-nums'>
+                                {t('playerProfile.summary.nonAfkPlaytime', {
+                                    playtime: formatPlaytimeSeconds(nonAfkPlaytime),
+                                })}
+                            </div>
                             {totalSessions > 0 && (
                                 <div className='mt-0.5 text-[10px] text-muted-foreground tabular-nums'>
                                     {t('playerProfile.summary.sessions', {
@@ -915,6 +921,13 @@ export const PlayerDetailView = ({
                                                                     </div>
                                                                 </div>
                                                             </div>
+                                                            <Badge variant='outline' className='text-[10px]'>
+                                                                {t('statistics.topPlayers.nonAfkPlaytimeValue', {
+                                                                    playtime: formatPlaytimeSeconds(
+                                                                        session.nonAfkDurationSeconds
+                                                                    ),
+                                                                })}
+                                                            </Badge>
                                                             <Badge
                                                                 variant='secondary'
                                                                 className='font-mono text-[11px]'

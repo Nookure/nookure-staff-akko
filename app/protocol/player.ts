@@ -201,6 +201,7 @@ export interface OfflinePlayerSummary {
     totalPunishmentsCount: number;
     notesCount: number;
     totalPlaytimeSeconds: number;
+    nonAfkPlaytimeSeconds: number;
 }
 
 export interface PlayerActivitySummary {
@@ -210,6 +211,7 @@ export interface PlayerActivitySummary {
     lastSession?: PlayerSessionEntry | undefined;
     recentSessions: PlayerSessionEntry[];
     recentActions: ActionEntry[];
+    nonAfkPlaytimeSeconds: number;
 }
 
 export interface PlayerPunishmentSummary {
@@ -758,6 +760,7 @@ function createBaseOfflinePlayerSummary(): OfflinePlayerSummary {
         totalPunishmentsCount: 0,
         notesCount: 0,
         totalPlaytimeSeconds: 0,
+        nonAfkPlaytimeSeconds: 0,
     };
 }
 
@@ -816,6 +819,9 @@ export const OfflinePlayerSummary: MessageFns<OfflinePlayerSummary> = {
         }
         if (message.totalPlaytimeSeconds !== 0) {
             writer.uint32(144).int64(message.totalPlaytimeSeconds);
+        }
+        if (message.nonAfkPlaytimeSeconds !== 0) {
+            writer.uint32(152).int64(message.nonAfkPlaytimeSeconds);
         }
         return writer;
     },
@@ -977,6 +983,14 @@ export const OfflinePlayerSummary: MessageFns<OfflinePlayerSummary> = {
                         message.totalPlaytimeSeconds = longToNumber(reader.int64());
                         continue;
                     }
+                    case 19: {
+                        if (tag !== 152) {
+                            break;
+                        }
+
+                        message.nonAfkPlaytimeSeconds = longToNumber(reader.int64());
+                        continue;
+                    }
                 }
                 if ((tag & 7) === 4 || tag === 0) {
                     break;
@@ -1057,6 +1071,11 @@ export const OfflinePlayerSummary: MessageFns<OfflinePlayerSummary> = {
                 : isSet(object.total_playtime_seconds)
                   ? globalThis.Number(object.total_playtime_seconds)
                   : 0,
+            nonAfkPlaytimeSeconds: isSet(object.nonAfkPlaytimeSeconds)
+                ? globalThis.Number(object.nonAfkPlaytimeSeconds)
+                : isSet(object.non_afk_playtime_seconds)
+                  ? globalThis.Number(object.non_afk_playtime_seconds)
+                  : 0,
         };
     },
 
@@ -1116,6 +1135,9 @@ export const OfflinePlayerSummary: MessageFns<OfflinePlayerSummary> = {
         if (message.totalPlaytimeSeconds !== 0) {
             obj.totalPlaytimeSeconds = Math.round(message.totalPlaytimeSeconds);
         }
+        if (message.nonAfkPlaytimeSeconds !== 0) {
+            obj.nonAfkPlaytimeSeconds = Math.round(message.nonAfkPlaytimeSeconds);
+        }
         return obj;
     },
 
@@ -1142,6 +1164,7 @@ export const OfflinePlayerSummary: MessageFns<OfflinePlayerSummary> = {
         message.totalPunishmentsCount = object.totalPunishmentsCount ?? 0;
         message.notesCount = object.notesCount ?? 0;
         message.totalPlaytimeSeconds = object.totalPlaytimeSeconds ?? 0;
+        message.nonAfkPlaytimeSeconds = object.nonAfkPlaytimeSeconds ?? 0;
         return message;
     },
 };
@@ -1154,6 +1177,7 @@ function createBasePlayerActivitySummary(): PlayerActivitySummary {
         lastSession: undefined,
         recentSessions: [],
         recentActions: [],
+        nonAfkPlaytimeSeconds: 0,
     };
 }
 
@@ -1176,6 +1200,9 @@ export const PlayerActivitySummary: MessageFns<PlayerActivitySummary> = {
         }
         for (const v of message.recentActions) {
             ActionEntry.encode(v!, writer.uint32(50).fork()).join();
+        }
+        if (message.nonAfkPlaytimeSeconds !== 0) {
+            writer.uint32(56).int64(message.nonAfkPlaytimeSeconds);
         }
         return writer;
     },
@@ -1241,6 +1268,14 @@ export const PlayerActivitySummary: MessageFns<PlayerActivitySummary> = {
                         message.recentActions.push(ActionEntry.decode(reader, reader.uint32()));
                         continue;
                     }
+                    case 7: {
+                        if (tag !== 56) {
+                            break;
+                        }
+
+                        message.nonAfkPlaytimeSeconds = longToNumber(reader.int64());
+                        continue;
+                    }
                 }
                 if ((tag & 7) === 4 || tag === 0) {
                     break;
@@ -1285,6 +1320,11 @@ export const PlayerActivitySummary: MessageFns<PlayerActivitySummary> = {
                 : globalThis.Array.isArray(object?.recent_actions)
                   ? object.recent_actions.map((e: any) => ActionEntry.fromJSON(e))
                   : [],
+            nonAfkPlaytimeSeconds: isSet(object.nonAfkPlaytimeSeconds)
+                ? globalThis.Number(object.nonAfkPlaytimeSeconds)
+                : isSet(object.non_afk_playtime_seconds)
+                  ? globalThis.Number(object.non_afk_playtime_seconds)
+                  : 0,
         };
     },
 
@@ -1308,6 +1348,9 @@ export const PlayerActivitySummary: MessageFns<PlayerActivitySummary> = {
         if (message.recentActions?.length) {
             obj.recentActions = message.recentActions.map((e) => ActionEntry.toJSON(e));
         }
+        if (message.nonAfkPlaytimeSeconds !== 0) {
+            obj.nonAfkPlaytimeSeconds = Math.round(message.nonAfkPlaytimeSeconds);
+        }
         return obj;
     },
 
@@ -1325,6 +1368,7 @@ export const PlayerActivitySummary: MessageFns<PlayerActivitySummary> = {
                 : undefined;
         message.recentSessions = object.recentSessions?.map((e) => PlayerSessionEntry.fromPartial(e)) || [];
         message.recentActions = object.recentActions?.map((e) => ActionEntry.fromPartial(e)) || [];
+        message.nonAfkPlaytimeSeconds = object.nonAfkPlaytimeSeconds ?? 0;
         return message;
     },
 };

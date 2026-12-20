@@ -50,6 +50,7 @@ interface TabState<T> {
 interface SessionsData {
     sessions: PlayerSessionEntry[];
     totalPlaytimeSeconds: number;
+    nonAfkPlaytimeSeconds: number;
     averageDurationSeconds: number;
 }
 
@@ -57,7 +58,7 @@ const INITIAL_SESSIONS: TabState<SessionsData> = {
     loaded: false,
     loading: false,
     error: false,
-    data: { sessions: [], totalPlaytimeSeconds: 0, averageDurationSeconds: 0 },
+    data: { sessions: [], totalPlaytimeSeconds: 0, nonAfkPlaytimeSeconds: 0, averageDurationSeconds: 0 },
 };
 
 const INITIAL_ACTIONS: TabState<ActionEntry[]> = {
@@ -191,6 +192,7 @@ export const PlayerInspectDialog = ({
                         data: {
                             sessions: res.sessions,
                             totalPlaytimeSeconds: res.totalPlaytimeSeconds,
+                            nonAfkPlaytimeSeconds: res.nonAfkPlaytimeSeconds,
                             averageDurationSeconds: res.averageDurationSeconds,
                         },
                     });
@@ -451,13 +453,21 @@ export const PlayerInspectDialog = ({
                                     </Alert>
                                 ) : (
                                     <>
-                                        <div className='grid grid-cols-2 gap-2.5'>
+                                        <div className='grid grid-cols-2 gap-2.5 sm:grid-cols-3'>
                                             <div className='rounded-lg border border-border/70 bg-muted/20 p-3'>
                                                 <div className='text-[11px] text-muted-foreground'>
                                                     {t('dashboard.playerInspect.totalPlaytime')}
                                                 </div>
                                                 <div className='mt-0.5 text-lg font-semibold tabular-nums'>
                                                     {formatDurationSeconds(sessionsState.data.totalPlaytimeSeconds)}
+                                                </div>
+                                            </div>
+                                            <div className='rounded-lg border border-border/70 bg-muted/20 p-3'>
+                                                <div className='text-[11px] text-muted-foreground'>
+                                                    {t('dashboard.playerInspect.nonAfkPlaytime')}
+                                                </div>
+                                                <div className='mt-0.5 text-lg font-semibold tabular-nums'>
+                                                    {formatDurationSeconds(sessionsState.data.nonAfkPlaytimeSeconds)}
                                                 </div>
                                             </div>
                                             <div className='rounded-lg border border-border/70 bg-muted/20 p-3'>
@@ -494,9 +504,21 @@ export const PlayerInspectDialog = ({
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        <Badge variant='secondary' className='font-mono text-[11px]'>
-                                                            {formatDurationSeconds(session.durationSeconds)}
-                                                        </Badge>
+                                                        <div className='flex items-center gap-1.5'>
+                                                            <Badge variant='outline' className='text-[10px]'>
+                                                                {t('statistics.topPlayers.nonAfkPlaytimeValue', {
+                                                                    playtime: formatDurationSeconds(
+                                                                        session.nonAfkDurationSeconds
+                                                                    ),
+                                                                })}
+                                                            </Badge>
+                                                            <Badge
+                                                                variant='secondary'
+                                                                className='font-mono text-[11px]'
+                                                            >
+                                                                {formatDurationSeconds(session.durationSeconds)}
+                                                            </Badge>
+                                                        </div>
                                                     </div>
                                                 ))}
                                             </div>

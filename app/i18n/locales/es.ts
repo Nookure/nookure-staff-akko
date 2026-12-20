@@ -771,6 +771,7 @@ export const es = {
             searchPlaceholder: 'Buscar jugador por nombre o UUID...',
             sortBy: 'Ordenar por',
             sortPlaytime: 'Tiempo de juego',
+            sortNonAfkPlaytime: 'Tiempo de juego sin AFK',
             sortSessions: 'Sesiones',
             sortAvgSession: 'Duración promedio',
             sortLongestSession: 'Sesión más larga',
@@ -792,7 +793,6 @@ export const es = {
             sessionsColDuration: 'Duración',
             sessionsSummary: 'Tiempo total: {playtime} · Sin AFK: {nonAfkPlaytime} · Promedio: {avg}',
             nonAfkPlaytimeValue: 'Sin AFK: {playtime}',
-            afkSession: 'AFK',
             viewProfile: 'Ver perfil',
         },
         moderation: {

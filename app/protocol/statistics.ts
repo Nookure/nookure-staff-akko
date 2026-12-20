@@ -18,6 +18,7 @@ export enum TopPlayersSortBy {
     TOP_PLAYERS_AVG_SESSION_DESC = 2,
     TOP_PLAYERS_LONGEST_SESSION_DESC = 3,
     TOP_PLAYERS_LAST_SEEN_DESC = 4,
+    TOP_PLAYERS_NON_AFK_PLAYTIME_DESC = 5,
     UNRECOGNIZED = -1,
 }
 
@@ -38,6 +39,9 @@ export function topPlayersSortByFromJSON(object: any): TopPlayersSortBy {
         case 4:
         case 'TOP_PLAYERS_LAST_SEEN_DESC':
             return TopPlayersSortBy.TOP_PLAYERS_LAST_SEEN_DESC;
+        case 5:
+        case 'TOP_PLAYERS_NON_AFK_PLAYTIME_DESC':
+            return TopPlayersSortBy.TOP_PLAYERS_NON_AFK_PLAYTIME_DESC;
         case -1:
         case 'UNRECOGNIZED':
         default:
@@ -57,6 +61,8 @@ export function topPlayersSortByToJSON(object: TopPlayersSortBy): string {
             return 'TOP_PLAYERS_LONGEST_SESSION_DESC';
         case TopPlayersSortBy.TOP_PLAYERS_LAST_SEEN_DESC:
             return 'TOP_PLAYERS_LAST_SEEN_DESC';
+        case TopPlayersSortBy.TOP_PLAYERS_NON_AFK_PLAYTIME_DESC:
+            return 'TOP_PLAYERS_NON_AFK_PLAYTIME_DESC';
         case TopPlayersSortBy.UNRECOGNIZED:
         default:
             return 'UNRECOGNIZED';
@@ -69,7 +75,7 @@ export interface PlayerSessionEntry {
     startedAt: number;
     endedAt: number;
     durationSeconds: number;
-    isAfkTime: boolean;
+    nonAfkDurationSeconds: number;
 }
 
 export interface OnlineSnapshotEntry {
@@ -265,7 +271,7 @@ export interface ModerationStatisticsQueryResponse {
 }
 
 function createBasePlayerSessionEntry(): PlayerSessionEntry {
-    return { id: 0, player: undefined, startedAt: 0, endedAt: 0, durationSeconds: 0, isAfkTime: false };
+    return { id: 0, player: undefined, startedAt: 0, endedAt: 0, durationSeconds: 0, nonAfkDurationSeconds: 0 };
 }
 
 export const PlayerSessionEntry: MessageFns<PlayerSessionEntry> = {
@@ -285,8 +291,8 @@ export const PlayerSessionEntry: MessageFns<PlayerSessionEntry> = {
         if (message.durationSeconds !== 0) {
             writer.uint32(40).int64(message.durationSeconds);
         }
-        if (message.isAfkTime !== false) {
-            writer.uint32(48).bool(message.isAfkTime);
+        if (message.nonAfkDurationSeconds !== 0) {
+            writer.uint32(56).int64(message.nonAfkDurationSeconds);
         }
         return writer;
     },
@@ -344,12 +350,12 @@ export const PlayerSessionEntry: MessageFns<PlayerSessionEntry> = {
                         message.durationSeconds = longToNumber(reader.int64());
                         continue;
                     }
-                    case 6: {
-                        if (tag !== 48) {
+                    case 7: {
+                        if (tag !== 56) {
                             break;
                         }
 
-                        message.isAfkTime = reader.bool();
+                        message.nonAfkDurationSeconds = longToNumber(reader.int64());
                         continue;
                     }
                 }
@@ -383,11 +389,11 @@ export const PlayerSessionEntry: MessageFns<PlayerSessionEntry> = {
                 : isSet(object.duration_seconds)
                   ? globalThis.Number(object.duration_seconds)
                   : 0,
-            isAfkTime: isSet(object.isAfkTime)
-                ? globalThis.Boolean(object.isAfkTime)
-                : isSet(object.is_afk_time)
-                  ? globalThis.Boolean(object.is_afk_time)
-                  : false,
+            nonAfkDurationSeconds: isSet(object.nonAfkDurationSeconds)
+                ? globalThis.Number(object.nonAfkDurationSeconds)
+                : isSet(object.non_afk_duration_seconds)
+                  ? globalThis.Number(object.non_afk_duration_seconds)
+                  : 0,
         };
     },
 
@@ -408,8 +414,8 @@ export const PlayerSessionEntry: MessageFns<PlayerSessionEntry> = {
         if (message.durationSeconds !== 0) {
             obj.durationSeconds = Math.round(message.durationSeconds);
         }
-        if (message.isAfkTime !== false) {
-            obj.isAfkTime = message.isAfkTime;
+        if (message.nonAfkDurationSeconds !== 0) {
+            obj.nonAfkDurationSeconds = Math.round(message.nonAfkDurationSeconds);
         }
         return obj;
     },
@@ -425,7 +431,7 @@ export const PlayerSessionEntry: MessageFns<PlayerSessionEntry> = {
         message.startedAt = object.startedAt ?? 0;
         message.endedAt = object.endedAt ?? 0;
         message.durationSeconds = object.durationSeconds ?? 0;
-        message.isAfkTime = object.isAfkTime ?? false;
+        message.nonAfkDurationSeconds = object.nonAfkDurationSeconds ?? 0;
         return message;
     },
 };

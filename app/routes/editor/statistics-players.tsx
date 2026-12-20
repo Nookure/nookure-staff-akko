@@ -73,7 +73,7 @@ export default function StatisticsPlayersPage() {
                     startedAt: new Date(s.startedAt).toISOString(),
                     endedAt: new Date(s.endedAt).toISOString(),
                     durationSeconds: s.durationSeconds,
-                    isAfkTime: s.isAfkTime,
+                    nonAfkDurationSeconds: s.nonAfkDurationSeconds,
                 })),
                 `player-sessions-${preset}`
             );

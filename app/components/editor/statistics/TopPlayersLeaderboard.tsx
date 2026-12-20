@@ -151,12 +151,20 @@ export function TopPlayersLeaderboard({
         [TopPlayersSortBy.TOP_PLAYERS_AVG_SESSION_DESC]: t('statistics.topPlayers.sortAvgSession'),
         [TopPlayersSortBy.TOP_PLAYERS_LONGEST_SESSION_DESC]: t('statistics.topPlayers.sortLongestSession'),
         [TopPlayersSortBy.TOP_PLAYERS_LAST_SEEN_DESC]: t('statistics.topPlayers.sortLastSeen'),
+        [TopPlayersSortBy.TOP_PLAYERS_NON_AFK_PLAYTIME_DESC]: t('statistics.topPlayers.sortNonAfkPlaytime'),
     };
 
-    const maxPlaytimeOnPage = React.useMemo(
-        () => players.reduce((max, p) => Math.max(max, p.totalPlaytimeSeconds), 0),
-        [players]
+    const isNonAfkSort = sortBy === TopPlayersSortBy.TOP_PLAYERS_NON_AFK_PLAYTIME_DESC;
+    const maxRankingPlaytimeOnPage = React.useMemo(
+        () =>
+            players.reduce(
+                (max, player) =>
+                    Math.max(max, isNonAfkSort ? player.nonAfkPlaytimeSeconds : player.totalPlaytimeSeconds),
+                0
+            ),
+        [players, isNonAfkSort]
     );
+    const rankingPlaytimeTotal = isNonAfkSort ? nonAfkPlaytime : totalPlaytime;
 
     return (
         <Card>
@@ -200,6 +208,7 @@ export function TopPlayersLeaderboard({
                                 TopPlayersSortBy.TOP_PLAYERS_AVG_SESSION_DESC,
                                 TopPlayersSortBy.TOP_PLAYERS_LONGEST_SESSION_DESC,
                                 TopPlayersSortBy.TOP_PLAYERS_LAST_SEEN_DESC,
+                                TopPlayersSortBy.TOP_PLAYERS_NON_AFK_PLAYTIME_DESC,
                             ].map((opt) => (
                                 <DropdownMenuItem key={opt} onClick={() => setSortBy(opt)}>
                                     {sortLabels[opt]}
@@ -234,7 +243,11 @@ export function TopPlayersLeaderboard({
                                 <TableRow>
                                     <TableHead className='w-14'>{t('statistics.topPlayers.colRank')}</TableHead>
                                     <TableHead>{t('statistics.topPlayers.colPlayer')}</TableHead>
-                                    <TableHead className='min-w-44'>{t('statistics.topPlayers.colPlaytime')}</TableHead>
+                                    <TableHead className='min-w-44'>
+                                        {isNonAfkSort
+                                            ? t('statistics.topPlayers.sortNonAfkPlaytime')
+                                            : t('statistics.topPlayers.colPlaytime')}
+                                    </TableHead>
                                     <TableHead className='text-right'>
                                         {t('statistics.topPlayers.colSessions')}
                                     </TableHead>
@@ -253,11 +266,14 @@ export function TopPlayersLeaderboard({
                             <TableBody>
                                 {players.map((entry, idx) => {
                                     const rank = (page - 1) * PAGE_SIZE + idx + 1;
+                                    const rankingPlaytime = isNonAfkSort
+                                        ? entry.nonAfkPlaytimeSeconds
+                                        : entry.totalPlaytimeSeconds;
                                     const sharePct =
-                                        totalPlaytime > 0 ? (entry.totalPlaytimeSeconds / totalPlaytime) * 100 : 0;
+                                        rankingPlaytimeTotal > 0 ? (rankingPlaytime / rankingPlaytimeTotal) * 100 : 0;
                                     const barPct =
-                                        maxPlaytimeOnPage > 0
-                                            ? (entry.totalPlaytimeSeconds / maxPlaytimeOnPage) * 100
+                                        maxRankingPlaytimeOnPage > 0
+                                            ? (rankingPlaytime / maxRankingPlaytimeOnPage) * 100
                                             : 0;
                                     const profileUrl =
                                         roomId && entry.player?.uuid
@@ -283,19 +299,21 @@ export function TopPlayersLeaderboard({
                                                 <div className='flex flex-col gap-1'>
                                                     <div className='flex items-center justify-between gap-2 text-xs tabular-nums'>
                                                         <span className='font-semibold'>
-                                                            {formatPlaytimeSeconds(entry.totalPlaytimeSeconds)}
+                                                            {formatPlaytimeSeconds(rankingPlaytime)}
                                                         </span>
                                                         <span className='text-[11px] text-muted-foreground'>
                                                             {sharePct.toFixed(1)}%
                                                         </span>
                                                     </div>
-                                                    <div className='text-[10px] text-muted-foreground'>
-                                                        {t('statistics.topPlayers.nonAfkPlaytimeValue', {
-                                                            playtime: formatPlaytimeSeconds(
-                                                                entry.nonAfkPlaytimeSeconds
-                                                            ),
-                                                        })}
-                                                    </div>
+                                                    {!isNonAfkSort && (
+                                                        <div className='text-[10px] text-muted-foreground'>
+                                                            {t('statistics.topPlayers.nonAfkPlaytimeValue', {
+                                                                playtime: formatPlaytimeSeconds(
+                                                                    entry.nonAfkPlaytimeSeconds
+                                                                ),
+                                                            })}
+                                                        </div>
+                                                    )}
                                                     <Progress value={barPct} className='h-1.5' />
                                                 </div>
                                             </TableCell>

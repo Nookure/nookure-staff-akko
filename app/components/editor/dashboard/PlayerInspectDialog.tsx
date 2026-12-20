@@ -505,11 +505,13 @@ export const PlayerInspectDialog = ({
                                                             </div>
                                                         </div>
                                                         <div className='flex items-center gap-1.5'>
-                                                            {session.isAfkTime && (
-                                                                <Badge variant='outline' className='text-[10px]'>
-                                                                    {t('statistics.topPlayers.afkSession')}
-                                                                </Badge>
-                                                            )}
+                                                            <Badge variant='outline' className='text-[10px]'>
+                                                                {t('statistics.topPlayers.nonAfkPlaytimeValue', {
+                                                                    playtime: formatDurationSeconds(
+                                                                        session.nonAfkDurationSeconds
+                                                                    ),
+                                                                })}
+                                                            </Badge>
                                                             <Badge
                                                                 variant='secondary'
                                                                 className='font-mono text-[11px]'

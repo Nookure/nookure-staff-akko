@@ -178,11 +178,11 @@ export function SessionsExplorer({ fromTimestamp, toTimestamp, refreshKey, onDat
                                         </TableCell>
                                         <TableCell className='text-right'>
                                             <div className='flex items-center justify-end gap-1.5'>
-                                                {session.isAfkTime && (
-                                                    <Badge variant='outline' className='text-[10px]'>
-                                                        {t('statistics.topPlayers.afkSession')}
-                                                    </Badge>
-                                                )}
+                                                <Badge variant='outline' className='text-[10px]'>
+                                                    {t('statistics.topPlayers.nonAfkPlaytimeValue', {
+                                                        playtime: formatPlaytimeSeconds(session.nonAfkDurationSeconds),
+                                                    })}
+                                                </Badge>
                                                 <Badge variant='secondary' className='font-mono text-xs tabular-nums'>
                                                     {formatPlaytimeSeconds(session.durationSeconds)}
                                                 </Badge>

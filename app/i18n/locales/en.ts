@@ -768,6 +768,7 @@ export const en: Translations = {
             searchPlaceholder: 'Search player by name or UUID...',
             sortBy: 'Sort by',
             sortPlaytime: 'Playtime',
+            sortNonAfkPlaytime: 'Non-AFK playtime',
             sortSessions: 'Sessions',
             sortAvgSession: 'Avg session',
             sortLongestSession: 'Longest session',
@@ -789,7 +790,6 @@ export const en: Translations = {
             sessionsColDuration: 'Duration',
             sessionsSummary: 'Total playtime: {playtime} · Non-AFK: {nonAfkPlaytime} · Avg: {avg}',
             nonAfkPlaytimeValue: 'Non-AFK: {playtime}',
-            afkSession: 'AFK',
             viewProfile: 'View profile',
         },
         moderation: {

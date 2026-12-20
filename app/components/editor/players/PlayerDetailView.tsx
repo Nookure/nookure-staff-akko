@@ -921,11 +921,13 @@ export const PlayerDetailView = ({
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            {session.isAfkTime && (
-                                                                <Badge variant='outline' className='text-[10px]'>
-                                                                    {t('statistics.topPlayers.afkSession')}
-                                                                </Badge>
-                                                            )}
+                                                            <Badge variant='outline' className='text-[10px]'>
+                                                                {t('statistics.topPlayers.nonAfkPlaytimeValue', {
+                                                                    playtime: formatPlaytimeSeconds(
+                                                                        session.nonAfkDurationSeconds
+                                                                    ),
+                                                                })}
+                                                            </Badge>
                                                             <Badge
                                                                 variant='secondary'
                                                                 className='font-mono text-[11px]'

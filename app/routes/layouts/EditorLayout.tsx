@@ -1,5 +1,6 @@
 import { AuthRequest } from '@/components/editor/auth/AuthRequest';
 import { GlobalListeners } from '@/components/editor/GlobalListeners';
+import { ProtocolOutdatedDialog } from '@/components/editor/ProtocolOutdatedDialog';
 import { PlayerDetailModal } from '@/components/editor/players/PlayerDetailModal';
 import { CreatePunishmentModal } from '@/components/editor/punishments/CreatePunishmentModal';
 import { EscalationReviewModal } from '@/components/editor/punishments/EscalationReviewModal';
@@ -28,6 +29,7 @@ const Layout = () => {
         <DaianaClientProvider>
             <AuthRequest />
             <GlobalListeners />
+            <ProtocolOutdatedDialog />
             <SidebarProvider
                 style={
                     {

@@ -62,6 +62,7 @@ export function StatisticsKpiGrid({ current, previous, loading }: StatisticsKpiG
         newPlayers: 0,
         totalSessions: 0,
         totalPlaytimeSeconds: 0,
+        nonAfkPlaytimeSeconds: 0,
         averageSessionDurationSeconds: 0,
         averageSessionsPerPlayer: 0,
     };
@@ -105,7 +106,10 @@ export function StatisticsKpiGrid({ current, previous, loading }: StatisticsKpiG
                 formatValue={(v) => formatPlaytimeSeconds(v)}
                 icon={<Clock className='size-3.5 text-violet-500' />}
                 badge={<DeltaBadge current={kpi.totalPlaytimeSeconds} previous={previous?.totalPlaytimeSeconds} />}
-                description={t('statistics.kpi.totalSessions', { count: kpi.totalSessions })}
+                description={t('statistics.kpi.playtimeDetails', {
+                    count: kpi.totalSessions,
+                    nonAfkPlaytime: formatPlaytimeSeconds(kpi.nonAfkPlaytimeSeconds),
+                })}
             />
             <StatCard
                 title={t('statistics.kpi.avgSession')}

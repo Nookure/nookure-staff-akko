@@ -9,6 +9,7 @@ import {
 } from '@/components/editor/statistics/StatisticsFilterBar';
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';
 import { useDaiana } from '@/hooks/daiana';
+import { usePageTitle } from '@/hooks/use-page-title';
 import { useTranslation } from '@/i18n/i18n';
 import { downloadCsv, downloadJson } from '@/lib/export';
 import { canSeeStats } from '@/lib/player';
@@ -17,6 +18,7 @@ import { useUserStore } from '@/store/user-store';
 
 export default function StatisticsModerationPage() {
     const { t } = useTranslation();
+    usePageTitle(t('header.statsModeration'));
     const { serverApi, isAuthenticated } = useDaiana();
     const hasPermission = useUserStore((s) => s.hasPermission);
 

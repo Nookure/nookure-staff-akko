@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useDaiana } from '@/hooks/daiana';
+import { usePageTitle } from '@/hooks/use-page-title';
 import { useTranslation } from '@/i18n/i18n';
 import { PunishmentQueryRequest, PunishmentQueryResponse } from '@/protocol/punishment';
 import { usePunishmentStore } from '@/store/punishment-store';
@@ -17,6 +18,12 @@ const PunishmentDetailPage = () => {
     const { serverApi, isAuthenticated } = useDaiana();
 
     const parsedId = Number(punishmentId);
+    const punishmentLabel = punishmentId ? `#${punishmentId}` : undefined;
+    usePageTitle(t('header.punishments'), {
+        subtitle: punishmentLabel,
+        documentTitle: punishmentLabel ? `${punishmentLabel} · ${t('header.punishments')}` : t('header.punishments'),
+    });
+
     const punishment = usePunishmentStore((state) => state.punishments.find((p) => p.id === parsedId));
     const setPunishments = usePunishmentStore((state) => state.setPunishments);
 

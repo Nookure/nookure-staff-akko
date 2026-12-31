@@ -223,6 +223,9 @@ importers:
       lucide-react:
         specifier: ^1.88.0
         version: 1.88.0(@types/react@19.3.3)(react@19.3.1)
+      minimessage-js:
+        specifier: ^2.1.2
+        version: 2.1.2
       motion:
         specifier: ^14.14.0
         version: 14.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1914,6 +1917,9 @@ packages:
   minimatch@11.0.10:
     resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
     engines: {node: 20 || >=22}
+
+  minimessage-js@2.1.2:
+    resolution: {integrity: sha512-8iVr18E9+qjslyk/AIJqgjd/aHzsK0gZhsHftIcT52/iUwf1UTp6fLwdv40AS4kIyaWMTkULszIU+sVhPMj1fA==}
 
   minimist@1.2.8:
     resolution: {integrity: sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA==}
@@ -4176,6 +4182,8 @@ snapshots:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
       brace-expansion: 5.1.4
+
+  minimessage-js@2.1.2: {}
 
   minimist@1.2.8: {}
 

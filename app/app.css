@@ -1,9 +1,9 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
-@import "@fontsource-variable/inter";
-@import "@fontsource-variable/geist";
-@import "@fontsource-variable/merriweather";
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/merriweather';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -88,11 +88,11 @@
     --landing-accent: #d92626;
 }
 
-:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+:root:has(> head > meta[name='color-scheme'][content='dark']) {
     color-scheme: dark;
 }
 
-:root:has(> head > meta[name="color-scheme"][content="light"]) {
+:root:has(> head > meta[name='color-scheme'][content='light']) {
     color-scheme: light;
 }
 
@@ -132,17 +132,18 @@
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+    * {
+        @apply border-border outline-ring/50;
     }
-  body {
-    @apply bg-background text-foreground;
+    body {
+        @apply bg-background text-foreground;
     }
-  button:not(:disabled), [role="button"]:not(:disabled) {
-    cursor: pointer;
+    button:not(:disabled),
+    [role='button']:not(:disabled) {
+        cursor: pointer;
     }
-  html {
-    @apply font-sans;
+    html {
+        @apply font-sans;
     }
 }
 
@@ -156,4 +157,38 @@
     background-color: color-mix(in srgb, var(--badge-color) 18%, transparent);
     border-color: color-mix(in srgb, var(--badge-color) 40%, transparent);
     color: color-mix(in srgb, var(--badge-color) 48%, #fafafa);
+}
+
+.minimessage-content {
+    display: inline-block;
+    max-width: 100%;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    line-height: 1.5;
+    text-shadow: 0 0 1px rgb(0 0 0 / 0.26);
+}
+
+.dark .minimessage-content {
+    text-shadow: 0 1px 1px rgb(0 0 0 / 0.45);
+}
+
+.minimessage-content b,
+.minimessage-content strong {
+    font-weight: 700;
+}
+
+.minimessage-content i,
+.minimessage-content em {
+    font-style: italic;
+}
+
+.minimessage-content u {
+    text-decoration-line: underline;
+    text-underline-offset: 2px;
+}
+
+.minimessage-content s,
+.minimessage-content del {
+    text-decoration-line: line-through;
 }

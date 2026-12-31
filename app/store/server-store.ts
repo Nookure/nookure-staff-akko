@@ -5,6 +5,8 @@ interface ServerStore {
     players: PlayerInfo[];
     telemetry: ServerTelemetry;
     serverBranding: ServerBranding;
+    akkoProtocolVersion: number;
+    protocolVersionReceived: boolean;
 
     setPlayers: (players: PlayerInfo[]) => void;
     addPlayer: (player: PlayerInfo) => void;
@@ -13,6 +15,7 @@ interface ServerStore {
     updateStaffState: (uuid: string, updatedType: StaffStateUpdateType, newValue: boolean) => void;
     setTelemetry: (telemetry: ServerTelemetry) => void;
     setServerBranding: (branding: ServerBranding) => void;
+    setAkkoProtocolVersion: (version: number) => void;
 }
 
 export const useServerStore = create<ServerStore>()((set) => ({
@@ -27,6 +30,8 @@ export const useServerStore = create<ServerStore>()((set) => ({
         serverName: 'Nookure Network',
         serverLogoUrl: undefined,
     },
+    akkoProtocolVersion: 0,
+    protocolVersionReceived: false,
     setPlayers: (players) => set({ players }),
     addPlayer: (player) =>
         set((state) => {
@@ -61,4 +66,5 @@ export const useServerStore = create<ServerStore>()((set) => ({
         })),
     setTelemetry: (telemetry) => set({ telemetry }),
     setServerBranding: (branding) => set({ serverBranding: branding }),
+    setAkkoProtocolVersion: (version) => set({ akkoProtocolVersion: version, protocolVersionReceived: true }),
 }));

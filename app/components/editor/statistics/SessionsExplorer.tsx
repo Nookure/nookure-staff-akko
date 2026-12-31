@@ -38,6 +38,7 @@ export function SessionsExplorer({ fromTimestamp, toTimestamp, refreshKey, onDat
     const [totalPages, setTotalPages] = React.useState(0);
     const [totalElements, setTotalElements] = React.useState(0);
     const [totalPlaytime, setTotalPlaytime] = React.useState(0);
+    const [nonAfkPlaytime, setNonAfkPlaytime] = React.useState(0);
     const [avgDuration, setAvgDuration] = React.useState(0);
 
     React.useEffect(() => {
@@ -74,6 +75,7 @@ export function SessionsExplorer({ fromTimestamp, toTimestamp, refreshKey, onDat
                 setTotalPages(res.pagination?.totalPages ?? 0);
                 setTotalElements(res.pagination?.totalElements ?? res.sessions.length);
                 setTotalPlaytime(res.totalPlaytimeSeconds);
+                setNonAfkPlaytime(res.nonAfkPlaytimeSeconds);
                 setAvgDuration(res.averageDurationSeconds);
                 onDataLoaded?.(res.sessions);
             })
@@ -110,6 +112,7 @@ export function SessionsExplorer({ fromTimestamp, toTimestamp, refreshKey, onDat
                     <CardDescription>
                         {t('statistics.topPlayers.sessionsSummary', {
                             playtime: formatPlaytimeSeconds(totalPlaytime),
+                            nonAfkPlaytime: formatPlaytimeSeconds(nonAfkPlaytime),
                             avg: formatPlaytimeSeconds(avgDuration),
                         })}
                     </CardDescription>
@@ -174,9 +177,16 @@ export function SessionsExplorer({ fromTimestamp, toTimestamp, refreshKey, onDat
                                             {formatDateTime(session.endedAt)}
                                         </TableCell>
                                         <TableCell className='text-right'>
-                                            <Badge variant='secondary' className='font-mono text-xs tabular-nums'>
-                                                {formatPlaytimeSeconds(session.durationSeconds)}
-                                            </Badge>
+                                            <div className='flex items-center justify-end gap-1.5'>
+                                                <Badge variant='outline' className='text-[10px]'>
+                                                    {t('statistics.topPlayers.nonAfkPlaytimeValue', {
+                                                        playtime: formatPlaytimeSeconds(session.nonAfkDurationSeconds),
+                                                    })}
+                                                </Badge>
+                                                <Badge variant='secondary' className='font-mono text-xs tabular-nums'>
+                                                    {formatPlaytimeSeconds(session.durationSeconds)}
+                                                </Badge>
+                                            </div>
                                         </TableCell>
                                     </TableRow>
                                 ))}
